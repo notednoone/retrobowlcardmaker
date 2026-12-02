@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Retro Bowl Card Collection (Prototype)</title>
-<meta name="description" content="Career highlight cards from one Retro Bowl save: 7 teams, 4 seasons each, 1 coach. Flip through the binder.">
+<title>Retro Bowl Card Maker (Prototype)</title>
+<meta name="description" content="Retro Bowl Card Maker turns two photos from Retro Bowl (Nintendo Switch) into a two-sided player card. A passion project, with a binder of cards it has made.">
 <link rel="canonical" href="https://retrobowlcardmaker.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Retro Bowl Card Maker">
 <meta property="og:url" content="https://retrobowlcardmaker.com/">
-<meta property="og:title" content="A Retro Bowl Card Collection (Prototype)">
-<meta property="og:description" content="Career highlight cards from one Retro Bowl save: 7 teams, 4 seasons each, 1 coach. Flip through the binder.">
+<meta property="og:title" content="Retro Bowl Card Maker (Prototype)">
+<meta property="og:description" content="Retro Bowl Card Maker turns two photos from Retro Bowl (Nintendo Switch) into a two-sided player card. A passion project, with a binder of cards it has made.">
 <meta property="og:image" content="https://retrobowlcardmaker.com/og-image.png">
 <meta property="og:image:secure_url" content="https://retrobowlcardmaker.com/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="7 Teams, 4 Seasons Each, 1 Coach: pixel-art Retro Bowl player cards fanned out over a football field">
+<meta property="og:image:alt" content="Retro Bowl Card Maker, From Photos to Cards: pixel-art Retro Bowl player cards fanned out over a football field">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="A Retro Bowl Card Collection (Prototype)">
-<meta name="twitter:description" content="Career highlight cards from one Retro Bowl save: 7 teams, 4 seasons each, 1 coach. Flip through the binder.">
+<meta name="twitter:title" content="Retro Bowl Card Maker (Prototype)">
+<meta name="twitter:description" content="Retro Bowl Card Maker turns two photos from Retro Bowl (Nintendo Switch) into a two-sided player card. A passion project, with a binder of cards it has made.">
 <meta name="twitter:image" content="https://retrobowlcardmaker.com/og-image.png">
-<meta name="twitter:image:alt" content="7 Teams, 4 Seasons Each, 1 Coach: pixel-art Retro Bowl player cards fanned out over a football field">
+<meta name="twitter:image:alt" content="Retro Bowl Card Maker, From Photos to Cards: pixel-art Retro Bowl player cards fanned out over a football field">
 <style>
 @font-face{font-family:"Jersey 15";src:url("fonts/jersey-15.woff2") format("woff2");font-display:swap}
 :root{
@@ -53,6 +53,13 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
   box-shadow:0 0 0 4px var(--ink),0 0 60px 18px rgba(255,240,180,.18)}
 .light::after{content:"";flex:1;width:8px;background:#3a3170;box-shadow:0 0 0 4px var(--ink)}
 @media (max-width:719px){.lights{display:none}.hero{padding-top:32px}}
+.jump{position:relative;z-index:1;display:inline-block;margin:0 0 40px;padding:8px 16px 5px;background:var(--yellow);color:var(--ink);text-decoration:none;font-size:22px;letter-spacing:2px;
+  box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
+.jump:hover{background:#ffe27a}
+.jump:active{transform:translate(4px,4px);box-shadow:0 0 0 4px var(--ink)}
+.jump span{font-size:16px;margin-left:4px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .kickers{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px}
 .proto{display:inline-block;color:var(--ink);font-size:20px;padding:4px 12px 2px;transform:rotate(-3deg);
   background:repeating-linear-gradient(-45deg,var(--yellow) 0 10px,#ffe27a 10px 20px);box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
@@ -65,7 +72,7 @@ h1{position:relative;z-index:1;max-width:1100px;margin:18px auto 10px;font-weigh
     8px 8px 0 var(--red),12px 12px 0 var(--ink)}
 .tag{position:relative;z-index:1;margin:6px 0 10px;color:var(--white);font-size:clamp(22px,3vw,30px)}
 .tag b{font-weight:400;color:var(--yellow)}
-.save{position:relative;z-index:1;max-width:620px;margin:0 auto 40px;color:var(--muted);font-size:clamp(18px,2.2vw,22px);line-height:1.2;text-wrap:balance}
+.save{position:relative;z-index:1;max-width:620px;margin:0 auto 18px;color:var(--muted);font-size:clamp(18px,2.2vw,22px);line-height:1.2;text-wrap:balance}
 
 .field{height:120px;margin-top:0;
   background:
@@ -211,7 +218,19 @@ dialog{border:0;padding:0;background:transparent;color:var(--white);max-width:no
 dialog::backdrop{background:rgba(8,6,20,.88)}
 .viewer{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 16px}
 .close{position:fixed;top:14px;right:14px;z-index:5;cursor:pointer;width:52px;height:52px;border:0;background:var(--red);font-size:30px;box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
-.stage{perspective:1600px;width:min(78vw,calc((100vh - 210px) * 5 / 7),520px);aspect-ratio:5/7}
+.stage-row{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,36px)}
+.stage{width:min(calc(100vw - 150px),calc((100vh - 250px) * 5 / 7),520px);aspect-ratio:5/7}
+.tilt{position:relative;width:100%;height:100%;perspective:1600px;transition:transform .35s ease-out;will-change:transform}
+.tilt.live{transition:transform .08s linear}
+.glare{position:absolute;inset:0;pointer-events:none;border-radius:3.4%/2.4%;opacity:0;transition:opacity .3s;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),rgba(255,255,255,.06) 35%,transparent 60%);mix-blend-mode:screen}
+.tilt.live .glare{opacity:1}
+.varrow{flex:none;cursor:pointer;border:0;background:var(--yellow);color:var(--ink);width:58px;height:58px;padding:0;font-size:28px;line-height:1;
+  box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
+.varrow:hover{background:#ffe27a}
+.varrow:active{transform:translate(4px,4px);box-shadow:0 0 0 4px var(--ink)}
+.varrow:disabled{opacity:.25;cursor:default;transform:none;box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
+@media (max-width:520px){.varrow{width:42px;height:42px;font-size:20px}.stage{width:min(calc(100vw - 120px),calc((100vh - 230px) * 5 / 7))}}
 .flipper{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.4,.5,1);cursor:pointer;border:0;padding:0;background:none}
 .flipper.flipped{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 4px var(--ink),12px 12px 0 4px rgba(0,0,0,.5)}
@@ -229,7 +248,7 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
 .hint{color:var(--muted);font-size:16px}
 
 @media (prefers-reduced-motion:reduce){
-  .flipper,.card-btn{transition:none}
+  .flipper,.card-btn,.tilt{transition:none}
   .soon::after{animation:none}
 }
 </style>
@@ -242,6 +261,7 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
   <h1><span>FROM PHOTOS</span> <span>TO CARDS</span></h1>
   <p class="tag">A passion project allowing me to remember some of my favorite players from <b>Retro Bowl</b></p>
   <p class="save">Every player card here comes from one save file, where I coached 7 teams for four seasons each.</p>
+  <a class="jump" href="#about">WHAT IS THIS? <span aria-hidden="true">&#9660;</span></a>
   <div class="field" aria-hidden="true"></div>
 </header>
 
@@ -268,7 +288,7 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
     </div>
   </section>
 
-  <section class="about" aria-labelledby="aboutHead">
+  <section class="about" id="about" aria-labelledby="aboutHead">
     <h2 id="aboutHead">WHAT IS THIS?</h2>
     <div class="about-panel">
       <p class="about-lead">Every card here is made by <b>Retro Bowl Card Maker</b>. It takes two photos from the game Retro Bowl (Nintendo Switch) and turns them into a two-sided trading card.</p>
@@ -356,19 +376,24 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
 <dialog id="viewer" aria-label="Card viewer">
   <div class="viewer">
     <button class="close" type="button" id="vClose" aria-label="Close viewer">X</button>
-    <div class="stage">
-      <button class="flipper" type="button" id="flipper" aria-label="Flip card">
-        <span class="face front"><img id="vFront" alt=""></span>
-        <span class="face back"><img id="vBack" alt=""></span>
-      </button>
+    <div class="stage-row">
+      <button class="varrow" type="button" id="vPrev" aria-label="Previous card">&#9664;</button>
+      <div class="stage" id="stage">
+        <div class="tilt" id="tilt">
+          <button class="flipper" type="button" id="flipper" aria-label="Flip card">
+            <span class="face front"><img id="vFront" alt=""></span>
+            <span class="face back"><img id="vBack" alt=""></span>
+          </button>
+          <i class="glare" id="glare" aria-hidden="true"></i>
+        </div>
+      </div>
+      <button class="varrow" type="button" id="vNext" aria-label="Next card">&#9654;</button>
     </div>
     <div class="caption"><h2 id="vName"></h2><p id="vMeta"></p></div>
     <div class="vbar">
-      <button class="vbtn" type="button" id="vPrev" aria-label="Previous card">&#9664; PREV</button>
       <button class="vbtn primary" type="button" id="vFlip">FLIP CARD</button>
-      <button class="vbtn" type="button" id="vNext" aria-label="Next card">NEXT &#9654;</button>
     </div>
-    <div class="hint">Click the card or press F to flip &middot; arrow keys to browse &middot; Esc to close</div>
+    <div class="hint">Click the card or press F to flip &middot; arrows or arrow keys to browse &middot; Esc to close</div>
   </div>
 </dialog>
 
@@ -575,10 +600,12 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
   // ---- viewer ----
   const flipper = $("flipper");
   let lastFocus = null;
-  function show(i){
+  function show(i, dir){
     const c = state.view[i]; if (!c) return;
     state.idx = i;
-    flipper.classList.remove("flipped");
+    // whichever side is facing up stays up on the next card
+    if (dir && !matchMedia("(prefers-reduced-motion:reduce)").matches)
+      $("stage").animate([{transform:`translateX(${dir*60}px) rotate(${dir*3}deg)`,opacity:0},{transform:"none",opacity:1}], {duration:260, easing:"cubic-bezier(.2,.8,.3,1)"});
     $("vFront").src = "data/" + c.front; $("vFront").alt = `${c.name} card, front`;
     $("vBack").src = "data/" + c.back;  $("vBack").alt = `${c.name} card, back`;
     $("vName").textContent = c.name;
@@ -588,25 +615,37 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
     // preload neighbours
     [i-1,i+1].forEach(j => { const n = state.view[j]; if (n){ new Image().src="data/"+n.front; new Image().src="data/"+n.back; }});
   }
-  function open(i){ lastFocus = document.activeElement; show(i); dlg.showModal(); $("vFlip").focus(); document.body.style.overflow="hidden"; }
+  function open(i){ lastFocus = document.activeElement; flipper.classList.remove("flipped"); show(i); dlg.showModal(); $("vFlip").focus(); document.body.style.overflow="hidden"; }
   function flip(){ flipper.classList.toggle("flipped"); }
   dlg.addEventListener("close", () => { document.body.style.overflow=""; lastFocus && lastFocus.focus(); });
-  dlg.addEventListener("click", e => { if (e.target.classList.contains("viewer")) dlg.close(); });
+  dlg.addEventListener("click", e => { if (e.target.classList.contains("viewer") || e.target.classList.contains("stage-row")) dlg.close(); });
   flipper.addEventListener("click", flip);
   $("vFlip").addEventListener("click", flip);
   $("vClose").addEventListener("click", () => dlg.close());
-  $("vPrev").addEventListener("click", () => show(state.idx-1));
-  $("vNext").addEventListener("click", () => show(state.idx+1));
+  const step2 = d => { const j = state.idx + d; if (j >= 0 && j < state.view.length) show(j, d); };
+  $("vPrev").addEventListener("click", () => step2(-1));
+  $("vNext").addEventListener("click", () => step2(1));
+  // tilt: the spot under the mouse is pressed down, like pushing on a real card
+  const tilt = $("tilt"), MAXT = 12;
+  tilt.addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    const r = tilt.getBoundingClientRect(), px = (e.clientX - r.left)/r.width, py = (e.clientY - r.top)/r.height;
+    const ry = (px - 0.5) * 2 * MAXT, rx = (0.5 - py) * 2 * MAXT;
+    tilt.classList.add("live");
+    tilt.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    tilt.style.setProperty("--gx", (px*100).toFixed(1)+"%"); tilt.style.setProperty("--gy", (py*100).toFixed(1)+"%");
+  });
+  tilt.addEventListener("pointerleave", () => { tilt.classList.remove("live"); tilt.style.transform = ""; });
   dlg.addEventListener("keydown", e => {
-    if (e.key==="ArrowLeft") { show(state.idx-1); e.preventDefault(); }
-    else if (e.key==="ArrowRight") { show(state.idx+1); e.preventDefault(); }
+    if (e.key==="ArrowLeft") { step2(-1); e.preventDefault(); }
+    else if (e.key==="ArrowRight") { step2(1); e.preventDefault(); }
     else if (e.key==="f"||e.key==="F") flip();
   });
   let tx = null;
   dlg.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
   dlg.addEventListener("touchend", e => {
     if (tx==null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
-    if (Math.abs(dx) > 60) show(state.idx + (dx<0?1:-1));
+    if (Math.abs(dx) > 60) step2(dx<0 ? 1 : -1);
   });
 
   // ---- events ----
