@@ -114,7 +114,8 @@ main{max-width:1500px;margin:0 auto;padding:30px 20px 80px}
 .side .turn{position:sticky;top:calc(50vh - 27px);margin-top:min(36vh,330px)}
 .nav-off .side .turn,.nav-off .book-bar .turn{visibility:hidden}
 @media (max-width:719px){.book-wrap{grid-template-columns:minmax(0,1fr)}.side{display:none}}
-.book{position:relative;perspective:1700px}
+.book{position:relative;perspective:1700px;overflow:clip;overflow-clip-margin:80px}
+html,body{overflow-x:clip}
 .spread{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0}
 .spread.single{grid-template-columns:1fr}
 .spread:not(.single)::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:44px;transform:translateX(-50%);pointer-events:none;z-index:2;
