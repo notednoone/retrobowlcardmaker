@@ -47,7 +47,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 
 /* ---------- Header: night game ---------- */
-.hero{position:relative;text-align:center;padding:56px 16px 0;overflow:hidden}
+.hero{position:relative;text-align:center;padding:56px 16px 0;overflow-x:clip;overflow-y:visible}
 .lights{position:absolute;top:0;left:0;right:0;bottom:116px;pointer-events:none;display:flex;justify-content:space-between;padding:0 6vw}
 .light{width:84px;display:flex;flex-direction:column;align-items:center;padding-top:18px}
 .light::before{content:"";flex:none;width:84px;height:44px;
@@ -57,7 +57,26 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
   box-shadow:0 0 0 4px var(--ink),0 0 60px 18px rgba(255,240,180,.18)}
 .light::after{content:"";flex:1;width:8px;background:#3a3170;box-shadow:0 0 0 4px var(--ink)}
 @media (max-width:719px){.lights{display:none}.hero{padding-top:32px}}
-.jump{position:relative;z-index:1;display:inline-block;margin:0 0 40px;padding:8px 16px 5px;background:var(--yellow);color:var(--ink);text-decoration:none;font-size:22px;letter-spacing:2px;
+.hero-actions{position:relative;z-index:3;display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:16px 22px;margin:0 0 40px}
+.share-wrap{position:relative}
+.share-btn{cursor:pointer;border:0;font:inherit;display:inline-block;padding:8px 16px 5px;background:var(--red);color:var(--white);font-size:22px;letter-spacing:2px;
+  box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
+.share-btn:hover{background:#f25a50}
+.share-btn:active{transform:translate(4px,4px);box-shadow:0 0 0 4px var(--ink)}
+.share-btn svg{width:16px;height:16px;margin-left:6px;vertical-align:-1px}
+.share-pop{position:absolute;left:50%;top:calc(100% + 16px);transform:translateX(-50%);width:250px;z-index:30;background:var(--panel);padding:14px;text-align:left;
+  box-shadow:0 0 0 4px var(--ink),6px 6px 0 4px var(--ink)}
+.share-pop[hidden]{display:none}
+.share-pop::before{content:"";position:absolute;left:50%;top:-14px;margin-left:-10px;border:10px solid transparent;border-bottom-color:var(--ink);border-top:0}
+.share-pop p{margin:0 0 10px;color:var(--yellow);font-size:20px;text-align:center;letter-spacing:2px}
+.share-pop a,.share-pop button{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 8px;padding:7px 10px 5px;border:0;cursor:pointer;font:inherit;font-size:20px;
+  text-decoration:none;color:var(--white);background:#3b3373;box-shadow:0 0 0 3px var(--ink)}
+.share-pop a:last-child{margin-bottom:0}
+.share-pop a:hover,.share-pop button:hover{background:#4a4190}
+.share-pop .ic{flex:none;width:22px;height:22px;display:grid;place-items:center;background:var(--ink);color:var(--white);font-size:14px;line-height:1}
+.share-pop .copied{background:var(--green)}
+@media (max-width:600px){.share-pop{left:auto;right:-4px;transform:none}.share-pop::before{left:auto;right:34px;margin-left:0}}
+.jump{position:relative;z-index:1;display:inline-block;margin:0;padding:8px 16px 5px;background:var(--yellow);color:var(--ink);text-decoration:none;font-size:22px;letter-spacing:2px;
   box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
 .jump:hover{background:#ffe27a}
 .jump:active{transform:translate(4px,4px);box-shadow:0 0 0 4px var(--ink)}
@@ -266,7 +285,21 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
   <h1><span>FROM PHOTOS</span> <span>TO CARDS</span></h1>
   <p class="tag">A passion project allowing me to remember some of my favorite players from <b>Retro Bowl</b></p>
   <p class="save">Every player card here comes from one save file, where I coached 7 teams for four seasons each.</p>
-  <a class="jump" href="#about">WHAT IS THIS? <span aria-hidden="true">&#9660;</span></a>
+  <div class="hero-actions">
+    <a class="jump" href="#about">WHAT IS THIS? <span aria-hidden="true">&#9660;</span></a>
+    <div class="share-wrap">
+      <button type="button" class="share-btn" id="shareBtn" aria-haspopup="true" aria-expanded="false" aria-controls="sharePop">SHARE<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><rect x="11" y="1" width="4" height="4"/><rect x="1" y="6" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="5" width="2" height="2"/><rect x="7" y="4" width="2" height="2"/><rect x="9" y="3" width="2" height="2"/><rect x="5" y="9" width="2" height="2"/><rect x="7" y="10" width="2" height="2"/><rect x="9" y="11" width="2" height="2"/></svg></button>
+      <div class="share-pop" id="sharePop" hidden role="dialog" aria-label="Share this site">
+        <p>SHARE THE SITE</p>
+        <button type="button" id="copyLink"><span class="ic" aria-hidden="true">&#8599;</span><span class="lbl">Copy link</span></button>
+        <a data-share="facebook" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">f</span>Facebook</a>
+        <a data-share="x" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">X</span>X (Twitter)</a>
+        <a data-share="reddit" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">r</span>Reddit</a>
+        <a data-share="bluesky" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">b</span>Bluesky</a>
+        <a data-share="email"><span class="ic" aria-hidden="true">@</span>Email</a>
+      </div>
+    </div>
+  </div>
   <div class="field" aria-hidden="true"></div>
 </header>
 
@@ -663,6 +696,44 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
   $("reset").addEventListener("click", () => { if (busy) return; state.team="ALL"; state.pos="ALL"; state.page = 0; renderAll(); });
   let lastN = perPage(), lastS = step();
   addEventListener("resize", () => { if (!busy && (perPage()!==lastN || step()!==lastS)){ lastN=perPage(); lastS=step(); renderBinder(); }});
+
+  // ---- share ----
+  const SHARE_URL = "https://retrobowlcardmaker.com/";
+  const SHARE_TEXT = "Retro Bowl Card Maker: from photos to cards";
+  const enc = encodeURIComponent;
+  const shareLinks = {
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${enc(SHARE_URL)}`,
+    x: `https://twitter.com/intent/tweet?url=${enc(SHARE_URL)}&text=${enc(SHARE_TEXT)}`,
+    reddit: `https://www.reddit.com/submit?url=${enc(SHARE_URL)}&title=${enc(SHARE_TEXT)}`,
+    bluesky: `https://bsky.app/intent/compose?text=${enc(SHARE_TEXT + " " + SHARE_URL)}`,
+    email: `mailto:?subject=${enc(SHARE_TEXT)}&body=${enc("Check this out: " + SHARE_URL)}`
+  };
+  document.querySelectorAll("[data-share]").forEach(a => a.href = shareLinks[a.dataset.share]);
+  const shareBtn = $("shareBtn"), sharePop = $("sharePop");
+  const setPop = open => { sharePop.hidden = !open; shareBtn.setAttribute("aria-expanded", String(open)); };
+  shareBtn.addEventListener("click", async () => {
+    // phones and tablets: use the device's own share sheet
+    if (navigator.share && matchMedia("(pointer:coarse)").matches){
+      try { await navigator.share({title: document.title, text: SHARE_TEXT, url: SHARE_URL}); return; }
+      catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    setPop(sharePop.hidden);
+  });
+  document.addEventListener("click", e => { if (!sharePop.hidden && !e.target.closest(".share-wrap")) setPop(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !sharePop.hidden){ setPop(false); shareBtn.focus(); } });
+  sharePop.addEventListener("click", e => { if (e.target.closest("a[data-share]")) setPop(false); });
+  $("copyLink").addEventListener("click", async () => {
+    const btn = $("copyLink"), lbl = btn.querySelector(".lbl");
+    let ok = false;
+    try { await navigator.clipboard.writeText(SHARE_URL); ok = true; }
+    catch (e) {
+      const t = document.createElement("textarea"); t.value = SHARE_URL; t.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(t); t.select(); try { ok = document.execCommand("copy"); } catch (_) {} t.remove();
+    }
+    lbl.textContent = ok ? "Link copied!" : SHARE_URL;
+    btn.classList.toggle("copied", ok);
+    setTimeout(() => { lbl.textContent = "Copy link"; btn.classList.remove("copied"); }, 2000);
+  });
 
   // ---- load ----
   fetch(MANIFEST, {cache:"no-cache"}).then(r => r.json()).then(m => {
