@@ -491,7 +491,7 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
     for (let i=0; i<n; i++){
       const k = p*n+i, c = v[k];
       if (!c){ h += `<div class="pocket empty" aria-hidden="true">EMPTY</div>`; continue; }
-      h += `<div class="pocket"><button type="button" class="card-btn" data-i="${k}" aria-label="${esc(c.name)}, ${esc(c.position_name)}, ${esc(c.team)}. Open card">
+      h += `<div class="pocket"><button type="button" class="card-btn" data-i="${k}" aria-label="${esc(c.name)}${c.kind==="record"?", League Record card":""}, ${esc(c.position_name)}, ${esc(c.team)}. Open card">
         <img src="data/${esc(c.thumb||c.front)}" alt="" loading="lazy" width="480" height="672">
         <span class="peek">${esc(c.name)}</span></button></div>`;
     }
@@ -647,7 +647,7 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
     $("vFront").src = "data/" + c.front; $("vFront").alt = `${c.name} card, front`;
     $("vBack").src = "data/" + c.back;  $("vBack").alt = `${c.name} card, back`;
     $("vName").textContent = c.name;
-    $("vMeta").textContent = `${c.position_name} · ${c.team}`;
+    $("vMeta").textContent = `${c.kind==="record"?"League Record · ":""}${c.position_name} · ${c.team}`;
     $("vPrev").disabled = i === 0;
     $("vNext").disabled = i === state.view.length - 1;
     // preload neighbours
