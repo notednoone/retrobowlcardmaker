@@ -180,6 +180,22 @@ html,body{overflow-x:clip}
 .becomes i{font-style:normal;display:inline-block;background:var(--yellow);color:var(--ink);padding:6px 14px 3px;box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
 .about-note{margin:22px auto 0;max-width:640px;text-align:center;font-size:19px;line-height:1.25;color:var(--muted);text-wrap:balance}
 @media (max-width:719px){.about-panel{padding:20px 14px 24px}.shot img{height:200px}.after{flex-wrap:nowrap}.shot.card{flex:1 1 0;max-width:220px}.shot.card img{height:auto;width:100%}.before,.after{gap:14px}.about-lead{font-size:20px}}
+.about + .about{margin-top:48px}
+.prose{max-width:720px;margin:0 auto}
+.prose p{margin:0 0 16px;font-size:22px;line-height:1.25;color:var(--white)}
+.prose p:last-child{margin-bottom:0}
+.prose b{font-weight:400;color:var(--yellow)}
+.faq{max-width:800px;margin:0 auto}
+.faq details{border-top:4px dashed #3b3373}
+.faq details:first-of-type{border-top:0}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 4px;font-size:24px;line-height:1.1;color:var(--white)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";flex:none;width:30px;height:30px;display:grid;place-items:center;background:var(--yellow);color:var(--ink);font-size:26px;line-height:1;box-shadow:3px 3px 0 var(--ink)}
+.faq details[open] summary::before{content:"\2013";background:var(--red);color:var(--white)}
+.faq summary:hover{color:var(--yellow)}
+.faq summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.faq .ans{margin:0 0 16px 44px;font-size:20px;line-height:1.25;color:#d9d4f5}
+@media (max-width:719px){.prose p{font-size:19px}.faq summary{font-size:20px}.faq .ans{font-size:18px;margin-left:44px}}
 .updates{margin:56px auto 0;max-width:900px}
 .log{background:var(--panel);box-shadow:0 0 0 4px var(--ink),8px 8px 0 4px var(--ink);padding:22px 28px 10px}
 .log-title{margin:0 0 6px;color:var(--muted);font-size:19px;text-align:center}
@@ -328,6 +344,23 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
 
   <section class="about" id="about" aria-labelledby="aboutHead">
     <h2 id="aboutHead">WHAT IS THIS?</h2>
+    <div class="about-panel prose">
+      <p>This website, and specifically the album above, was made to showcase cards I've created with a system I'm calling "<b>Retro Bowl Card Maker</b>".</p>
+      <p>Retro Bowl Card Maker is a system I put together with Claude over the course of a few nights that translates stats from the game into a digital, two-sided card.</p>
+    </div>
+  </section>
+
+  <section class="about" id="why" aria-labelledby="whyHead">
+    <h2 id="whyHead">WHY IS THIS?</h2>
+    <div class="about-panel prose">
+      <p>I have played a lot of Retro Bowl over the years and for one save file I decided to play one coach who changes teams every four seasons.</p>
+      <p>The problem was that changing teams so often led to forgetting who my prior players were, and even teams. I would have to look at the profile of my coach to see the teams and their records, but I wanted more PLAYER information.</p>
+      <p>Specifically, I wanted to compare how my best players on one team compared to those from another. Creating cards for them, and browsing through them in an album seemed like a fun way to do that.</p>
+    </div>
+  </section>
+
+  <section class="about" id="how" aria-labelledby="howHead">
+    <h2 id="howHead">HOW IS THIS?</h2>
     <div class="about-panel">
       <p class="about-lead">Every card here is made by <b>Retro Bowl Card Maker</b>.<br>It takes two or more photos from the game Retro Bowl (Nintendo Switch) and turns them into a two-sided trading card.</p>
       <div class="becomes first" aria-hidden="true"><i>PHOTOS FROM THE GAME</i></div>
@@ -343,6 +376,19 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
         <figure class="shot card"><img src="data/demo/card-back.png" alt="Back of Robert Sarell's card: League Record banner for an 84-yard pass, key stats, 3 Retro Bowl rings, 4 MVP awards and career line" width="600" height="840" loading="lazy"><figcaption>Back</figcaption></figure>
       </div>
       <p class="about-note">It reads the numbers, rebuilds the player's face and pose from the game's own pixels, puts him in his team's colors, and picks the stats that stand out.</p>
+    </div>
+  </section>
+
+  <section class="about" id="faq" aria-labelledby="faqHead">
+    <h2 id="faqHead">FAQ</h2>
+    <div class="about-panel faq">
+      <details name="faq"><summary>When can I make cards of my players?</summary><p class="ans">I'm not sure if you will with this system. I may work it to a point where others can use it, but for now I've just made it for myself, for fun.</p></details>
+      <details name="faq"><summary>Where do the numbers come from?</summary><p class="ans">Straight from the player's stats screen in the game. Each number is checked against the others (completion percentage against attempts, averages against totals) before it goes on a card. The game's font makes some digits easy to mix up, like 3 and 8.</p></details>
+      <details name="faq"><summary>Is the pixel art drawn by hand?</summary><p class="ans">No. The player's face and body are rebuilt from the game's own pixels, taken from a photo of his player card, then dressed in his team's colors. The goal is for every card to look like it belongs in the game. (Or close anyway.)</p></details>
+      <details name="faq"><summary>What's the difference between Standard and League Record cards?</summary><p class="ans">Every player gets a Standard card, which covers his career: highlights, stats, rings and awards. Players who hold a league record also get a gold League Record Holder card that celebrates that record.</p></details>
+      <details name="faq"><summary>How are the stats on each card chosen?</summary><p class="ans">They depend on the position. Quarterbacks show passing yards and touchdowns, running backs show rushing yards and total touchdowns, and defenders show tackles plus sacks or interceptions. The back adds rates like completion percentage or yards per carry, plus anything that stands out.</p></details>
+      <details name="faq"><summary>Why are there only 7 teams?</summary><p class="ans">They're the teams I coached in this one save, four seasons each. Every card comes from that save.</p></details>
+      <details name="faq"><summary>Is this made by or affiliated with New Star Games?</summary><p class="ans">No. It's a fan project made for fun, not affiliated with New Star Games, and nothing is for sale. Retro Bowl is theirs.</p></details>
     </div>
   </section>
 
