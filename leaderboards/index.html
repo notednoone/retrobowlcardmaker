@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leaderboards | Retro Bowl Card Maker</title>
+<meta name="description" content="The top 3 at each position from Retro Bowl Card Maker's binder of player cards, shown as podiums.">
+<link rel="canonical" href="https://retrobowlcardmaker.com/leaderboards/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Retro Bowl Card Maker">
+<meta property="og:title" content="Leaderboards | Retro Bowl Card Maker">
+<meta property="og:description" content="The top 3 at each position from Retro Bowl Card Maker's binder of player cards, shown as podiums.">
+<meta property="og:url" content="https://retrobowlcardmaker.com/leaderboards/">
+<meta property="og:image" content="https://retrobowlcardmaker.com/og-image.png?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://retrobowlcardmaker.com/og-image.png?v=2">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#15112b">
+<style>
+/* VOICE: arcade end-of-season awards night. IDEA: a stadium podium ceremony per stat.
+   PICTURE: real cards standing on gold, silver, bronze blocks. COLOUR/TYPE: the site's night purple, yellow, red; Jersey 15.
+   LAYOUT: same header as the binder site, position tabs, a grid of podium boards, the rest of the field listed under each. */
+@font-face{font-family:"Jersey 15";src:url("../fonts/jersey-15.woff2") format("woff2");font-display:swap}
+:root{--night:#15112b;--panel:#2a2352;--ink:#0b0918;--yellow:#ffd23f;--red:#e8453c;--white:#f4f1ff;--muted:#a59fd0;
+ --gold:#ffd23f;--silver:#c9cfe6;--bronze:#d98b4b;--line:#3b3373}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--night)}
+body{margin:0;color:var(--white);font-family:"Jersey 15",ui-monospace,monospace;font-size:22px;line-height:1.1;letter-spacing:.02em;overflow-x:clip;
+ background:linear-gradient(rgba(255,255,255,.025) 50%,transparent 50%) 0 0/100% 4px,radial-gradient(1200px 600px at 50% -10%,#2d2466 0%,transparent 70%),var(--night);min-height:100vh}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{text-align:center;padding:38px 16px 0}
+.back{display:inline-block;color:var(--muted);text-decoration:none;font-size:19px;margin-bottom:18px}
+.back:hover{color:var(--yellow)}
+.kick{display:inline-block;background:var(--red);padding:6px 12px 3px;font-size:19px;letter-spacing:2px;box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
+h1{margin:22px 0 10px;font-weight:400;font-size:clamp(46px,8vw,92px);line-height:.95;color:var(--yellow);letter-spacing:2px;
+ text-shadow:4px 0 var(--ink),-4px 0 var(--ink),0 4px var(--ink),0 -4px var(--ink),8px 8px 0 var(--red)}
+.sub{margin:0 auto;max-width:620px;color:var(--muted);font-size:clamp(18px,2.2vw,22px);text-wrap:balance}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;margin:28px auto 0;padding:0 16px}
+.tabs a{display:inline-block;min-height:44px;padding:11px 18px 6px;background:#3a3170;color:var(--white);text-decoration:none;font-size:22px;letter-spacing:2px;box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
+.tabs a small{font-size:15px;color:var(--muted);margin-left:6px}
+.tabs a[aria-current]{background:var(--yellow);color:var(--ink)}.tabs a[aria-current] small{color:#5a4a10}
+.tabs a:active{transform:translate(4px,4px);box-shadow:0 0 0 4px var(--ink)}
+</style>
+<header class="top">
+  <a class="back" href="../#album">&#9664; Back to the binder</a><br>
+  <span class="kick">RETRO BOWL CARD MAKER</span>
+  <h1>LEADERBOARDS</h1>
+  <p class="sub">The top 3 at each position, for every player card in the binder.</p>
+  <nav class="tabs" id="tabs" aria-label="Position"></nav>
+</header>
+
+<style>
+.boards{max-width:1240px;margin:34px auto 0;padding:0 16px 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:34px 30px}
+.gnote{text-align:center;color:var(--muted);font-size:19px;margin:22px 16px -14px;min-height:1px}
+.board{background:var(--panel);box-shadow:0 0 0 4px var(--ink),8px 8px 0 4px var(--ink);padding:18px 18px 16px}
+.board h2{margin:0;font-weight:400;font-size:30px;letter-spacing:2px;color:var(--yellow);text-align:center}
+.board .note{margin:2px 0 0;text-align:center;font-size:17px;color:var(--muted)}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:10px;margin-top:16px;padding:0 6px}
+.spot{display:flex;flex-direction:column;align-items:center;text-align:center}
+.spot a{display:block;cursor:pointer;display:block;width:min(118px,100%);transition:transform .2s ease}
+.spot.p1 a{width:min(138px,100%)}
+.spot a:hover{transform:translateY(-6px) rotate(-2deg)}
+.spot a:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+.spot img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:5px 5px 0 rgba(0,0,0,.45)}
+.gold img{box-shadow:0 0 0 3px var(--gold),0 0 26px 4px rgba(255,210,63,.45),5px 5px 0 rgba(0,0,0,.45)}
+.who{margin:10px 0 6px;font-size:19px;line-height:1;min-height:2em;display:flex;flex-direction:column;justify-content:flex-end}
+.who span{color:var(--muted);font-size:16px;margin-top:3px}
+.board .note{margin:4px 0 0;text-align:center;font-size:17px;color:var(--muted)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted)}
+.block{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8px;color:var(--ink);box-shadow:0 0 0 4px var(--ink);
+ background:linear-gradient(180deg,rgba(255,255,255,.45) 0 6px,transparent 6px),var(--c)}
+.block b{font-weight:400;font-size:clamp(22px,3vw,30px);line-height:1;white-space:nowrap}
+.block i{font-style:normal;font-size:16px;letter-spacing:2px;opacity:.75;margin-top:4px}
+.p1 .block{height:104px}.p2 .block{height:78px}.p3 .block{height:58px}.gold .block{--c:var(--gold)}.silver .block{--c:var(--silver)}.bronze .block{--c:var(--bronze)}
+.rest{list-style:none;margin:16px 0 0;padding:0;border-top:4px dashed var(--line)}
+.rest li{display:grid;grid-template-columns:2.2em 1fr auto;gap:10px;align-items:baseline;padding:8px 4px 4px;font-size:19px;border-bottom:2px solid rgba(59,51,115,.6)}
+.rest li:last-child{border-bottom:0}
+.rest .n{color:var(--muted)}.rest .t{color:var(--muted);font-size:16px;margin-left:6px}.rest .v{white-space:nowrap;color:var(--yellow)}
+@media (max-width:600px){.board{padding:16px 10px 12px}.who{font-size:16px}.who span{font-size:14px}.p1 .block{height:88px}.p2 .block{height:66px}.p3 .block{height:50px}}
+</style>
+<p class="gnote" id="gnote"></p>
+<main class="boards" id="boards" aria-live="polite"></main>
+
+<style>
+footer{text-align:center;color:var(--muted);font-size:17px;line-height:1.5;padding:10px 20px 40px}
+</style>
+<footer>Ties share a place. Per-game and per-catch stats count players with at least 20 games.<br>Tap a card to see it in the binder.<br>Cards built from in-game screenshots of Retro Bowl (Nintendo Switch) by New Star Games. Fan collection, not affiliated.</footer>
+
+<script>
+{
+const MIN_G=20;
+const f0=n=>Math.round(n).toLocaleString('en-US'), f1=n=>n.toFixed(1);
+const GROUPS=[
+ {id:"all",label:"ALL",pos:null,note:"Every position together",boards:[
+   ["MOST RINGS","rings",f0,"RINGS"],["MOST MVPS","mvp",f0,"MVP",{min:1}]]},
+ {id:"qb",label:"QB",pos:["QB"],boards:[
+   ["PASSING YARDS","yds",f0,"YDS"],["PASSING TDS","td",f0,"TD"],["COMPLETION %","cmp",n=>f1(n)+"%","CMP",{rate:1}],["TD TO INT","tdint",n=>f1(n)+" : 1","RATIO",{rate:1}]]},
+ {id:"rb",label:"RB",pos:["RB"],boards:[
+   ["RUSHING YARDS","ryds",f0,"YDS"],["TOTAL TDS","ttd",f0,"TD"],["YARDS PER CARRY","ypc",f1,"AVG",{rate:1}],["RECEIVING YARDS","recyds",f0,"YDS"]]},
+ {id:"wr",label:"WR",pos:["WR"],boards:[
+   ["RECEIVING YARDS","yds",f0,"YDS"],["RECEIVING TDS","td",f0,"TD"],["RECEPTIONS","rec",f0,"REC"],["YARDS PER CATCH","ypr",f1,"AVG",{rate:1}]]},
+ {id:"te",label:"TE",pos:["TE"],boards:[
+   ["RECEIVING YARDS","yds",f0,"YDS"],["RECEIVING TDS","td",f0,"TD"],["RECEPTIONS","rec",f0,"REC"],["YARDS PER CATCH","ypr",f1,"AVG",{rate:1}]]},
+ {id:"def",label:"DEFENSE",pos:["LB","DL","DB","CB","S"],note:"Linebackers, linemen and backs together",boards:[
+   ["TACKLES","tck",f0,"TCK"],["INTERCEPTIONS","int",f0,"INT"],["SACKS","sck",f0,"SCK"],["FORCED FUMBLES","ff",f0,"FF"]]}
+];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let ROWS=[];
+function toRow(c){
+  const s=c.stats||{}, r={id:c.id,name:c.name,team:c.team,pos:c.position,thumb:c.thumb||c.front,g:s.g||0,rings:c.rings||0,mvp:s.mvp||0};
+  if(c.position==="QB"){Object.assign(r,{yds:s.yds,td:s.td});if(s.att)r.cmp=100*s.cmp/s.att;if(s.int)r.tdint=s.td/s.int}
+  else if(c.position==="RB"){Object.assign(r,{ryds:s.ryds,ttd:(s.rtd||0)+(s.rectd||0),recyds:s.recyds});if(s.ratt)r.ypc=s.ryds/s.ratt}
+  else if(c.position==="WR"||c.position==="TE"){Object.assign(r,{yds:s.yds,td:s.td,rec:s.rec});if(s.rec)r.ypr=s.yds/s.rec}
+  else Object.assign(r,{tck:s.tck,int:s.int,sck:s.sck,ff:s.ff});
+  return r;
+}
+function ranked(list,key,fmt,opt){
+  const s=list.filter(r=>r[key]!=null&&(!opt.rate||r.g>=MIN_G)&&(!opt.min||r[key]>=opt.min))
+    .sort((a,b)=>b[key]-a[key]||a.name.localeCompare(b.name));
+  let place=0,prev=null;
+  return s.map((r,i)=>{const shown=fmt(r[key]); if(shown!==prev){place=i+1;prev=shown} return {r,place,shown}});
+}
+const tie=(arr,x)=>arr.filter(y=>y.place===x.place).length>1;
+const label=(arr,x)=>(tie(arr,x)?"T":"")+x.place;
+const ord=(arr,x)=>tie(arr,x)?"T"+x.place:({1:"1ST",2:"2ND",3:"3RD"}[x.place]||x.place+"TH");
+const medal=p=>p===1?"gold":p===2?"silver":"bronze";
+function spot(x,arr,unit,slot,showPos){
+  const r=x.r;
+  return `<div class="spot ${slot} ${medal(x.place)}"><a href="../#card-${encodeURIComponent(r.id)}" aria-label="${esc(r.name)}, ${esc(r.team)}: ${esc(x.shown)} ${unit}, ${ord(arr,x)}. Open card"><img src="../data/${esc(r.thumb)}" alt="" width="480" height="672" loading="lazy"></a>
+   <p class="who">${esc(r.name)}<span>${showPos?esc(r.pos)+" · ":""}${esc(r.team)}</span></p>
+   <div class="block"><b>${esc(x.shown)}</b><i>${ord(arr,x)}</i></div></div>`;
+}
+function render(){
+  const id=(location.hash||"#all").slice(1), g=GROUPS.find(x=>x.id===id)||GROUPS[0];
+  const inG=(x,r)=>!x.pos||x.pos.includes(r.pos);
+  $("tabs").innerHTML=GROUPS.map(x=>`<a href="#${x.id}"${x===g?' aria-current="page"':""}>${x.label}<small>${ROWS.filter(r=>inG(x,r)).length}</small></a>`).join("");
+  $("gnote").textContent=g.note||"";
+  const list=ROWS.filter(r=>inG(g,r)), multi=!g.pos||g.pos.length>1;
+  $("boards").innerHTML=g.boards.map(([title,key,fmt,unit,opt={}])=>{
+    const arr=ranked(list,key,fmt,opt), top=arr.slice(0,3), rest=arr.slice(3);
+    const order=[[top[1],"p2"],[top[0],"p1"],[top[2],"p3"]].filter(a=>a[0]);
+    const note=opt.rate?`<p class="note">Min. ${MIN_G} games</p>`:"";
+    return `<section class="board" aria-label="${title}"><h2>${title}</h2>${note}
+      <div class="podium">${order.map(([x,c])=>spot(x,arr,unit,c,multi)).join("")}</div>
+      ${rest.length?`<ol class="rest" aria-label="Rest of the field">${rest.map(x=>`<li><span class="n">${label(arr,x)}</span><span>${esc(x.r.name)}<span class="t">${multi?esc(x.r.pos)+" · ":""}${esc(x.r.team)}</span></span><span class="v">${esc(x.shown)}</span></li>`).join("")}</ol>`:""}
+    </section>`}).join("");
+}
+addEventListener("hashchange",render);
+fetch("../data/manifest.json",{cache:"no-cache"}).then(r=>r.json()).then(m=>{
+  ROWS=(m.cards||[]).filter(c=>c&&c.kind!=="record"&&c.stats).map(toRow); render();
+}).catch(()=>{$("boards").innerHTML='<p class="empty">The leaderboards didn\'t load. Try refreshing the page.</p>'});
+}
+</script>
+<script data-goatcounter="https://retrobowl.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

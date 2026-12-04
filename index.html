@@ -134,6 +134,13 @@ main{max-width:1500px;margin:0 auto;padding:30px 20px 80px}
 /* ---------- Binder ---------- */
 .book-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 18px;color:var(--muted);font-size:20px}
 .book-bar .pg{min-width:200px;text-align:center}
+.lb-btn{margin-left:14px;display:inline-flex;align-items:center;gap:8px;padding:9px 14px 6px;background:var(--red);color:var(--white);text-decoration:none;font-size:20px;letter-spacing:2px;
+  box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
+.lb-btn:hover{background:#f25a50}
+.lb-btn:active{transform:translate(4px,4px);box-shadow:0 0 0 4px var(--ink)}
+.lb-btn svg{width:18px;height:18px;flex:none}
+@media (min-width:601px){.book-bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);column-gap:16px}.book-bar #barPrev{grid-column:2}.lb-btn{justify-self:start;margin-left:12px}}
+@media (max-width:600px){.book-bar{flex-wrap:wrap;row-gap:16px}.lb-btn{order:5;margin:0 auto}.book-bar::after{content:"";order:4;flex-basis:100%}}
 .turn{cursor:pointer;border:0;background:var(--yellow);color:var(--ink);font-size:26px;line-height:1;width:54px;height:54px;padding:0;
   box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
 .turn:hover{background:#ffe27a}
@@ -348,6 +355,7 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
       <button type="button" class="turn sm" id="barPrev" aria-label="Previous page">&#9664;</button>
       <span class="pg" id="pageInfo" aria-live="polite"></span>
       <button type="button" class="turn sm" id="barNext" aria-label="Next page">&#9654;</button>
+      <a class="lb-btn" href="leaderboards/">LEADERBOARDS<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><rect x="3" y="1" width="10" height="2"/><rect x="1" y="3" width="3" height="2"/><rect x="12" y="3" width="3" height="2"/><rect x="1" y="5" width="2" height="2"/><rect x="13" y="5" width="2" height="2"/><rect x="3" y="3" width="10" height="5"/><rect x="2" y="7" width="2" height="1"/><rect x="12" y="7" width="2" height="1"/><rect x="4" y="8" width="8" height="1"/><rect x="5" y="9" width="6" height="1"/><rect x="7" y="10" width="2" height="2"/><rect x="5" y="12" width="6" height="1"/><rect x="4" y="13" width="8" height="2"/></svg></a>
     </div>
     <div class="book-wrap">
       <div class="side"><button type="button" class="turn" id="sidePrev" aria-label="Previous page">&#9664;</button></div>
@@ -727,7 +735,18 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
   }
   function open(i){ lastFocus = document.activeElement; flipper.classList.remove("flipped"); show(i); dlg.showModal(); $("vFlip").focus(); document.body.style.overflow="hidden"; }
   function flip(){ flipper.classList.toggle("flipped"); }
-  dlg.addEventListener("close", () => { document.body.style.overflow=""; lastFocus && lastFocus.focus(); });
+  dlg.addEventListener("close", () => { document.body.style.overflow=""; lastFocus && lastFocus.focus();
+    if (location.hash.startsWith("#card-")) history.replaceState(null, "", location.pathname + location.search); });
+  // A link like /#card-<id> (from the leaderboards) opens that card in the viewer
+  function openFromHash(){
+    if (!location.hash.startsWith("#card-") || !state.all.length) return;
+    const id = decodeURIComponent(location.hash.slice(6));
+    if (!state.all.some(c => c.id === id)) return;
+    if (!state.view.some(c => c.id === id)){ state.team="ALL"; state.pos="ALL"; renderAll(); }
+    const i = state.view.findIndex(c => c.id === id);
+    if (i >= 0 && !dlg.open){ $("album").scrollIntoView({block:"start"}); open(i); }
+  }
+  addEventListener("hashchange", openFromHash);
   dlg.addEventListener("click", e => { if (e.target.classList.contains("viewer") || e.target.classList.contains("stage-row")) dlg.close(); });
   flipper.addEventListener("click", flip);
   $("vFlip").addEventListener("click", flip);
@@ -810,7 +829,7 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
   // ---- load ----
   fetch(MANIFEST, {cache:"no-cache"}).then(r => r.json()).then(m => {
     state.all = (m.cards||[]).filter(c => c && c.front && c.back && c.team && c.position);
-    renderAll();
+    renderAll(); openFromHash();
   }).catch(() => {
     $("binder").innerHTML = `<div class="empty-state"><strong>CAN'T FIND THE CARDS</strong>The card list didn't load. Try refreshing the page.</div>`;
   });

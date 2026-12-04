@@ -89,7 +89,14 @@
    "added": "2026-12-01",
    "thumb": "thumbs/aj-cowart-buf.png",
    "front": "img/aj-cowart-buf-front.png",
-   "back": "img/aj-cowart-buf-back.png"
+   "back": "img/aj-cowart-buf-back.png",
+   "stats": {
+    "g": 79,
+    "mvp": 0,
+    "rec": 206,
+    "yds": 3303,
+    "td": 47
+   }
   },
   {
    "id": "angelo-dodson-den",
@@ -101,7 +108,15 @@
    "added": "2026-12-01",
    "thumb": "thumbs/angelo-dodson-den.png",
    "front": "img/angelo-dodson-den-front.png",
-   "back": "img/angelo-dodson-den-back.png"
+   "back": "img/angelo-dodson-den-back.png",
+   "stats": {
+    "g": 59,
+    "mvp": 0,
+    "tck": 320,
+    "int": 1,
+    "sck": 6,
+    "ff": 1
+   }
   },
   {
    "id": "auden-liuget-den",
@@ -113,7 +128,17 @@
    "added": "2026-12-01",
    "thumb": "thumbs/auden-liuget-den.png",
    "front": "img/auden-liuget-den-front.png",
-   "back": "img/auden-liuget-den-back.png"
+   "back": "img/auden-liuget-den-back.png",
+   "stats": {
+    "g": 72,
+    "mvp": 0,
+    "ratt": 836,
+    "ryds": 4908,
+    "rtd": 64,
+    "rec": 100,
+    "recyds": 1110,
+    "rectd": 19
+   }
   },
   {
    "id": "camryn-parker-sea",
@@ -125,7 +150,14 @@
    "added": "2026-12-01",
    "thumb": "thumbs/camryn-parker-sea.png",
    "front": "img/camryn-parker-sea-front.png",
-   "back": "img/camryn-parker-sea-back.png"
+   "back": "img/camryn-parker-sea-back.png",
+   "stats": {
+    "g": 76,
+    "mvp": 0,
+    "rec": 418,
+    "yds": 9547,
+    "td": 86
+   }
   },
   {
    "id": "coleman-kizer-chi",
@@ -137,7 +169,14 @@
    "added": "2026-12-01",
    "thumb": "thumbs/coleman-kizer-chi.png",
    "front": "img/coleman-kizer-chi-front.png",
-   "back": "img/coleman-kizer-chi-back.png"
+   "back": "img/coleman-kizer-chi-back.png",
+   "stats": {
+    "g": 19,
+    "mvp": 0,
+    "rec": 93,
+    "yds": 2354,
+    "td": 29
+   }
   },
   {
    "id": "conor-beatty-pit",
@@ -149,7 +188,17 @@
    "added": "2026-12-01",
    "thumb": "thumbs/conor-beatty-pit.png",
    "front": "img/conor-beatty-pit-front.png",
-   "back": "img/conor-beatty-pit-back.png"
+   "back": "img/conor-beatty-pit-back.png",
+   "stats": {
+    "g": 71,
+    "mvp": 0,
+    "ratt": 655,
+    "ryds": 3636,
+    "rtd": 47,
+    "rec": 221,
+    "recyds": 2380,
+    "rectd": 16
+   }
   },
   {
    "id": "craig-hand-was",
@@ -161,7 +210,16 @@
    "added": "2026-12-01",
    "thumb": "thumbs/craig-hand-was.png",
    "front": "img/craig-hand-was-front.png",
-   "back": "img/craig-hand-was-back.png"
+   "back": "img/craig-hand-was-back.png",
+   "stats": {
+    "g": 81,
+    "mvp": 3,
+    "att": 1589,
+    "cmp": 1202,
+    "yds": 24806,
+    "td": 294,
+    "int": 70
+   }
   },
   {
    "id": "cyrus-dallas-pit",
@@ -173,7 +231,16 @@
    "added": "2026-12-01",
    "thumb": "thumbs/cyrus-dallas-pit.png",
    "front": "img/cyrus-dallas-pit-front.png",
-   "back": "img/cyrus-dallas-pit-back.png"
+   "back": "img/cyrus-dallas-pit-back.png",
+   "stats": {
+    "g": 75,
+    "mvp": 1,
+    "att": 1651,
+    "cmp": 1009,
+    "yds": 16763,
+    "td": 173,
+    "int": 120
+   }
   },
   {
    "id": "darwin-moxey-chi",
@@ -185,7 +252,16 @@
    "added": "2026-12-01",
    "thumb": "thumbs/darwin-moxey-chi.png",
    "front": "img/darwin-moxey-chi-front.png",
-   "back": "img/darwin-moxey-chi-back.png"
+   "back": "img/darwin-moxey-chi-back.png",
+   "stats": {
+    "g": 68,
+    "mvp": 1,
+    "att": 1408,
+    "cmp": 996,
+    "yds": 16608,
+    "td": 188,
+    "int": 71
+   }
   },
   {
    "id": "davon-mond-sea",
@@ -197,7 +273,16 @@
    "added": "2026-12-01",
    "thumb": "thumbs/davon-mond-sea.png",
    "front": "img/davon-mond-sea-front.png",
-   "back": "img/davon-mond-sea-back.png"
+   "back": "img/davon-mond-sea-back.png",
+   "stats": {
+    "g": 68,
+    "mvp": 3,
+    "att": 1315,
+    "cmp": 908,
+    "yds": 17305,
+    "td": 187,
+    "int": 73
+   }
   },
   {
    "id": "devin-whitney-sea",
@@ -209,7 +294,15 @@
    "added": "2026-12-01",
    "thumb": "thumbs/devin-whitney-sea.png",
    "front": "img/devin-whitney-sea-front.png",
-   "back": "img/devin-whitney-sea-back.png"
+   "back": "img/devin-whitney-sea-back.png",
+   "stats": {
+    "g": 52,
+    "mvp": 0,
+    "tck": 340,
+    "int": 6,
+    "sck": 1,
+    "ff": 1
+   }
   },
   {
    "id": "durham-roche-den",
@@ -221,7 +314,15 @@
    "added": "2026-12-01",
    "thumb": "thumbs/durham-roche-den.png",
    "front": "img/durham-roche-den-front.png",
-   "back": "img/durham-roche-den-back.png"
+   "back": "img/durham-roche-den-back.png",
+   "stats": {
+    "g": 80,
+    "mvp": 0,
+    "tck": 465,
+    "int": 10,
+    "sck": 4,
+    "ff": 2
+   }
   },
   {
    "id": "genard-morse-was",
@@ -233,7 +334,14 @@
    "added": "2026-12-01",
    "thumb": "thumbs/genard-morse-was.png",
    "front": "img/genard-morse-was-front.png",
-   "back": "img/genard-morse-was-back.png"
+   "back": "img/genard-morse-was-back.png",
+   "stats": {
+    "g": 57,
+    "mvp": 0,
+    "rec": 171,
+    "yds": 3052,
+    "td": 38
+   }
   },
   {
    "id": "jameis-goedert-sea",
@@ -245,7 +353,14 @@
    "added": "2026-12-01",
    "thumb": "thumbs/jameis-goedert-sea.png",
    "front": "img/jameis-goedert-sea-front.png",
-   "back": "img/jameis-goedert-sea-back.png"
+   "back": "img/jameis-goedert-sea-back.png",
+   "stats": {
+    "g": 20,
+    "mvp": 0,
+    "rec": 73,
+    "yds": 1266,
+    "td": 14
+   }
   },
   {
    "id": "jeremy-winn-was",
@@ -257,7 +372,17 @@
    "added": "2026-12-01",
    "thumb": "thumbs/jeremy-winn-was.png",
    "front": "img/jeremy-winn-was-front.png",
-   "back": "img/jeremy-winn-was-back.png"
+   "back": "img/jeremy-winn-was-back.png",
+   "stats": {
+    "g": 78,
+    "mvp": 0,
+    "ratt": 588,
+    "ryds": 3316,
+    "rtd": 60,
+    "rec": 143,
+    "recyds": 1607,
+    "rectd": 25
+   }
   },
   {
    "id": "jermar-long-pit",
@@ -269,7 +394,14 @@
    "added": "2026-12-01",
    "thumb": "thumbs/jermar-long-pit.png",
    "front": "img/jermar-long-pit-front.png",
-   "back": "img/jermar-long-pit-back.png"
+   "back": "img/jermar-long-pit-back.png",
+   "stats": {
+    "g": 57,
+    "mvp": 0,
+    "rec": 241,
+    "yds": 4371,
+    "td": 41
+   }
   },
   {
    "id": "jimmie-duck-den",
@@ -281,7 +413,16 @@
    "added": "2026-12-01",
    "thumb": "thumbs/jimmie-duck-den.png",
    "front": "img/jimmie-duck-den-front.png",
-   "back": "img/jimmie-duck-den-back.png"
+   "back": "img/jimmie-duck-den-back.png",
+   "stats": {
+    "g": 49,
+    "mvp": 2,
+    "att": 767,
+    "cmp": 610,
+    "yds": 14312,
+    "td": 192,
+    "int": 27
+   }
   },
   {
    "id": "joe-harper-buf",
@@ -293,7 +434,17 @@
    "added": "2026-12-01",
    "thumb": "thumbs/joe-harper-buf.png",
    "front": "img/joe-harper-buf-front.png",
-   "back": "img/joe-harper-buf-back.png"
+   "back": "img/joe-harper-buf-back.png",
+   "stats": {
+    "g": 59,
+    "mvp": 0,
+    "ratt": 475,
+    "ryds": 2909,
+    "rtd": 57,
+    "rec": 99,
+    "recyds": 1256,
+    "rectd": 14
+   }
   },
   {
    "id": "khalen-cain-pit",
@@ -305,7 +456,15 @@
    "added": "2026-12-01",
    "thumb": "thumbs/khalen-cain-pit.png",
    "front": "img/khalen-cain-pit-front.png",
-   "back": "img/khalen-cain-pit-back.png"
+   "back": "img/khalen-cain-pit-back.png",
+   "stats": {
+    "g": 31,
+    "mvp": 0,
+    "tck": 185,
+    "int": 7,
+    "sck": 0,
+    "ff": 0
+   }
   },
   {
    "id": "l.j.-fulton-pit",
@@ -317,7 +476,15 @@
    "added": "2026-12-01",
    "thumb": "thumbs/l.j.-fulton-pit.png",
    "front": "img/l.j.-fulton-pit-front.png",
-   "back": "img/l.j.-fulton-pit-back.png"
+   "back": "img/l.j.-fulton-pit-back.png",
+   "stats": {
+    "g": 40,
+    "mvp": 0,
+    "tck": 267,
+    "int": 0,
+    "sck": 5,
+    "ff": 0
+   }
   },
   {
    "id": "perrion-walker-buf",
@@ -329,7 +496,14 @@
    "added": "2026-12-01",
    "thumb": "thumbs/perrion-walker-buf.png",
    "front": "img/perrion-walker-buf-front.png",
-   "back": "img/perrion-walker-buf-back.png"
+   "back": "img/perrion-walker-buf-back.png",
+   "stats": {
+    "g": 71,
+    "mvp": 0,
+    "rec": 343,
+    "yds": 8324,
+    "td": 77
+   }
   },
   {
    "id": "picasso-adams-car",
@@ -341,7 +515,14 @@
    "added": "2026-12-01",
    "thumb": "thumbs/picasso-adams-car.png",
    "front": "img/picasso-adams-car-front.png",
-   "back": "img/picasso-adams-car-back.png"
+   "back": "img/picasso-adams-car-back.png",
+   "stats": {
+    "g": 40,
+    "mvp": 0,
+    "rec": 202,
+    "yds": 4922,
+    "td": 53
+   }
   },
   {
    "id": "rashod-moton-buf",
@@ -353,7 +534,15 @@
    "added": "2026-12-01",
    "thumb": "thumbs/rashod-moton-buf.png",
    "front": "img/rashod-moton-buf-front.png",
-   "back": "img/rashod-moton-buf-back.png"
+   "back": "img/rashod-moton-buf-back.png",
+   "stats": {
+    "g": 73,
+    "mvp": 0,
+    "tck": 573,
+    "int": 4,
+    "sck": 7,
+    "ff": 4
+   }
   },
   {
    "id": "robert-sarell-buf",
@@ -365,7 +554,16 @@
    "added": "2026-12-01",
    "thumb": "thumbs/robert-sarell-buf.png",
    "front": "img/robert-sarell-buf-front.png",
-   "back": "img/robert-sarell-buf-back.png"
+   "back": "img/robert-sarell-buf-back.png",
+   "stats": {
+    "g": 76,
+    "mvp": 4,
+    "att": 1343,
+    "cmp": 1000,
+    "yds": 20900,
+    "td": 237,
+    "int": 46
+   }
   },
   {
    "id": "rock-surtain-chi",
@@ -377,7 +575,14 @@
    "added": "2026-12-01",
    "thumb": "thumbs/rock-surtain-chi.png",
    "front": "img/rock-surtain-chi-front.png",
-   "back": "img/rock-surtain-chi-back.png"
+   "back": "img/rock-surtain-chi-back.png",
+   "stats": {
+    "g": 54,
+    "mvp": 0,
+    "rec": 221,
+    "yds": 4043,
+    "td": 36
+   }
   },
   {
    "id": "sam-succop-chi",
@@ -389,7 +594,17 @@
    "added": "2026-12-01",
    "thumb": "thumbs/sam-succop-chi.png",
    "front": "img/sam-succop-chi-front.png",
-   "back": "img/sam-succop-chi-back.png"
+   "back": "img/sam-succop-chi-back.png",
+   "stats": {
+    "g": 73,
+    "mvp": 1,
+    "ratt": 590,
+    "ryds": 3693,
+    "rtd": 55,
+    "rec": 353,
+    "recyds": 5317,
+    "rectd": 63
+   }
   },
   {
    "id": "taron-bartch-car",
@@ -401,7 +616,16 @@
    "added": "2026-12-01",
    "thumb": "thumbs/taron-bartch-car.png",
    "front": "img/taron-bartch-car-front.png",
-   "back": "img/taron-bartch-car-back.png"
+   "back": "img/taron-bartch-car-back.png",
+   "stats": {
+    "g": 79,
+    "mvp": 3,
+    "att": 1735,
+    "cmp": 1319,
+    "yds": 22547,
+    "td": 254,
+    "int": 65
+   }
   },
   {
    "id": "teddy-kinnard-car",
@@ -413,7 +637,17 @@
    "added": "2026-12-01",
    "thumb": "thumbs/teddy-kinnard-car.png",
    "front": "img/teddy-kinnard-car-front.png",
-   "back": "img/teddy-kinnard-car-back.png"
+   "back": "img/teddy-kinnard-car-back.png",
+   "stats": {
+    "g": 40,
+    "mvp": 0,
+    "ratt": 432,
+    "ryds": 2203,
+    "rtd": 30,
+    "rec": 59,
+    "recyds": 734,
+    "rectd": 11
+   }
   }
  ]
 }
