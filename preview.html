@@ -417,7 +417,6 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
 .crowdband canvas{position:absolute;inset:10px 0 0;width:100%;height:calc(100% - 10px);image-rendering:pixelated}
 </style>
 
-<div class="crowdband" aria-hidden="true"><canvas data-crowd="mix"></canvas></div>
 <style>
 .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;margin:28px auto 0;padding:0 16px}
 .tabs a{display:inline-block;min-height:44px;padding:11px 18px 6px;background:#3a3170;color:var(--white);text-decoration:none;font-size:22px;letter-spacing:2px;box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
@@ -470,7 +469,11 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
 .half{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:end;padding:26px;margin-top:6px}
 .frame{margin:0;text-align:center;position:relative}
 .frame img{display:block;width:100%;height:clamp(150px,18vw,240px);object-fit:contain;background:#000;box-shadow:0 0 0 4px var(--ink)}
-.frame.card img{background:none;box-shadow:none}
+.frame.plain img{background:none;box-shadow:none}
+.pair{position:relative;height:clamp(150px,18vw,240px)}
+.frame.card .pair img{position:absolute;top:0;height:100%;width:auto;background:none;box-shadow:4px 4px 0 rgba(0,0,0,.45);border-radius:8px}
+.pair .fr{left:50%;transform:translateX(-88%) rotate(-4deg);z-index:2}
+.pair .bk{left:50%;transform:translateX(-14%) rotate(5deg)}
 .frame figcaption{margin-top:12px;font-size:20px;color:var(--yellow);letter-spacing:2px}
 .frame figcaption b{font-weight:400;display:inline-block;background:var(--yellow);color:var(--ink);width:28px;margin-right:8px}
 .why{padding:22px 28px;margin-top:26px;font-size:21px;line-height:1.28;color:#e3dff8}
@@ -492,15 +495,14 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
 .faqp details[open] summary::before{content:"\2013";background:var(--red);color:var(--white)}
 .faqp summary:hover{color:var(--yellow)}
 .faqp .ans{margin:0 0 16px 44px;font-size:20px;line-height:1.25;color:#d9d4f5}
-@media (max-width:719px){.half{grid-template-columns:1fr;padding:18px}.frame img{height:auto;max-height:280px}.why,.faqp{padding:18px 16px 8px}.faqp .ans{margin-left:0}}
+@media (max-width:719px){.half{grid-template-columns:1fr;padding:18px}.frame img{height:auto;max-height:280px}.pair{height:230px}.frame.card .pair img{height:100%;max-height:none}.why,.faqp{padding:18px 16px 8px}.faqp .ans{margin-left:0}}
 </style>
-<div class="crowdband" aria-hidden="true"><canvas data-crowd="mix"></canvas></div>
 <section class="q" id="halftime" aria-labelledby="htHead">
   <div class="q-head"><span class="ql">HALFTIME</span><h2 id="htHead">HOW IT WORKS</h2><p>Two or more photos from the game become one two-sided card.</p></div>
   <div class="panel half">
-    <figure class="frame"><img src="data/demo/player-photo.jpg" alt="Photo of Robert Sarell's player card on the TV" loading="lazy"><figcaption><b>1</b>PHOTOS FROM THE GAME</figcaption></figure>
-    <figure class="frame"><img src="data/demo/stats-screen.jpg" alt="Photo of Robert Sarell's stats screen on the TV" loading="lazy"><figcaption><b>2</b>STATS READ AND CHECKED</figcaption></figure>
-    <figure class="frame card"><img src="data/demo/card-front.png" alt="Robert Sarell's finished card" loading="lazy"><figcaption><b>3</b>ONE PLAYER CARD</figcaption></figure>
+    <figure class="frame plain"><img src="data/demo/player-photo.jpg" alt="Photo of Robert Sarell's player card on the TV" loading="lazy"><figcaption><b>1</b>PHOTO OF THE PROFILE</figcaption></figure>
+    <figure class="frame"><img src="data/demo/stats-screen.jpg" alt="Photo of Robert Sarell's stats screen on the TV" loading="lazy"><figcaption><b>2</b>PHOTO OF THE STATS</figcaption></figure>
+    <figure class="frame card"><div class="pair"><img class="bk" src="data/demo/card-back.png" alt="Back of Robert Sarell's card" loading="lazy"><img class="fr" src="data/demo/card-front.png" alt="Front of Robert Sarell's card" loading="lazy"></div><figcaption><b>3</b>ONE PLAYER CARD</figcaption></figure>
   </div>
   <div class="panel why">
     <div class="why-text"><h3>WHY</h3>
@@ -525,7 +527,6 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
   </div>
 </section>
 
-<div class="crowdband" aria-hidden="true"><canvas data-crowd="mix"></canvas></div>
 <style>
 
 .as-field{max-width:1100px;margin:34px auto 0;padding:26px clamp(10px,3vw,34px) 34px;position:relative;
