@@ -28,8 +28,8 @@ body{margin:0;color:var(--white);font-family:"Jersey 15",ui-monospace,monospace;
 
 <style>
 .top{text-align:center;padding:38px 16px 0}
-.back{display:inline-block;color:var(--muted);text-decoration:none;font-size:19px;margin-bottom:18px}
-.back:hover{color:var(--yellow)}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin-bottom:18px;font-size:19px}
+.links a{color:var(--muted);text-decoration:none}.links a:hover{color:var(--yellow)}
 .kick{display:inline-block;background:var(--red);padding:6px 12px 3px;font-size:19px;letter-spacing:2px;box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
 h1{margin:22px 0 10px;font-weight:400;font-size:clamp(46px,8vw,92px);line-height:.95;color:var(--yellow);letter-spacing:2px;
  text-shadow:4px 0 var(--ink),-4px 0 var(--ink),0 4px var(--ink),0 -4px var(--ink),8px 8px 0 var(--red)}
@@ -41,7 +41,7 @@ h1{margin:22px 0 10px;font-weight:400;font-size:clamp(46px,8vw,92px);line-height
 .tabs a:active{transform:translate(4px,4px);box-shadow:0 0 0 4px var(--ink)}
 </style>
 <header class="top">
-  <a class="back" href="../#album">&#9664; Back to the binder</a><br>
+  <nav class="links" aria-label="Pages"><a href="../#album">&#9664; Back to the binder</a><a href="../all-stars/">All-Stars &#9654;</a></nav>
   <span class="kick">RETRO BOWL CARD MAKER</span>
   <h1>LEADERBOARDS</h1>
   <p class="sub">The top 3 at each position, for every player card in the binder.</p>

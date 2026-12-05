@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All-Stars | Retro Bowl Card Maker</title>
+<meta name="description" content="The best player card at each position from Retro Bowl Card Maker's binder, lined up as one All-Star team.">
+<link rel="canonical" href="https://retrobowlcardmaker.com/all-stars/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Retro Bowl Card Maker">
+<meta property="og:title" content="All-Stars | Retro Bowl Card Maker">
+<meta property="og:description" content="The best player card at each position from Retro Bowl Card Maker's binder, lined up as one All-Star team.">
+<meta property="og:url" content="https://retrobowlcardmaker.com/all-stars/">
+<meta property="og:image" content="https://retrobowlcardmaker.com/og-image.png?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://retrobowlcardmaker.com/og-image.png?v=2">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#15112b">
+<style>
+/* (All-Stars) VOICE: arcade end-of-season awards night. IDEA: a stadium podium ceremony per stat.
+   PICTURE: real cards standing on gold, silver, bronze blocks. COLOUR/TYPE: the site's night purple, yellow, red; Jersey 15.
+   LAYOUT: same header as the binder site, position tabs, a grid of podium boards, the rest of the field listed under each. */
+@font-face{font-family:"Jersey 15";src:url("../fonts/jersey-15.woff2") format("woff2");font-display:swap}
+:root{--night:#15112b;--panel:#2a2352;--ink:#0b0918;--yellow:#ffd23f;--red:#e8453c;--white:#f4f1ff;--muted:#a59fd0;
+ --gold:#ffd23f;--silver:#c9cfe6;--bronze:#d98b4b;--line:#3b3373}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--night)}
+body{margin:0;color:var(--white);font-family:"Jersey 15",ui-monospace,monospace;font-size:22px;line-height:1.1;letter-spacing:.02em;overflow-x:clip;
+ background:linear-gradient(rgba(255,255,255,.025) 50%,transparent 50%) 0 0/100% 4px,radial-gradient(1200px 600px at 50% -10%,#2d2466 0%,transparent 70%),var(--night);min-height:100vh}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{text-align:center;padding:38px 16px 0}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin-bottom:18px;font-size:19px}
+.links a{color:var(--muted);text-decoration:none}.links a:hover{color:var(--yellow)}
+.kick{display:inline-block;background:var(--red);padding:6px 12px 3px;font-size:19px;letter-spacing:2px;box-shadow:0 0 0 4px var(--ink),4px 4px 0 4px var(--ink)}
+h1{margin:22px 0 10px;font-weight:400;font-size:clamp(46px,8vw,92px);line-height:.95;color:var(--yellow);letter-spacing:2px;
+ text-shadow:4px 0 var(--ink),-4px 0 var(--ink),0 4px var(--ink),0 -4px var(--ink),8px 8px 0 var(--red)}
+.sub{margin:0 auto;max-width:640px;color:var(--muted);font-size:clamp(18px,2.2vw,22px);text-wrap:balance}
+</style>
+<header class="top">
+  <nav class="links" aria-label="Pages"><a href="../#album">&#9664; Back to the binder</a><a href="../leaderboards/">Leaderboards &#9654;</a></nav>
+  <span class="kick">RETRO BOWL CARD MAKER</span>
+  <h1>ALL-STARS</h1>
+  <p class="sub">The best player card at each position, lined up as one team.</p>
+</header>
+
+<style>
+.field{max-width:1100px;margin:34px auto 0;padding:26px clamp(10px,3vw,34px) 34px;position:relative;
+ background:repeating-linear-gradient(90deg,#3f9a3a 0 10%,#47a842 10% 20%);box-shadow:0 0 0 4px var(--ink),8px 8px 0 4px var(--ink)}
+.field::before{content:"";position:absolute;inset:10px;border:4px solid rgba(255,255,255,.55);pointer-events:none}
+.unit{position:relative;text-align:center}
+.unit h2{display:inline-block;margin:0 0 14px;font-weight:400;font-size:24px;letter-spacing:3px;background:var(--ink);color:var(--yellow);padding:6px 14px 3px}
+.row{display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,3vw,40px);flex-wrap:wrap}
+.row+.row{margin-top:22px}
+.los{position:relative;margin:26px 0 22px;height:0;border-top:4px dashed rgba(255,255,255,.75)}
+.los span{position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:var(--ink);color:var(--white);font-size:16px;letter-spacing:2px;padding:4px 10px 2px;white-space:nowrap}
+.slot{width:clamp(130px,16vw,170px);display:flex;flex-direction:column;align-items:center}
+.tag{background:var(--yellow);color:var(--ink);font-size:20px;letter-spacing:2px;padding:4px 10px 1px;box-shadow:0 0 0 3px var(--ink);margin-bottom:-4px;position:relative;z-index:1}
+.slot a{display:block;width:100%;transition:transform .2s ease}
+.slot a:hover{transform:translateY(-6px) rotate(-2deg)}
+.slot img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 0 0 3px var(--gold),0 0 22px 3px rgba(255,210,63,.4),6px 6px 0 rgba(0,0,0,.45)}
+.plate{margin-top:10px;width:100%;background:var(--ink);padding:7px 6px 5px;text-align:center}
+.plate b{display:block;font-weight:400;font-size:19px;line-height:1}
+.plate span{display:block;color:var(--muted);font-size:15px;margin-top:3px}
+.plate em{display:block;font-style:normal;color:var(--yellow);font-size:16px;margin-top:4px}
+.plate small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+.open{width:100%;aspect-ratio:5/7;display:grid;place-items:center;text-align:center;padding:12px;border:4px dashed rgba(255,255,255,.8);border-radius:8px;background:rgba(11,9,24,.35);color:var(--white);font-size:18px;line-height:1.1}
+.open strong{display:block;font-weight:400;font-size:34px;color:var(--yellow);margin-bottom:6px}
+@media (max-width:600px){.slot{width:calc(50% - 10px)}.row{gap:16px 12px}}
+</style>
+<main>
+  <section class="field" aria-label="All-Star lineup">
+    <div class="unit"><h2>DEFENSE</h2><div class="row" id="def"></div></div>
+    <div class="los" aria-hidden="true"><span>LINE OF SCRIMMAGE</span></div>
+    <div class="unit"><div class="row" id="off1"></div><div class="row" id="off2"></div><h2 style="margin:20px 0 0">OFFENSE</h2></div>
+  </section>
+</main>
+
+<style>
+.how{max-width:760px;margin:40px auto 0;padding:0 16px}
+.how details{background:var(--panel);box-shadow:0 0 0 4px var(--ink),8px 8px 0 4px var(--ink);padding:0 18px}
+.how summary{cursor:pointer;list-style:none;padding:16px 0 12px;font-size:24px;color:var(--yellow);letter-spacing:2px}
+.how summary::-webkit-details-marker{display:none}
+.how summary::before{content:"+ "}.how details[open] summary::before{content:"\2013 "}
+.how p{margin:0 0 14px;font-size:19px;line-height:1.3;color:#d9d4f5}
+footer{text-align:center;color:var(--muted);font-size:17px;line-height:1.5;padding:30px 20px 40px}
+</style>
+<section class="how">
+  <details><summary>HOW THE TEAM IS PICKED</summary>
+    <p>Each player gets an All-Star score out of 100 from the same four stats as his position's leaderboards. In each stat, the best player at that position counts as 100 and everyone else gets their share of it. The four are averaged.</p>
+    <p>Per-game and per-catch stats only count for players with at least 20 games. Defense takes the 3 best scores from linebackers, linemen and backs together.</p>
+    <p>A spot with no card yet stays open until one is made.</p>
+  </details>
+</section>
+<footer>Tap a card to see it in the binder.<br>Cards built from in-game screenshots of Retro Bowl (Nintendo Switch) by New Star Games. Fan collection, not affiliated.</footer>
+
+<script>
+{
+const MIN_G=20;
+const DEF=["LB","DL","DB","CB","S"];
+const UNITS={
+ QB:{pos:["QB"],keys:["yds","td","cmp","tdint"],rate:["cmp","tdint"]},
+ RB:{pos:["RB"],keys:["ryds","ttd","ypc","recyds"],rate:["ypc"]},
+ WR:{pos:["WR"],keys:["yds","td","rec","ypr"],rate:["ypr"]},
+ TE:{pos:["TE"],keys:["yds","td","rec","ypr"],rate:["ypr"]},
+ OL:{pos:["OL"],keys:[],rate:[]},
+ DEF:{pos:DEF,keys:["tck","int","sck","ff"],rate:[]}
+};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+function toRow(c){
+  const s=c.stats||{}, r={id:c.id,name:c.name,team:c.team,pos:c.position,thumb:c.thumb||c.front,g:s.g||0};
+  if(c.position==="QB"){Object.assign(r,{yds:s.yds,td:s.td});if(s.att)r.cmp=s.cmp/s.att;if(s.int)r.tdint=s.td/s.int}
+  else if(c.position==="RB"){Object.assign(r,{ryds:s.ryds,ttd:(s.rtd||0)+(s.rectd||0),recyds:s.recyds});if(s.ratt)r.ypc=s.ryds/s.ratt}
+  else if(c.position==="WR"||c.position==="TE"){Object.assign(r,{yds:s.yds,td:s.td,rec:s.rec});if(s.rec)r.ypr=s.yds/s.rec}
+  else Object.assign(r,{tck:s.tck,int:s.int,sck:s.sck,ff:s.ff});
+  return r;
+}
+function scored(rows,u){
+  const L=rows.filter(r=>u.pos.includes(r.pos)); if(!L.length)return [];
+  const ok=(r,k)=>r[k]!=null&&!(u.rate.includes(k)&&r.g<MIN_G);
+  const best={}; u.keys.forEach(k=>best[k]=Math.max(0,...L.filter(r=>ok(r,k)).map(r=>r[k])));
+  L.forEach(r=>{r.score=u.keys.length?100*u.keys.reduce((a,k)=>a+(ok(r,k)&&best[k]?r[k]/best[k]:0),0)/u.keys.length:0});
+  return L.sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name));
+}
+function slot(label,r,next){
+  if(!r) return `<div class="slot"><span class="tag">${label}</span><div class="open"><div><strong>${label}</strong>Open spot<br>No card yet</div></div></div>`;
+  return `<div class="slot"><span class="tag">${label}</span>
+   <a href="../#card-${encodeURIComponent(r.id)}" aria-label="${label}: ${esc(r.name)}, ${esc(r.team)}. All-Star score ${Math.round(r.score)}. Open card"><img src="../data/${esc(r.thumb)}" alt="" width="480" height="672"></a>
+   <div class="plate"><b>${esc(r.name)}</b><span>${label==="DEF"||DEF.includes(label)?"":""}${esc(r.pos)} · ${esc(r.team)}</span><em>SCORE ${Math.round(r.score)}</em>${next?`<small>Next: ${esc(next.name)} (${Math.round(next.score)})</small>`:""}</div></div>`;
+}
+function render(rows){
+  const s={};for(const k in UNITS)s[k]=scored(rows,UNITS[k]);
+  const d=s.DEF;
+  $("def").innerHTML=[0,1,2].map(i=>slot(d[i]?d[i].pos:"DEF",d[i],i===2?d[3]:null)).join("");
+  $("off1").innerHTML=slot("WR",s.WR[0],s.WR[1])+slot("OL",s.OL[0],s.OL[1])+slot("TE",s.TE[0],s.TE[1]);
+  $("off2").innerHTML=slot("QB",s.QB[0],s.QB[1])+slot("RB",s.RB[0],s.RB[1]);
+}
+fetch("../data/manifest.json",{cache:"no-cache"}).then(r=>r.json()).then(m=>{
+  render((m.cards||[]).filter(c=>c&&c.kind!=="record"&&c.stats).map(toRow));
+}).catch(()=>{$("def").innerHTML='<p>The team didn\'t load. Try refreshing the page.</p>'});
+}
+</script>
+<script data-goatcounter="https://retrobowl.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
