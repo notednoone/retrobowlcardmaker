@@ -58,7 +58,7 @@ h1{margin:22px 0 10px;font-weight:400;font-size:clamp(46px,8vw,92px);line-height
 .slot a{display:block;width:100%;transition:transform .2s ease}
 .slot a:hover{transform:translateY(-6px) rotate(-2deg)}
 .slot img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 0 0 3px var(--gold),0 0 22px 3px rgba(255,210,63,.4),6px 6px 0 rgba(0,0,0,.45)}
-.plate{margin-top:10px;width:100%;background:var(--ink);padding:7px 6px 5px;text-align:center}
+.plate{margin-top:10px;width:100%;background:var(--ink);padding:8px 6px 6px;text-align:center;border-radius:8px}
 .plate b{display:block;font-weight:400;font-size:19px;line-height:1}
 .plate span{display:block;color:var(--muted);font-size:15px;margin-top:3px}
 .plate em{display:block;font-style:normal;color:var(--yellow);font-size:16px;margin-top:4px}
@@ -72,7 +72,7 @@ h1{margin:22px 0 10px;font-weight:400;font-size:clamp(46px,8vw,92px);line-height
     <svg class="yards" id="yards" aria-hidden="true"></svg>
     <div class="unit"><h2>OFFENSE</h2><div class="row" id="off2"></div><div class="row" id="off1"></div></div>
     <div class="los" id="los" aria-hidden="true"></div>
-    <div class="unit"><div class="row" id="def"></div><h2 style="margin:20px 0 0">DEFENSE</h2></div>
+    <div class="unit"><h2>DEFENSE</h2><div class="row" id="def"></div></div>
   </section>
 </main>
 
@@ -139,7 +139,12 @@ function render(rows){
 }
 // Yard lines: the line of scrimmage is the 50, with lines every 5 yards and 1-yard ticks between
 const field=document.querySelector(".field"), svg=$("yards");
+function evenPlates(){ // every info plate gets the height of the tallest one
+  const P=[...document.querySelectorAll(".plate")]; P.forEach(p=>p.style.minHeight="");
+  const h=Math.max(0,...P.map(p=>p.offsetHeight)); P.forEach(p=>p.style.minHeight=h+"px");
+}
 function drawYards(){
+  evenPlates();
   const W=field.clientWidth,H=field.clientHeight,los=$("los"); if(!W||!H)return;
   const y50=los.offsetTop, step=W<600?70:95, yd=step/5, m=14, inner=W-2*m, small=W<600;
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
