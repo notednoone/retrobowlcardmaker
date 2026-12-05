@@ -534,10 +534,11 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
     <p>The problem was that changing teams so often led to forgetting who my prior players were, and even teams. I would have to look at the profile of my coach to see the teams and their records, but I wanted more PLAYER information.</p>
     <p>Specifically, I wanted to compare how my best players on one team compared to those from another. Creating cards for them, and browsing through them in an album seemed like a fun way to do that.</p></div>
     <aside class="glance" aria-label="The save so far"><h4>THE SAVE SO FAR</h4>
-      <div class="gl"><b id="glTeams">8</b><span>TEAMS COACHED</span></div>
-      <div class="gl"><b id="glSeasons">32</b><span>SEASONS</span></div>
+      <div class="gl"><b id="glTeams">9</b><span>TEAMS COACHED</span></div>
+      <div class="gl"><b id="glSeasons">36</b><span>SEASONS</span></div>
+      <div class="gl"><b id="glRecord">519-93</b><span>RECORD</span></div>
+      <div class="gl"><b id="glTitles">20</b><span>RETRO BOWL TITLES</span></div>
       <div class="gl"><b id="glCards">28</b><span>PLAYERS CARDED</span></div>
-      <div class="gl lost"><b>1</b><span>TEAM LOST TO HISTORY</span></div>
     </aside>
   </div>
   <div class="panel faqp">
@@ -632,11 +633,20 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
 .stint.lost .hof{color:var(--muted);font-size:19px}
 .tbd{text-align:center;color:var(--ink);font-size:19px;margin:0 0 20px;text-shadow:0 2px 0 rgba(255,255,255,.3)}
 .night .tbd{color:var(--muted);text-shadow:none}
+.stint .tally{display:inline-block;margin-left:14px;font-size:20px;color:var(--yellow);letter-spacing:1px}
+.seasons{grid-column:1/-1;list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.seasons li{background:#000;padding:8px 10px 6px;box-shadow:inset 0 0 0 2px #2b2b2b;display:grid;gap:2px}
+.seasons .yr{color:var(--muted);font-size:15px;letter-spacing:1px}
+.seasons .rec{color:var(--white);font-size:26px;line-height:1}
+.seasons .fin{color:#c9c4ee;font-size:16px}
+.seasons li.champ{box-shadow:inset 0 0 0 2px var(--gold)}
+.seasons li.champ .fin{color:var(--yellow)}
+.stint .hof.none{color:var(--muted);font-size:19px}
+@media (max-width:600px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.stint .tally{display:block;margin:4px 0 0}}
 @media (max-width:600px){.stints{padding-left:34px}.stints::before{left:10px}.stint::before{left:-32px}.pen{width:60px;height:40px}.stint h3{font-size:24px}}
 </style>
 <section class="q" id="save" aria-labelledby="saveHead">
   <div class="q-head"><span class="ql">4TH QUARTER</span><h2 id="saveHead">THE SAVE</h2><p>One coach, every team, four seasons each.</p></div>
-  <p class="tbd">Order and records coming soon. For now the stints are listed A to Z.</p>
   <ol class="stints" id="stints"></ol>
 </section>
 
@@ -1238,8 +1248,8 @@ fetch("data/manifest.json",{cache:"no-cache"}).then(r=>r.json()).then(m=>{
 </script>
 <script>
 { // ---------- Game day: sky, crowd, scoreboard, The Save ----------
-const TEAMC={"BUF": ["#00338D", "#C60C30"], "CAR": ["#0085CA", "#101820"], "CHI": ["#0B162A", "#C83803"], "DEN": ["#FB4F14", "#002244"], "PIT": ["#101820", "#FFB612"], "SEA": ["#002244", "#69BE28"], "WAS": ["#5A1414", "#FFB612"], "NO": ["#D3BC8D", "#101820"]};
-const NAMES={BUF:"Buffalo",CAR:"Carolina",CHI:"Chicago",DEN:"Denver",PIT:"Pittsburgh",SEA:"Seattle",WAS:"Washington",NO:"New Orleans"};
+const TEAMC={"BUF": ["#00338D", "#C60C30"], "CAR": ["#0085CA", "#101820"], "CHI": ["#0B162A", "#C83803"], "DEN": ["#FB4F14", "#002244"], "PIT": ["#101820", "#FFB612"], "SEA": ["#002244", "#69BE28"], "WAS": ["#5A1414", "#FFB612"], "NO": ["#D3BC8D", "#101820"], "TEN": ["#4B92DB", "#0C2340"]};
+const NAMES={TEN:"Tennessee",BUF:"Buffalo",CAR:"Carolina",CHI:"Chicago",DEN:"Denver",PIT:"Pittsburgh",SEA:"Seattle",WAS:"Washington",NO:"New Orleans"};
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const root=document.documentElement, $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1299,12 +1309,27 @@ if(!reduce){
 // ---------- The Save: stints from the cards ----------
 fetch("data/manifest.json",{cache:"no-cache"}).then(r=>r.json()).then(m=>{
   const cards=(m.cards||[]).filter(c=>c&&c.kind!=="record"), REC=new Set((m.cards||[]).filter(c=>c&&c.kind==="record").map(c=>c.id.replace(/-record$/,"")));
-  const teams=[...new Set(cards.map(c=>c.team))].sort();
-  const stint=t=>{const L=cards.filter(c=>c.team===t),[c1,c2]=TEAMC[t]||["#888888","#444444"];
-    return `<li class="stint panel" data-team="${esc(t)}" style="--c1:${c1};--c2:${c2}"><span class="pen" aria-hidden="true"></span><h3>${esc(NAMES[t]||t)}<small>${esc(t)}</small></h3><p class="meta">Seasons and record coming soon · ${L.length} Hall of Famer${L.length===1?"":"s"} carded</p>
-     <div class="hof">${L.map(c=>`<a href="#card-${encodeURIComponent(c.id)}"${REC.has(c.id)?' class="rec"':''} title="${esc(c.name)}, ${esc(c.position)}${REC.has(c.id)?" · League record holder":""}"><img src="data/${esc(c.thumb)}" alt="${esc(c.name)}" loading="lazy" width="480" height="672"></a>`).join("")}</div></li>`};
-  $("stints").innerHTML=teams.map(stint).join("")+`<li class="stint panel lost" data-team="NO" style="--c1:#D3BC8D;--c2:#101820"><span class="pen" aria-hidden="true"></span><h3>New Orleans<small>NO</small></h3><p class="meta">Four seasons, but forgot to assign anyone to the Hall of Fame!</p><div class="hof">Lost to history.</div></li>`;
-  $("glTeams").textContent=teams.length+1; $("glSeasons").textContent=(teams.length+1)*4; $("glCards").textContent=cards.length;
+  // Read from the game's "Your History" screens. Year 1 starts after week 1, so it isn't listed.
+  const SAVE=[
+   ["CHI",[[2,"12-5","Wild Card"],[3,"10-7","Wild Card"],[4,"15-2","Wild Card"],[5,"17-0","Champions"]]],
+   ["PIT",[[6,"8-9","AFC NOR 3rd"],[7,"13-4","Divisional"],[8,"13-4","Champions"],[9,"15-2","Champ Rnd"]]],
+   ["SEA",[[10,"11-6","Wild Card"],[11,"16-1","Champ Rnd"],[12,"15-2","Champ Rnd"],[13,"15-2","Champions"]]],
+   ["BUF",[[14,"13-4","AFC Champs"],[15,"14-3","Champions"],[16,"15-2","Champions"],[17,"17-0","Champions"]]],
+   ["WAS",[[18,"10-7","Champions"],[19,"14-3","Champions"],[20,"16-1","Champions"],[21,"15-2","Champions"]]],
+   ["TEN",[[22,"10-7","Wild Card"],[23,"16-1","AFC SOU 1st"],[24,"16-1","Champions"],[25,"17-0","Champions"]]],
+   ["CAR",[[26,"13-4","Divisional"],[27,"16-1","Champions"],[28,"15-2","Champions"],[29,"16-1","Champions"]]],
+   ["DEN",[[30,"15-2","AFC Champs"],[31,"17-0","Champions"],[32,"17-0","Champions"],[33,"17-0","Champions"]]],
+   ["NO",[[34,"13-4","Divisional"],[35,"15-2","Wild Card"],[36,"15-2","Champions"],[37,"17-0","Champions"]]]];
+  const wl=S=>S.reduce((a,[,r])=>{const[w,l]=r.split("-").map(Number);return[a[0]+w,a[1]+l]},[0,0]);
+  const titles=S=>S.filter(s=>s[2]==="Champions").length;
+  const stint=([t,S])=>{const L=cards.filter(c=>c.team===t),[c1,c2]=TEAMC[t]||["#888888","#444444"],[w,l]=wl(S),n=titles(S),lost=t==="NO";
+    const seasons=`<ol class="seasons">${S.map(([y,r,f])=>`<li${f==="Champions"?' class="champ"':""}><span class="yr">YR ${y}</span><span class="rec">${r}</span><span class="fin">${f==="Champions"?"&#9733; ":""}${esc(f)}</span></li>`).join("")}</ol>`;
+    const hof=lost?`<div class="hof none">Lost to history.</div>`:L.length?`<div class="hof">${L.map(c=>`<a href="#card-${encodeURIComponent(c.id)}"${REC.has(c.id)?' class="rec"':''} title="${esc(c.name)}, ${esc(c.position)}${REC.has(c.id)?" · League record holder":""}"><img src="data/${esc(c.thumb)}" alt="${esc(c.name)}" loading="lazy" width="480" height="672"></a>`).join("")}</div>`:`<div class="hof none">No cards yet.</div>`;
+    const note=lost?"Four seasons, but forgot to assign anyone to the Hall of Fame!":L.length?`${L.length} Hall of Famer${L.length===1?"":"s"} carded`:"No Hall of Famers carded yet";
+    return `<li class="stint panel${lost?" lost":""}" data-team="${esc(t)}" style="--c1:${c1};--c2:${c2}"><span class="pen" aria-hidden="true"></span><h3>${esc(NAMES[t]||t)}<small>${esc(t)}</small><span class="tally">${w}-${l}${n?` · ${n} title${n>1?"s":""}`:""}</span></h3><p class="meta">Years ${S[0][0]}–${S[3][0]} · ${note}</p>${seasons}${hof}</li>`};
+  $("stints").innerHTML=SAVE.map(stint).join("");
+  const all=SAVE.flatMap(s=>s[1]),[W,Lo]=wl(all);
+  $("glTeams").textContent=SAVE.length; $("glSeasons").textContent=all.length; $("glTitles").textContent=titles(all); $("glRecord").textContent=W+"-"+Lo; $("glCards").textContent=cards.length;
   frame();
 });
 frame(); addEventListener("load",frame); addEventListener("resize",()=>crowds.forEach(paint));
