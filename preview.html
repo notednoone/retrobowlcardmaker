@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
  radial-gradient(2px 2px at 52% 44%,#fff 99%,transparent),radial-gradient(2px 2px at 6% 50%,#fff 99%,transparent),radial-gradient(2px 2px at 86% 52%,#fff 99%,transparent)}
 .cloud{position:absolute;width:150px;height:44px;image-rendering:pixelated;opacity:calc(1 - var(--night,0) * .7)}
 .cloud i{position:absolute;background:#fff;box-shadow:0 6px 0 rgba(120,170,220,.35)}
-.blimp{position:absolute;top:16vh;left:0;width:150px;height:60px;transform:translateX(var(--blimpx,-200px))}
+.blimp{position:absolute;top:16vh;left:0;width:150px;height:60px;transform:translateX(var(--blimpx,-200px)) scaleX(-1)}
 @media (prefers-reduced-motion:reduce){.blimp{display:none}}
 </style>
 <div class="sky" aria-hidden="true">
@@ -61,8 +61,9 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .qtrs a{color:#8e88c4;text-decoration:none;font-size:18px;letter-spacing:2px;padding:7px 10px 4px;white-space:nowrap;border:2px solid transparent}
 .qtrs a:hover{color:var(--white)}
 .qtrs a[aria-current]{color:var(--ink);background:var(--yellow);border-color:var(--yellow)}
-.clock{font-size:26px;color:var(--red);background:#000;padding:4px 10px 1px;letter-spacing:3px;min-width:5.2em;text-align:center;box-shadow:inset 0 0 0 2px #2b2b2b;white-space:nowrap}
-.clock b{font-weight:400;color:var(--yellow);margin-right:8px}
+.clock{flex:none;width:186px;display:flex;justify-content:space-between;font-size:26px;color:var(--red);background:#000;padding:4px 12px 1px;letter-spacing:3px;box-shadow:inset 0 0 0 2px #2b2b2b;white-space:nowrap;font-variant-numeric:tabular-nums}
+.clock b{font-weight:400;color:var(--yellow)}
+@media (max-width:520px){.clock{width:156px;font-size:22px;padding:4px 8px 1px}}
 .board-nav .share-wrap{position:relative}
 .board-nav .share-btn{font-size:18px;padding:7px 12px 4px}
 .board-nav .share-pop{left:auto;right:0;transform:none;top:calc(100% + 14px)}
@@ -473,7 +474,15 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
 .frame figcaption{margin-top:12px;font-size:20px;color:var(--yellow);letter-spacing:2px}
 .frame figcaption b{font-weight:400;display:inline-block;background:var(--yellow);color:var(--ink);width:28px;margin-right:8px}
 .why{padding:22px 28px;margin-top:26px;font-size:21px;line-height:1.28;color:#e3dff8}
-.why p{margin:0 0 12px;max-width:820px}.why p:last-child{margin:0}
+.why{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;align-items:start}
+.why p{margin:0 0 12px}.why p:last-child{margin:0}
+.glance{background:#000;padding:14px 16px;box-shadow:inset 0 0 0 3px #2b2b2b}
+.glance h4{margin:0 0 10px;font-weight:400;color:var(--yellow);font-size:18px;letter-spacing:2px;text-align:center}
+.gl{display:flex;align-items:baseline;gap:12px;padding:6px 0;border-top:2px dashed #2b2b2b}
+.gl b{font-weight:400;color:var(--red);font-size:40px;line-height:1;min-width:1.6em;text-align:right}
+.gl span{color:#d9d4f5;font-size:17px;letter-spacing:1px}
+.gl.lost b{color:#9ea3b8}
+@media (max-width:860px){.why{grid-template-columns:1fr}}
 .why h3,.faqp h3{margin:0 0 12px;font-weight:400;color:var(--yellow);font-size:26px;letter-spacing:2px}
 .faqp{padding:22px 28px 10px;margin-top:26px}
 .faqp details{border-top:4px dashed var(--line)}.faqp details:first-of-type{border-top:0}
@@ -494,10 +503,16 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
     <figure class="frame card"><img src="data/demo/card-front.png" alt="Robert Sarell's finished card" loading="lazy"><figcaption><b>3</b>ONE PLAYER CARD</figcaption></figure>
   </div>
   <div class="panel why">
-    <h3>WHY</h3>
+    <div class="why-text"><h3>WHY</h3>
     <p>I have played a lot of Retro Bowl over the years and for one save file I decided to play one coach who changes teams every four seasons.</p>
     <p>The problem was that changing teams so often led to forgetting who my prior players were, and even teams. I would have to look at the profile of my coach to see the teams and their records, but I wanted more PLAYER information.</p>
-    <p>Specifically, I wanted to compare how my best players on one team compared to those from another. Creating cards for them, and browsing through them in an album seemed like a fun way to do that.</p>
+    <p>Specifically, I wanted to compare how my best players on one team compared to those from another. Creating cards for them, and browsing through them in an album seemed like a fun way to do that.</p></div>
+    <aside class="glance" aria-label="The save so far"><h4>THE SAVE SO FAR</h4>
+      <div class="gl"><b id="glTeams">8</b><span>TEAMS COACHED</span></div>
+      <div class="gl"><b id="glSeasons">32</b><span>SEASONS</span></div>
+      <div class="gl"><b id="glCards">28</b><span>PLAYERS CARDED</span></div>
+      <div class="gl lost"><b>1</b><span>TEAM LOST TO HISTORY</span></div>
+    </aside>
   </div>
   <div class="panel faqp">
     <h3>FAQ</h3>
@@ -586,7 +601,6 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
 </style>
 <section class="q" id="save" aria-labelledby="saveHead">
   <div class="q-head"><span class="ql">4TH QUARTER</span><h2 id="saveHead">THE SAVE</h2><p>One coach, every team, four seasons each.</p></div>
-  <div class="save-crowd" aria-hidden="true"><canvas id="saveCanvas" data-crowd="mix"></canvas><span class="now" id="saveNow">THE CROWD</span></div>
   <p class="tbd">Order and records coming soon. For now the stints are listed A to Z.</p>
   <ol class="stints" id="stints"></ol>
 </section>
@@ -1247,18 +1261,15 @@ if(!reduce){
   crowds.forEach(c=>io.observe(c.cv));
 }
 
-// ---------- The Save: stints from the cards, crowd takes each team's colours ----------
+// ---------- The Save: stints from the cards ----------
 fetch("data/manifest.json",{cache:"no-cache"}).then(r=>r.json()).then(m=>{
   const cards=(m.cards||[]).filter(c=>c&&c.kind!=="record");
   const teams=[...new Set(cards.map(c=>c.team))].sort();
   const stint=t=>{const L=cards.filter(c=>c.team===t),[c1,c2]=TEAMC[t]||["#888888","#444444"];
     return `<li class="stint panel" data-team="${esc(t)}" style="--c1:${c1};--c2:${c2}"><span class="pen" aria-hidden="true"></span><h3>${esc(NAMES[t]||t)}<small>${esc(t)}</small></h3><p class="meta">Seasons and record coming soon · ${L.length} Hall of Famer${L.length===1?"":"s"} carded</p>
      <div class="hof">${L.map(c=>`<a href="#card-${encodeURIComponent(c.id)}" title="${esc(c.name)}, ${esc(c.position)}"><img src="data/${esc(c.thumb)}" alt="${esc(c.name)}" loading="lazy" width="480" height="672"></a>`).join("")}</div></li>`};
-  $("stints").innerHTML=teams.map(stint).join("")+`<li class="stint panel lost" data-team="NO" style="--c1:#D3BC8D;--c2:#101820"><span class="pen" aria-hidden="true"></span><h3>New Orleans<small>NO</small></h3><p class="meta">Four seasons, no Hall of Fame step</p><div class="hof">Lost to history.</div></li>`;
-  const sc=crowds.find(c=>c.cv.id==="saveCanvas");
-  const io=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(!v)return;
-    const t=v.target.dataset.team,[c1,c2]=TEAMC[t]; sc.pal=[c1,c2,c1,c2,"#f4f1ff",c1,c2]; paint(sc); $("saveNow").textContent=(NAMES[t]||t).toUpperCase()+" FANS"},{rootMargin:"-40% 0px -45% 0px"});
-  document.querySelectorAll(".stint").forEach(s=>io.observe(s));
+  $("stints").innerHTML=teams.map(stint).join("")+`<li class="stint panel lost" data-team="NO" style="--c1:#D3BC8D;--c2:#101820"><span class="pen" aria-hidden="true"></span><h3>New Orleans<small>NO</small></h3><p class="meta">Four seasons, but forgot to assign anyone to the Hall of Fame!</p><div class="hof">Lost to history.</div></li>`;
+  $("glTeams").textContent=teams.length+1; $("glSeasons").textContent=(teams.length+1)*4; $("glCards").textContent=cards.length;
   frame();
 });
 frame(); addEventListener("load",frame); addEventListener("resize",()=>crowds.forEach(paint));
