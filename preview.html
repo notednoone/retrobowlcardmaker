@@ -375,6 +375,7 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
   .soon::after{animation:none}
 }
 .about,.updates{display:none}
+.turf .book-bar .pg{color:#fff;font-size:22px;letter-spacing:1px;text-shadow:2px 0 var(--ink),-2px 0 var(--ink),0 2px var(--ink),0 -2px var(--ink),3px 3px 0 var(--ink)}
 .pocket::before{background:#221c46}
 </style>
 <div class="turf"><main>
@@ -560,6 +561,14 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
 @media (max-width:600px){.as-slot{--sw:calc(50vw - 30px);width:calc(50% - 10px)}.as-row{gap:16px 12px}.as-slot.drop{margin-top:0}.as-star{width:62px;left:-12px}.as-star .num{font-size:22px}}
 
 .as-field{box-shadow:0 0 0 4px var(--ink),var(--sx) var(--sy) 0 4px rgba(0,0,0,.28);margin-top:0}
+.as-field .as-row{display:grid;justify-items:center;align-items:start;gap:0;flex-wrap:nowrap}
+#asOff2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#asOff1,#asDef{grid-template-columns:repeat(3,minmax(0,1fr))}
+.as-field .as-slot{width:var(--sw)}
+.as-field .as-slot.drop{margin-top:0}
+.as-field .as-plate{display:none}
+.as-field .as-unit:last-of-type h2{margin-top:34px}
+@media (max-width:600px){.as-field .as-slot{--sw:min(110px,28vw)}#asOff2 .as-slot{--sw:min(150px,40vw)}#asOff1 .as-star,#asDef .as-star{width:44px;left:-10px}#asOff1 .as-star .num,#asDef .as-star .num{font-size:24px}#asOff1 .as-star .rib,#asDef .as-star .rib{font-size:9px;padding:2px 4px 1px}}
 .as-how{text-align:center;color:var(--ink);font-size:19px;margin:16px auto 0;max-width:760px;text-shadow:0 2px 0 rgba(255,255,255,.4);text-wrap:balance}
 .night .as-how{color:var(--muted);text-shadow:none}
 </style>
@@ -593,6 +602,8 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
 .stint .hof a{display:block;width:clamp(74px,8vw,96px);transition:transform .2s}
 .stint .hof a:hover{transform:translateY(-6px) rotate(-2deg)}
 .stint .hof img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:3px 3px 0 rgba(0,0,0,.45)}
+.stint .hof a.rec img{box-shadow:0 0 0 3px var(--gold),0 0 18px 4px rgba(255,210,63,.6),3px 3px 0 rgba(0,0,0,.45);animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 3px var(--gold),0 0 28px 8px rgba(255,210,63,.85),3px 3px 0 rgba(0,0,0,.45)}}
 .stint.lost .pen{background:repeating-linear-gradient(45deg,#c9cfe6 0 8px,#9ea3b8 8px 16px)}
 .stint.lost .pen::after{display:none}
 .stint.lost .hof{color:var(--muted);font-size:19px}
@@ -1168,7 +1179,7 @@ function evenPlates(){ // every info plate gets the height of the tallest one
   const h=Math.max(0,...P.map(p=>p.offsetHeight)); P.forEach(p=>p.style.minHeight=h+"px");
 }
 function drawYards(){
-  evenPlates(); placeWide();
+  evenPlates();
   const W=field.clientWidth,H=field.clientHeight,los=$("asLos"); if(!W||!H)return;
   const y50=los.offsetTop, step=W<600?70:95, yd=step/5, m=14, inner=W-2*m, small=W<600;
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
@@ -1264,11 +1275,11 @@ if(!reduce){
 
 // ---------- The Save: stints from the cards ----------
 fetch("data/manifest.json",{cache:"no-cache"}).then(r=>r.json()).then(m=>{
-  const cards=(m.cards||[]).filter(c=>c&&c.kind!=="record");
+  const cards=(m.cards||[]).filter(c=>c&&c.kind!=="record"), REC=new Set((m.cards||[]).filter(c=>c&&c.kind==="record").map(c=>c.id.replace(/-record$/,"")));
   const teams=[...new Set(cards.map(c=>c.team))].sort();
   const stint=t=>{const L=cards.filter(c=>c.team===t),[c1,c2]=TEAMC[t]||["#888888","#444444"];
     return `<li class="stint panel" data-team="${esc(t)}" style="--c1:${c1};--c2:${c2}"><span class="pen" aria-hidden="true"></span><h3>${esc(NAMES[t]||t)}<small>${esc(t)}</small></h3><p class="meta">Seasons and record coming soon · ${L.length} Hall of Famer${L.length===1?"":"s"} carded</p>
-     <div class="hof">${L.map(c=>`<a href="#card-${encodeURIComponent(c.id)}" title="${esc(c.name)}, ${esc(c.position)}"><img src="data/${esc(c.thumb)}" alt="${esc(c.name)}" loading="lazy" width="480" height="672"></a>`).join("")}</div></li>`};
+     <div class="hof">${L.map(c=>`<a href="#card-${encodeURIComponent(c.id)}"${REC.has(c.id)?' class="rec"':''} title="${esc(c.name)}, ${esc(c.position)}${REC.has(c.id)?" · League record holder":""}"><img src="data/${esc(c.thumb)}" alt="${esc(c.name)}" loading="lazy" width="480" height="672"></a>`).join("")}</div></li>`};
   $("stints").innerHTML=teams.map(stint).join("")+`<li class="stint panel lost" data-team="NO" style="--c1:#D3BC8D;--c2:#101820"><span class="pen" aria-hidden="true"></span><h3>New Orleans<small>NO</small></h3><p class="meta">Four seasons, but forgot to assign anyone to the Hall of Fame!</p><div class="hof">Lost to history.</div></li>`;
   $("glTeams").textContent=teams.length+1; $("glSeasons").textContent=(teams.length+1)*4; $("glCards").textContent=cards.length;
   frame();
