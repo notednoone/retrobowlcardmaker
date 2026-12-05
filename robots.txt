@@ -1,0 +1,29 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+
+# AI search and assistant crawlers are welcome
+User-agent: GPTBot
+Allow: /
+Disallow: /tools/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /tools/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /tools/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /tools/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /tools/
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://retrobowlcardmaker.com/sitemap.xml
