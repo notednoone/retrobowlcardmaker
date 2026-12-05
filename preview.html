@@ -741,7 +741,7 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
   const MANIFEST = "data/manifest.json";
   const POS_ORDER = ["QB","RB","WR","TE","OL","DL","LB","DB","CB","S","K","P"];
   const SORTS = {newest:"Newest", name:"Name", team:"Team"};
-  const state = {all:[], team:"ALL", pos:"ALL", sort:"newest", view:[], idx:0};
+  const state = {all:[], team:"ALL", pos:"ALL", sort:"name", view:[], idx:0};
   const dlg = document.getElementById("viewer");
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
