@@ -198,7 +198,11 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 /* ---------- The binder, on the turf ---------- */
 .turf{position:relative;padding:34px 0 40px;background:
   repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),rgba(255,255,255,.55) calc(10% - 3px) 10%),
-  repeating-linear-gradient(90deg,#47a842 0 10%,#3f9a3a 10% 20%);box-shadow:inset 0 6px 0 #fff}
+  repeating-linear-gradient(90deg,#47a842 0 10%,#3f9a3a 10% 20%);box-shadow:inset 0 6px 0 #fff,inset 0 -16px 0 #fff}
+/* sideline: thick white line along the bottom, with 1-yard dashes between the yard lines just above it */
+.turf{padding-bottom:84px}
+.turf::after{content:"";position:absolute;left:0;right:0;bottom:28px;height:26px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 calc(2% - 3px),rgba(255,255,255,.55) calc(2% - 3px) 2%)}
 main{max-width:1500px;margin:0 auto;padding:0 20px}
 .turf main{padding-bottom:0}
 .controls{margin:0 auto 30px;background:var(--panel);box-shadow:0 0 0 4px var(--ink),var(--sx) var(--sy) 0 4px rgba(0,0,0,.28)}
