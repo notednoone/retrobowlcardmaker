@@ -53,9 +53,14 @@ h1{margin:22px 0 10px;font-weight:400;font-size:clamp(46px,8vw,92px);line-height
 .row{display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,3vw,40px);flex-wrap:wrap}
 .row+.row{margin-top:22px}
 .los{position:relative;margin:40px 0 36px;height:0}
-.slot{width:clamp(130px,16vw,170px);display:flex;flex-direction:column;align-items:center}
+.slot{--sw:clamp(130px,16vw,170px);width:var(--sw);display:flex;flex-direction:column;align-items:center}
+.slot.drop{margin-top:calc(var(--sw) * 1.4 / 3)}
+.star{position:absolute;left:-20px;top:22%;width:72px;transform:rotate(-10deg);z-index:2;pointer-events:none;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.5))}
+.star svg{display:block;width:100%;height:auto;overflow:visible}
+.star .num{font-family:"Jersey 15",ui-monospace,monospace;font-size:25px;fill:var(--ink)}
+.star .rib{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);background:var(--red);color:var(--white);font-size:12px;letter-spacing:1px;line-height:1;padding:3px 6px 1px;white-space:nowrap;box-shadow:0 0 0 2px var(--ink)}
 .tag{background:var(--yellow);color:var(--ink);font-size:20px;letter-spacing:2px;padding:4px 10px 1px;box-shadow:0 0 0 3px var(--ink);margin-bottom:-4px;position:relative;z-index:1}
-.slot a{display:block;width:100%;transition:transform .2s ease}
+.slot a{display:block;width:100%;position:relative;transition:transform .2s ease}
 .slot a:hover{transform:translateY(-6px) rotate(-2deg)}
 .slot img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 0 0 3px var(--gold),0 0 22px 3px rgba(255,210,63,.4),6px 6px 0 rgba(0,0,0,.45)}
 .plate{margin-top:10px;width:100%;background:var(--ink);padding:8px 6px 6px;text-align:center;border-radius:8px}
@@ -65,7 +70,7 @@ h1{margin:22px 0 10px;font-weight:400;font-size:clamp(46px,8vw,92px);line-height
 .plate small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
 .open{width:100%;aspect-ratio:5/7;display:grid;place-items:center;text-align:center;padding:12px;border:4px dashed rgba(255,255,255,.8);border-radius:8px;background:rgba(11,9,24,.35);color:var(--white);font-size:18px;line-height:1.1}
 .open strong{display:block;font-weight:400;font-size:34px;color:var(--yellow);margin-bottom:6px}
-@media (max-width:600px){.slot{width:calc(50% - 10px)}.row{gap:16px 12px}}
+@media (max-width:600px){.slot{--sw:calc(50vw - 30px);width:calc(50% - 10px)}.row{gap:16px 12px}.slot.drop{margin-top:0}.star{width:62px;left:-12px}.star .num{font-size:22px}}
 </style>
 <main>
   <section class="field" aria-label="All-Star lineup">
@@ -123,28 +128,37 @@ function scored(rows,u){
   L.forEach(r=>{r.score=u.keys.length?100*u.keys.reduce((a,k)=>a+(ok(r,k)&&best[k]?r[k]/best[k]:0),0)/u.keys.length:0});
   return L.sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name));
 }
-function slot(label,r,next){
+const STAR=n=>`<span class="star" aria-hidden="true"><svg viewBox="0 0 64 62"><polygon points="32,2 40,22 62,23 45,37 51,59 32,47 13,59 19,37 2,23 24,22" fill="#ffd23f" stroke="#0b0918" stroke-width="4" stroke-linejoin="round"/><polygon points="32,9 37,22 30,24 26,23" fill="#fff3b0"/><text class="num" x="32" y="38" text-anchor="middle" dominant-baseline="middle">${n}</text></svg><span class="rib">ALL-STAR</span></span>`;
+function slot(label,r,next,cls=""){
   if(!r) return `<div class="slot"><span class="tag">${label}</span><div class="open"><div><strong>${label}</strong>Open spot<br>No card yet</div></div></div>`;
-  return `<div class="slot"><span class="tag">${label}</span>
-   <a href="../#card-${encodeURIComponent(r.id)}" aria-label="${label}: ${esc(r.name)}, ${esc(r.team)}. All-Star score ${Math.round(r.score)}. Open card"><img src="../data/${esc(r.thumb)}" alt="" width="480" height="672"></a>
-   <div class="plate"><b>${esc(r.name)}</b><span>${label==="DEF"||DEF.includes(label)?"":""}${esc(r.pos)} · ${esc(r.team)}</span><em>SCORE ${Math.round(r.score)}</em>${next?`<small>Next: ${esc(next.name)} (${Math.round(next.score)})</small>`:""}</div></div>`;
+  return `<div class="slot ${cls}" data-pos="${label}"><span class="tag">${label}</span>
+   <a href="../#card-${encodeURIComponent(r.id)}" aria-label="${label}: ${esc(r.name)}, ${esc(r.team)}. All-Star score ${Math.round(r.score)}. Open card"><img src="../data/${esc(r.thumb)}" alt="" width="480" height="672">${STAR(Math.round(r.score))}</a>
+   <div class="plate"><b>${esc(r.name)}</b><span>${label==="DEF"||DEF.includes(label)?"":""}${esc(r.pos)} · ${esc(r.team)}</span>${next?`<small>Next: ${esc(next.name)} (${Math.round(next.score)})</small>`:""}</div></div>`;
 }
 function render(rows){
   const s={};for(const k in UNITS)s[k]=scored(rows,UNITS[k]);
   // Defense is scored across all defenders, then the best at each position is picked
   const d=s.DEF, grp=r=>["DB","CB","S"].includes(r.pos)?"DB":r.pos, best=g=>d.filter(r=>grp(r)===g);
-  $("def").innerHTML=["LB","DL","DB"].map(g=>{const L=best(g);return slot(g,L[0],L[1])}).join("");
+  $("def").innerHTML=["DB","DL","LB"].map(g=>{const L=best(g);return slot(g,L[0],L[1],g==="LB"?"drop":"")}).join("");
   $("off1").innerHTML=slot("WR",s.WR[0],s.WR[1])+slot("OL",s.OL[0],s.OL[1])+slot("TE",s.TE[0],s.TE[1]);
   $("off2").innerHTML=slot("QB",s.QB[0],s.QB[1])+slot("RB",s.RB[0],s.RB[1]);
 }
 // Yard lines: the line of scrimmage is the 50, with lines every 5 yards and 1-yard ticks between
 const field=document.querySelector(".field"), svg=$("yards");
+function placeWide(){ // WR closes half the gap to the sideline; DB lines up under the WR
+  const wr=document.querySelector('[data-pos="WR"]'), db=document.querySelector('[data-pos="DB"]'), te=document.querySelector('[data-pos="TE"]');
+  [wr,db].forEach(e=>e&&(e.style.transform=""));
+  if(!wr||!te||wr.offsetTop!==te.offsetTop||field.clientWidth<700)return;
+  const side=field.getBoundingClientRect().left+14, x=wr.getBoundingClientRect().left, dx=-(x-side)/2;
+  wr.style.transform=`translateX(${dx}px)`;
+  if(db) db.style.transform=`translateX(${x+dx-db.getBoundingClientRect().left}px)`;
+}
 function evenPlates(){ // every info plate gets the height of the tallest one
   const P=[...document.querySelectorAll(".plate")]; P.forEach(p=>p.style.minHeight="");
   const h=Math.max(0,...P.map(p=>p.offsetHeight)); P.forEach(p=>p.style.minHeight=h+"px");
 }
 function drawYards(){
-  evenPlates();
+  evenPlates(); placeWide();
   const W=field.clientWidth,H=field.clientHeight,los=$("los"); if(!W||!H)return;
   const y50=los.offsetTop, step=W<600?70:95, yd=step/5, m=14, inner=W-2*m, small=W<600;
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
