@@ -467,7 +467,7 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
 .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:10px;margin-top:16px;padding:0 6px}
 .spot{display:flex;flex-direction:column;align-items:center;text-align:center}
 .spot a{display:block;cursor:pointer;display:block;width:min(118px,100%);transition:transform .2s ease}
-.spot.p1 a{width:min(138px,100%)}
+.spot.gold a{width:min(138px,100%)}
 .spot a:hover{transform:translateY(-6px) rotate(-2deg)}
 .spot a:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
 .spot img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:5px 5px 0 rgba(0,0,0,.45)}
@@ -480,12 +480,12 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
  background:linear-gradient(180deg,rgba(255,255,255,.45) 0 6px,transparent 6px),var(--c)}
 .block b{font-weight:400;font-size:clamp(22px,3vw,30px);line-height:1;white-space:nowrap}
 .block i{font-style:normal;font-size:16px;letter-spacing:2px;opacity:.75;margin-top:4px}
-.p1 .block{height:104px}.p2 .block{height:78px}.p3 .block{height:58px}.gold .block{--c:var(--gold)}.silver .block{--c:var(--silver)}.bronze .block{--c:var(--bronze)}
+.gold .block{height:104px}.silver .block{height:78px}.bronze .block{height:58px}.gold .block{--c:var(--gold)}.silver .block{--c:var(--silver)}.bronze .block{--c:var(--bronze)}
 .rest{list-style:none;margin:16px 0 0;padding:0;border-top:4px dashed var(--line)}
 .rest li{display:grid;grid-template-columns:2.2em 1fr auto;gap:10px;align-items:baseline;padding:8px 4px 4px;font-size:19px;border-bottom:2px solid rgba(59,51,115,.6)}
 .rest li:last-child{border-bottom:0}
 .rest .n{color:var(--muted)}.rest .t{color:var(--muted);font-size:16px;margin-left:6px}.rest .v{white-space:nowrap;color:var(--yellow)}
-@media (max-width:600px){.board{padding:16px 10px 12px}.who{font-size:16px}.who span{font-size:14px}.p1 .block{height:88px}.p2 .block{height:66px}.p3 .block{height:50px}}
+@media (max-width:600px){.board{padding:16px 10px 12px}.who{font-size:16px}.who span{font-size:14px}.gold .block{height:88px}.silver .block{height:66px}.bronze .block{height:50px}}
 
 .boards{margin-top:22px;padding:0 0 10px}
 .board{box-shadow:0 0 0 4px var(--ink),var(--sx) var(--sy) 0 4px rgba(0,0,0,.28);background:var(--panel)}
