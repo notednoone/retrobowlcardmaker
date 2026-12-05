@@ -501,6 +501,7 @@ p.empty{grid-column:1/-1;text-align:center;color:var(--muted)}
 </section>
 
 <style>
+.half-note{grid-column:1/-1;margin:0;text-align:center;font-size:21px;line-height:1.25;color:#d9d4f5}
 .half{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:end;padding:26px;margin-top:6px}
 .frame{margin:0;text-align:center;position:relative}
 .frame img{display:block;width:100%;height:clamp(150px,18vw,240px);object-fit:contain;background:#000;box-shadow:0 0 0 4px var(--ink)}
@@ -538,6 +539,7 @@ p.empty{grid-column:1/-1;text-align:center;color:var(--muted)}
     <figure class="frame plain"><img src="data/demo/player-photo.jpg" alt="Photo of Robert Sarell's player card on the TV" loading="lazy"><figcaption><b>1</b>PHOTO OF THE PROFILE</figcaption></figure>
     <figure class="frame"><img src="data/demo/stats-screen.jpg" alt="Photo of Robert Sarell's stats screen on the TV" loading="lazy"><figcaption><b>2</b>PHOTO OF THE STATS</figcaption></figure>
     <figure class="frame card"><div class="pair"><img class="bk" src="data/demo/card-back.png" alt="Back of Robert Sarell's card" loading="lazy"><img class="fr" src="data/demo/card-front.png" alt="Front of Robert Sarell's card" loading="lazy"></div><figcaption><b>3</b>ONE PLAYER CARD</figcaption></figure>
+    <p class="half-note">Using Claude, I built a system that converts the photos into cards.</p>
   </div>
   <div class="panel why">
     <div class="why-text"><h3>WHY</h3>
@@ -554,6 +556,7 @@ p.empty{grid-column:1/-1;text-align:center;color:var(--muted)}
   </div>
   <div class="panel faqp">
     <h3>FAQ</h3>
+    <details name="faq"><summary>How does Retro Bowl Card Maker work?</summary><p class="ans">I used Claude to build a system that converts the images to a card. My current thinking is to make it an app I use to take the photos, and the card is then automatically generated and added to the website. Currently I drag the images into Claude and tell it to make the card(s). It does so, and then adds them to the site.</p></details>
     <details name="faq"><summary>When can I make cards of my players?</summary><p class="ans">I'm not sure if you will with this system. I may work it to a point where others can use it, but for now I've just made it for myself, for fun.</p></details>
     <details name="faq"><summary>Where do the numbers come from?</summary><p class="ans">Straight from the player's stats screen in the game. Each number is checked against the others (completion percentage against attempts, averages against totals) before it goes on a card. The game's font makes some digits easy to mix up, like 3 and 8.</p></details>
     <details name="faq"><summary>Is the pixel art drawn by hand?</summary><p class="ans">No. The player's face and body are rebuilt from the game's own pixels, taken from a photo of his player card, then dressed in his team's colors. The goal is for every card to look like it belongs in the game. (Or close anyway.)</p></details>
@@ -1012,13 +1015,13 @@ p.empty{grid-column:1/-1;text-align:center;color:var(--muted)}
   dlg.addEventListener("close", () => { document.body.style.overflow=""; lastFocus && lastFocus.focus();
     if (location.hash.startsWith("#card-")) history.replaceState(null, "", location.pathname + location.search); });
   // A link like /#card-<id> (from the leaderboards) opens that card in the viewer
-  function openFromHash(){
+  function openFromHash(e){
     if (!location.hash.startsWith("#card-") || !state.all.length) return;
     const id = decodeURIComponent(location.hash.slice(6));
     if (!state.all.some(c => c.id === id)) return;
     if (!state.view.some(c => c.id === id)){ state.team="ALL"; state.pos="ALL"; renderAll(); }
     const i = state.view.findIndex(c => c.id === id);
-    if (i >= 0 && !dlg.open){ $("album").scrollIntoView({block:"start"}); open(i); }
+    if (i >= 0 && !dlg.open){ if (!e) $("album").scrollIntoView({block:"start"}); open(i); }   // a click on the page keeps you where you are; only a shared link jumps to the album
   }
   addEventListener("hashchange", openFromHash);
   dlg.addEventListener("click", e => { if (e.target.classList.contains("viewer") || e.target.classList.contains("stage-row")) dlg.close(); });
