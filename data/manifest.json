@@ -1,6 +1,135 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "cards": [
+  {
+   "id": "julian-weeks-den",
+   "name": "Julian Weeks",
+   "team": "DEN",
+   "position": "WR",
+   "position_name": "Wide Receiver",
+   "rings": 3,
+   "added": "2026-12-04",
+   "thumb": "thumbs/julian-weeks-den.png",
+   "front": "img/julian-weeks-den-front.png",
+   "back": "img/julian-weeks-den-back.png",
+   "stats": {
+    "g": 60,
+    "mvp": 0,
+    "rec": 286,
+    "yds": 7713,
+    "td": 95
+   }
+  },
+  {
+   "id": "skylar-beecham-den",
+   "name": "Skylar Beecham",
+   "team": "DEN",
+   "position": "WR",
+   "position_name": "Wide Receiver",
+   "rings": 3,
+   "added": "2026-12-04",
+   "thumb": "thumbs/skylar-beecham-den.png",
+   "front": "img/skylar-beecham-den-front.png",
+   "back": "img/skylar-beecham-den-back.png",
+   "stats": {
+    "g": 80,
+    "mvp": 1,
+    "rec": 359,
+    "yds": 8613,
+    "td": 105
+   }
+  },
+  {
+   "id": "lano-ebukam-was",
+   "name": "Lano Ebukam",
+   "team": "WAS",
+   "position": "WR",
+   "position_name": "Wide Receiver",
+   "rings": 3,
+   "added": "2026-12-04",
+   "thumb": "thumbs/lano-ebukam-was.png",
+   "front": "img/lano-ebukam-was-front.png",
+   "back": "img/lano-ebukam-was-back.png",
+   "stats": {
+    "g": 58,
+    "mvp": 0,
+    "rec": 310,
+    "yds": 8408,
+    "td": 105
+   }
+  },
+  {
+   "id": "donnell-boyle-buf",
+   "name": "Donnell Boyle",
+   "team": "BUF",
+   "position": "WR",
+   "position_name": "Wide Receiver",
+   "rings": 3,
+   "added": "2026-12-04",
+   "thumb": "thumbs/donnell-boyle-buf.png",
+   "front": "img/donnell-boyle-buf-front.png",
+   "back": "img/donnell-boyle-buf-back.png",
+   "stats": {
+    "g": 77,
+    "mvp": 0,
+    "rec": 335,
+    "yds": 8116,
+    "td": 97
+   }
+  },
+  {
+   "id": "jacob-knight-pit",
+   "name": "Jacob Knight",
+   "team": "PIT",
+   "position": "WR",
+   "position_name": "Wide Receiver",
+   "rings": 1,
+   "added": "2026-12-04",
+   "thumb": "thumbs/jacob-knight-pit.png",
+   "front": "img/jacob-knight-pit-front.png",
+   "back": "img/jacob-knight-pit-back.png",
+   "stats": {
+    "g": 58,
+    "mvp": 1,
+    "rec": 343,
+    "yds": 8124,
+    "td": 97
+   }
+  },
+  {
+   "id": "jp-mosley-was",
+   "name": "JP Mosley",
+   "team": "WAS",
+   "position": "OL",
+   "position_name": "Offensive Line",
+   "rings": 4,
+   "added": "2026-12-04",
+   "thumb": "thumbs/jp-mosley-was.png",
+   "front": "img/jp-mosley-was-front.png",
+   "back": "img/jp-mosley-was-back.png",
+   "stats": {
+    "g": 76,
+    "mvp": 0,
+    "blk": 751
+   }
+  },
+  {
+   "id": "nasir-grace-buf",
+   "name": "Nasir Grace",
+   "team": "BUF",
+   "position": "OL",
+   "position_name": "Offensive Line",
+   "rings": 2,
+   "added": "2026-12-04",
+   "thumb": "thumbs/nasir-grace-buf.png",
+   "front": "img/nasir-grace-buf-front.png",
+   "back": "img/nasir-grace-buf-back.png",
+   "stats": {
+    "g": 68,
+    "mvp": 0,
+    "blk": 371
+   }
+  },
   {
    "id": "auden-liuget-den-record",
    "name": "Auden Liuget",

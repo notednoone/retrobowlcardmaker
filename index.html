@@ -547,7 +547,7 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
     <details name="faq"><summary>Where do the numbers come from?</summary><p class="ans">Straight from the player's stats screen in the game. Each number is checked against the others (completion percentage against attempts, averages against totals) before it goes on a card. The game's font makes some digits easy to mix up, like 3 and 8.</p></details>
     <details name="faq"><summary>Is the pixel art drawn by hand?</summary><p class="ans">No. The player's face and body are rebuilt from the game's own pixels, taken from a photo of his player card, then dressed in his team's colors. The goal is for every card to look like it belongs in the game. (Or close anyway.)</p></details>
     <details name="faq"><summary>What's the difference between Standard and League Record cards?</summary><p class="ans">Every player gets a Standard card, which covers his career: highlights, stats, rings and awards. Players who hold a league record also get a gold League Record Holder card that celebrates that record.</p></details>
-    <details name="faq"><summary>How did you get the player info from the past teams?</summary><p class="ans">At the end of each 4th season for a team, I added 3-5 players as Hall of Famers. I did it for fun, but it helped when I had this project idea because this one save has all those HOF'ers together from the various teams. I will continue doing this as I keep playing the save.</p><p class="ans">THAT SAID! I played as New Orleans once, all 4 seasons... and forgot setting the HOF step. They are lost to me.</p></details>
+    <details name="faq"><summary>How did you get the player info from the past teams?</summary><p class="ans">At the end of each 4th season for a team, I added 3-5 players as Hall of Famers. I did it for fun, but it helped when I had this project idea because this one save has all those HOF'ers together from the various teams. I will continue doing this as I keep playing the save.</p><p class="ans">THAT SAID! I played as Tennessee and New Orleans, all 4 seasons each... and forgot setting the HOF step. They are lost to me.</p></details>
     <details name="faq"><summary>Is this made by or affiliated with New Star Games?</summary><p class="ans">No. It's a fan project made for fun, not affiliated with New Star Games, and nothing is for sale. Retro Bowl is theirs.</p></details>
   </div>
 </section>
@@ -641,6 +641,8 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
 .seasons .fin{color:#c9c4ee;font-size:16px}
 .seasons li.champ{box-shadow:inset 0 0 0 2px var(--gold)}
 .seasons li.champ .fin{color:var(--yellow)}
+.seasons li.live{box-shadow:inset 0 0 0 2px var(--red)}.seasons li.live .rec{color:var(--red)}
+.stint.now .tally{color:var(--red)}
 .stint .hof.none{color:var(--muted);font-size:19px}
 @media (max-width:600px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.stint .tally{display:block;margin:4px 0 0}}
 @media (max-width:600px){.stints{padding-left:34px}.stints::before{left:10px}.stint::before{left:-32px}.pen{width:60px;height:40px}.stint h3{font-size:24px}}
@@ -1100,6 +1102,8 @@ const GROUPS=[
    ["RECEIVING YARDS","yds",f0,"YDS"],["RECEIVING TDS","td",f0,"TD"],["RECEPTIONS","rec",f0,"REC"],["YARDS PER CATCH","ypr",f1,"AVG",{rate:1}]]},
  {id:"te",label:"TE",pos:["TE"],boards:[
    ["RECEIVING YARDS","yds",f0,"YDS"],["RECEIVING TDS","td",f0,"TD"],["RECEPTIONS","rec",f0,"REC"],["YARDS PER CATCH","ypr",f1,"AVG",{rate:1}]]},
+ {id:"ol",label:"OL",pos:["OL"],boards:[
+   ["BLOCKS","blk",f0,"BLK"],["BLOCKS PER GAME","bpg",f1,"AVG",{rate:1}]]},
  {id:"def",label:"DEFENSE",pos:["LB","DL","DB","CB","S"],note:"Linebackers, linemen and backs together",boards:[
    ["TACKLES","tck",f0,"TCK"],["INTERCEPTIONS","int",f0,"INT"],["SACKS","sck",f0,"SCK"],["FORCED FUMBLES","ff",f0,"FF"]]}
 ];
@@ -1111,6 +1115,7 @@ function toRow(c){
   if(c.position==="QB"){Object.assign(r,{yds:s.yds,td:s.td});if(s.att)r.cmp=100*s.cmp/s.att;if(s.int)r.tdint=s.td/s.int}
   else if(c.position==="RB"){Object.assign(r,{ryds:s.ryds,ttd:(s.rtd||0)+(s.rectd||0),recyds:s.recyds});if(s.ratt)r.ypc=s.ryds/s.ratt}
   else if(c.position==="WR"||c.position==="TE"){Object.assign(r,{yds:s.yds,td:s.td,rec:s.rec});if(s.rec)r.ypr=s.yds/s.rec}
+  else if(c.position==="OL"){r.blk=s.blk;if(s.g)r.bpg=s.blk/s.g}
   else Object.assign(r,{tck:s.tck,int:s.int,sck:s.sck,ff:s.ff});
   return r;
 }
@@ -1162,7 +1167,7 @@ const UNITS={
  RB:{pos:["RB"],keys:["ryds","ttd","ypc","recyds"],rate:["ypc"]},
  WR:{pos:["WR"],keys:["yds","td","rec","ypr"],rate:["ypr"]},
  TE:{pos:["TE"],keys:["yds","td","rec","ypr"],rate:["ypr"]},
- OL:{pos:["OL"],keys:[],rate:[]},
+ OL:{pos:["OL"],keys:["blk","bpg"],rate:["bpg"]},
  DEF:{pos:DEF,keys:["tck","int","sck","ff"],rate:[]}
 };
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1172,6 +1177,7 @@ function toRow(c){
   if(c.position==="QB"){Object.assign(r,{yds:s.yds,td:s.td});if(s.att)r.cmp=s.cmp/s.att;if(s.int)r.tdint=s.td/s.int}
   else if(c.position==="RB"){Object.assign(r,{ryds:s.ryds,ttd:(s.rtd||0)+(s.rectd||0),recyds:s.recyds});if(s.ratt)r.ypc=s.ryds/s.ratt}
   else if(c.position==="WR"||c.position==="TE"){Object.assign(r,{yds:s.yds,td:s.td,rec:s.rec});if(s.rec)r.ypr=s.yds/s.rec}
+  else if(c.position==="OL"){r.blk=s.blk;if(s.g)r.bpg=s.blk/s.g}
   else Object.assign(r,{tck:s.tck,int:s.int,sck:s.sck,ff:s.ff});
   return r;
 }
@@ -1248,8 +1254,8 @@ fetch("data/manifest.json",{cache:"no-cache"}).then(r=>r.json()).then(m=>{
 </script>
 <script>
 { // ---------- Game day: sky, crowd, scoreboard, The Save ----------
-const TEAMC={"BUF": ["#00338D", "#C60C30"], "CAR": ["#0085CA", "#101820"], "CHI": ["#0B162A", "#C83803"], "DEN": ["#FB4F14", "#002244"], "PIT": ["#101820", "#FFB612"], "SEA": ["#002244", "#69BE28"], "WAS": ["#5A1414", "#FFB612"], "NO": ["#D3BC8D", "#101820"], "TEN": ["#4B92DB", "#0C2340"]};
-const NAMES={TEN:"Tennessee",BUF:"Buffalo",CAR:"Carolina",CHI:"Chicago",DEN:"Denver",PIT:"Pittsburgh",SEA:"Seattle",WAS:"Washington",NO:"New Orleans"};
+const TEAMC={"ATL": ["#A71930", "#000000"], "BUF": ["#00338D", "#C60C30"], "CAR": ["#0085CA", "#101820"], "CHI": ["#0B162A", "#C83803"], "DEN": ["#FB4F14", "#002244"], "PIT": ["#101820", "#FFB612"], "SEA": ["#002244", "#69BE28"], "WAS": ["#5A1414", "#FFB612"], "NO": ["#D3BC8D", "#101820"], "TEN": ["#4B92DB", "#0C2340"]};
+const NAMES={ATL:"Atlanta",TEN:"Tennessee",BUF:"Buffalo",CAR:"Carolina",CHI:"Chicago",DEN:"Denver",PIT:"Pittsburgh",SEA:"Seattle",WAS:"Washington",NO:"New Orleans"};
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const root=document.documentElement, $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1322,12 +1328,14 @@ fetch("data/manifest.json",{cache:"no-cache"}).then(r=>r.json()).then(m=>{
    ["NO",[[34,"13-4","Divisional"],[35,"15-2","Wild Card"],[36,"15-2","Champions"],[37,"17-0","Champions"]]]];
   const wl=S=>S.reduce((a,[,r])=>{const[w,l]=r.split("-").map(Number);return[a[0]+w,a[1]+l]},[0,0]);
   const titles=S=>S.filter(s=>s[2]==="Champions").length;
-  const stint=([t,S])=>{const L=cards.filter(c=>c.team===t),[c1,c2]=TEAMC[t]||["#888888","#444444"],[w,l]=wl(S),n=titles(S),lost=t==="NO";
+  const stint=([t,S])=>{const L=cards.filter(c=>c.team===t),[c1,c2]=TEAMC[t]||["#888888","#444444"],[w,l]=wl(S),n=titles(S),lost=t==="NO"||t==="TEN";
     const seasons=`<ol class="seasons">${S.map(([y,r,f])=>`<li${f==="Champions"?' class="champ"':""}><span class="yr">YR ${y}</span><span class="rec">${r}</span><span class="fin">${f==="Champions"?"&#9733; ":""}${esc(f)}</span></li>`).join("")}</ol>`;
     const hof=lost?`<div class="hof none">Lost to history.</div>`:L.length?`<div class="hof">${L.map(c=>`<a href="#card-${encodeURIComponent(c.id)}"${REC.has(c.id)?' class="rec"':''} title="${esc(c.name)}, ${esc(c.position)}${REC.has(c.id)?" · League record holder":""}"><img src="data/${esc(c.thumb)}" alt="${esc(c.name)}" loading="lazy" width="480" height="672"></a>`).join("")}</div>`:`<div class="hof none">No cards yet.</div>`;
     const note=lost?"Four seasons, but forgot to assign anyone to the Hall of Fame!":L.length?`${L.length} Hall of Famer${L.length===1?"":"s"} carded`:"No Hall of Famers carded yet";
     return `<li class="stint panel${lost?" lost":""}" data-team="${esc(t)}" style="--c1:${c1};--c2:${c2}"><span class="pen" aria-hidden="true"></span><h3>${esc(NAMES[t]||t)}<small>${esc(t)}</small><span class="tally">${w}-${l}${n?` · ${n} title${n>1?"s":""}`:""}</span></h3><p class="meta">Years ${S[0][0]}–${S[3][0]} · ${note}</p>${seasons}${hof}</li>`};
-  $("stints").innerHTML=SAVE.map(stint).join("");
+  const cur=(()=>{const t="ATL",L=cards.filter(c=>c.team===t),[c1,c2]=TEAMC[t]||["#A71930","#000000"];
+    return `<li class="stint panel now" data-team="${t}" style="--c1:${c1};--c2:${c2}"><span class="pen" aria-hidden="true"></span><h3>${NAMES[t]}<small>${t}</small><span class="tally">CURRENT SEASON</span></h3><p class="meta">Year 38 · Season in progress</p><ol class="seasons"><li class="live"><span class="yr">YR 38</span><span class="rec">In play</span><span class="fin">Season underway</span></li></ol><div class="hof none">Hall of Famers will be added after the fourth season.</div></li>`})();
+  $("stints").innerHTML=SAVE.map(stint).join("")+cur;
   const all=SAVE.flatMap(s=>s[1]),[W,Lo]=wl(all);
   $("glTeams").textContent=SAVE.length; $("glSeasons").textContent=all.length; $("glTitles").textContent=titles(all); $("glRecord").textContent=W+"-"+Lo; $("glCards").textContent=cards.length;
   frame();
