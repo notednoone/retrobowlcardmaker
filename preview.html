@@ -375,6 +375,12 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
   .soon::after{animation:none}
 }
 .about,.updates{display:none}
+.turf .filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:start}
+.turf .fgroup:has(#lblTeam){grid-column:1;grid-row:1}
+.turf .fgroup:has(#lblPos){grid-column:1;grid-row:2}
+.turf .fgroup:has(#lblSort){grid-column:2;grid-row:1;align-items:flex-end;text-align:right}
+.turf .fgroup:has(#lblSort) .row{justify-content:flex-end}
+@media (max-width:600px){.turf .filters{grid-template-columns:1fr}.turf .fgroup:has(#lblSort){grid-column:1;grid-row:3;align-items:flex-start;text-align:left}.turf .fgroup:has(#lblSort) .row{justify-content:flex-start}}
 .turf .book-bar .pg{color:#fff;font-size:22px;letter-spacing:1px;text-shadow:2px 0 var(--ink),-2px 0 var(--ink),0 2px var(--ink),0 -2px var(--ink),3px 3px 0 var(--ink)}
 .pocket::before{background:#221c46}
 </style>
