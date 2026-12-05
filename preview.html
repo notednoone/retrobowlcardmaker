@@ -1092,7 +1092,7 @@ function render(){
   $("gnote").textContent=g.note||"";
   const list=ROWS.filter(r=>inG(g,r)), multi=!g.pos||g.pos.length>1;
   $("boards").innerHTML=g.boards.map(([title,key,fmt,unit,opt={}])=>{
-    const arr=ranked(list,key,fmt,opt), top=arr.slice(0,3), rest=arr.slice(3);
+    const arr=ranked(list,key,fmt,opt), top=arr.slice(0,3), rest=arr.slice(3,8);
     const order=[[top[1],"p2"],[top[0],"p1"],[top[2],"p3"]].filter(a=>a[0]);
     const note=opt.rate?`<p class="note">Min. ${MIN_G} games</p>`:"";
     return `<section class="board" aria-label="${title}"><h2>${title}</h2>${note}
