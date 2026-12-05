@@ -772,7 +772,7 @@ dialog::backdrop{background:rgba(8,6,20,.88)}
     let v = state.all.filter(c => (state.team==="ALL"||c.team===state.team) && (state.pos==="ALL"||c.position===state.pos));
     const by = {
       newest:(a,b)=> (b.added||"").localeCompare(a.added||"") || a.name.localeCompare(b.name),
-      name:(a,b)=> a.name.localeCompare(b.name),
+      name:(a,b)=> a.name.localeCompare(b.name) || (a.kind==="record")-(b.kind==="record"),
       team:(a,b)=> a.team.localeCompare(b.team) || a.name.localeCompare(b.name)
     }[state.sort];
     state.view = v.sort(by);
