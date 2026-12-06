@@ -45,7 +45,7 @@ def stat_line(c):
     if s.get('mvp'): parts.append(f"{s['mvp']} MVP")
     return ', '.join(parts)
 
-def kind(c): return 'League Record Holder card' if c.get('kind')=='record' else 'Standard card'
+def kind(c): return 'League Record Holder card' if c.get('kind')=='record' else 'Record Breaker card' if c.get('records') else 'Standard card'
 
 def faq(page):
     out=[]

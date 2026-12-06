@@ -4,18 +4,25 @@
 
 How it works: Mike takes two photos of the TV, one of the player's profile and one of his stats screen, drags them into a chat with Claude and asks for the card. Claude reads the stats, rebuilds the player's face from the game's own pixels, dresses him in his team's colors, renders the front and back, and publishes the card to the site. The cards come from one long save in which one coach takes over a new team every four seasons.
 
-The site has a card album (41 cards, teams: BUF, CAR, CHI, DEN, PIT, SEA, WAS), leaderboards, an All-Stars lineup, the save's team-by-team history and an FAQ. It is not affiliated with New Star Games, and nothing is for sale.
+The site has a card album (48 cards, teams: ATL, BUF, CAR, CHI, DEN, PIT, SEA, WAS), leaderboards, an All-Stars lineup, the save's team-by-team history and an FAQ. It is not affiliated with New Star Games, and nothing is for sale.
 
 ## Pages
 - [Retro Bowl Card Maker](https://retrobowlcardmaker.com/): the whole site is one page
 - [Card list (JSON)](https://retrobowlcardmaker.com/data/manifest.json): every card with its stats
 
 ## Cards
+- [Khalid Dotson, Quarterback, ATL (Standard card)](https://retrobowlcardmaker.com/data/img/khalid-dotson-atl-front.webp): 78 games, 21,183 passing yards, 275 TD passes, 892 completions, 4 Retro Bowl rings, 4 MVP
+- [Leki Nsekhe, Running Back, ATL (Record Breaker card)](https://retrobowlcardmaker.com/data/img/leki-nsekhe-atl-front.webp): 74 games, 7,685 rushing yards, 109 rushing TDs, 785 receiving yards, 4 Retro Bowl rings
+- [Liam Tenuta, Defensive Back, ATL (Standard card)](https://retrobowlcardmaker.com/data/img/liam-tenuta-atl-front.webp): 81 games, 376 tackles, 14 interceptions, 4 Retro Bowl rings
+- [Manny Amos, Tight End, ATL (Standard card)](https://retrobowlcardmaker.com/data/img/manny-amos-atl-front.webp): 79 games, 169 catches, 2,790 receiving yards, 48 touchdowns, 4 Retro Bowl rings
+- [Montez Riley, Offensive Line, ATL (Standard card)](https://retrobowlcardmaker.com/data/img/montez-riley-atl-front.webp): 80 games, 663 blocks, 4 Retro Bowl rings
+- [Olamide Elliott, Wide Receiver, ATL (Standard card)](https://retrobowlcardmaker.com/data/img/olamide-elliott-atl-front.webp): 81 games, 329 catches, 8,732 receiving yards, 115 touchdowns, 4 Retro Bowl rings
+- [Pat Wesley, Linebacker, ATL (Record Breaker card)](https://retrobowlcardmaker.com/data/img/pat-wesley-atl-front.webp): 60 games, 421 tackles, 13 sacks, 15 interceptions, 3 Retro Bowl rings
 - [Julian Weeks, Wide Receiver, DEN (Standard card)](https://retrobowlcardmaker.com/data/img/julian-weeks-den-front.webp): 60 games, 286 catches, 7,713 receiving yards, 95 touchdowns, 3 Retro Bowl rings
-- [Skylar Beecham, Wide Receiver, DEN (Standard card)](https://retrobowlcardmaker.com/data/img/skylar-beecham-den-front.webp): 80 games, 359 catches, 8,613 receiving yards, 105 touchdowns, 3 Retro Bowl rings, 1 MVP
+- [Skylar Beecham, Wide Receiver, DEN (Record Breaker card)](https://retrobowlcardmaker.com/data/img/skylar-beecham-den-front.webp): 80 games, 359 catches, 8,613 receiving yards, 105 touchdowns, 3 Retro Bowl rings, 1 MVP
 - [Lano Ebukam, Wide Receiver, WAS (Standard card)](https://retrobowlcardmaker.com/data/img/lano-ebukam-was-front.webp): 58 games, 310 catches, 8,408 receiving yards, 105 touchdowns, 3 Retro Bowl rings
-- [Donnell Boyle, Wide Receiver, BUF (Standard card)](https://retrobowlcardmaker.com/data/img/donnell-boyle-buf-front.webp): 77 games, 335 catches, 8,116 receiving yards, 97 touchdowns, 3 Retro Bowl rings
-- [Jacob Knight, Wide Receiver, PIT (Standard card)](https://retrobowlcardmaker.com/data/img/jacob-knight-pit-front.webp): 58 games, 343 catches, 8,124 receiving yards, 97 touchdowns, 1 Retro Bowl ring, 1 MVP
+- [Donnell Boyle, Wide Receiver, BUF (Record Breaker card)](https://retrobowlcardmaker.com/data/img/donnell-boyle-buf-front.webp): 77 games, 335 catches, 8,116 receiving yards, 97 touchdowns, 3 Retro Bowl rings
+- [Jacob Knight, Wide Receiver, PIT (Record Breaker card)](https://retrobowlcardmaker.com/data/img/jacob-knight-pit-front.webp): 58 games, 343 catches, 8,124 receiving yards, 97 touchdowns, 1 Retro Bowl ring, 1 MVP
 - [JP Mosley, Offensive Line, WAS (Standard card)](https://retrobowlcardmaker.com/data/img/jp-mosley-was-front.webp): 76 games, 751 blocks, 4 Retro Bowl rings
 - [Nasir Grace, Offensive Line, BUF (Standard card)](https://retrobowlcardmaker.com/data/img/nasir-grace-buf-front.webp): 68 games, 371 blocks, 2 Retro Bowl rings
 - [Auden Liuget, Running Back, DEN (League Record Holder card)](https://retrobowlcardmaker.com/data/img/auden-liuget-den-record-front.webp): 3 Retro Bowl rings
@@ -30,7 +37,7 @@ The site has a card album (41 cards, teams: BUF, CAR, CHI, DEN, PIT, SEA, WAS), 
 - [Camryn Parker, Wide Receiver, SEA (Standard card)](https://retrobowlcardmaker.com/data/img/camryn-parker-sea-front.webp): 76 games, 418 catches, 9,547 receiving yards, 86 touchdowns, 1 Retro Bowl ring
 - [Coleman Kizer, Wide Receiver, CHI (Standard card)](https://retrobowlcardmaker.com/data/img/coleman-kizer-chi-front.webp): 19 games, 93 catches, 2,354 receiving yards, 29 touchdowns, 1 Retro Bowl ring
 - [Conor Beatty, Running Back, PIT (Standard card)](https://retrobowlcardmaker.com/data/img/conor-beatty-pit-front.webp): 71 games, 3,636 rushing yards, 47 rushing TDs, 2,380 receiving yards, 1 Retro Bowl ring
-- [Craig Hand, Quarterback, WAS (Standard card)](https://retrobowlcardmaker.com/data/img/craig-hand-was-front.webp): 81 games, 24,806 passing yards, 294 TD passes, 1,202 completions, 4 Retro Bowl rings, 3 MVP
+- [Craig Hand, Quarterback, WAS (Record Breaker card)](https://retrobowlcardmaker.com/data/img/craig-hand-was-front.webp): 81 games, 24,806 passing yards, 294 TD passes, 1,202 completions, 4 Retro Bowl rings, 3 MVP
 - [Cyrus Dallas, Quarterback, PIT (Standard card)](https://retrobowlcardmaker.com/data/img/cyrus-dallas-pit-front.webp): 75 games, 16,763 passing yards, 173 TD passes, 1,009 completions, 1 Retro Bowl ring, 1 MVP
 - [Darwin Moxey, Quarterback, CHI (Standard card)](https://retrobowlcardmaker.com/data/img/darwin-moxey-chi-front.webp): 68 games, 16,608 passing yards, 188 TD passes, 996 completions, 1 Retro Bowl ring, 1 MVP
 - [Davon Mond, Quarterback, SEA (Standard card)](https://retrobowlcardmaker.com/data/img/davon-mond-sea-front.webp): 68 games, 17,305 passing yards, 187 TD passes, 908 completions, 1 Retro Bowl ring, 3 MVP
@@ -40,14 +47,14 @@ The site has a card album (41 cards, teams: BUF, CAR, CHI, DEN, PIT, SEA, WAS), 
 - [Jameis Goedert, Tight End, SEA (Standard card)](https://retrobowlcardmaker.com/data/img/jameis-goedert-sea-front.webp): 20 games, 73 catches, 1,266 receiving yards, 14 touchdowns, 1 Retro Bowl ring
 - [Jeremy Winn, Running Back, WAS (Standard card)](https://retrobowlcardmaker.com/data/img/jeremy-winn-was-front.webp): 78 games, 3,316 rushing yards, 60 rushing TDs, 1,607 receiving yards, 4 Retro Bowl rings
 - [Jermar Long, Tight End, PIT (Standard card)](https://retrobowlcardmaker.com/data/img/jermar-long-pit-front.webp): 57 games, 241 catches, 4,371 receiving yards, 41 touchdowns, 1 Retro Bowl ring
-- [Jimmie Duck, Quarterback, DEN (Standard card)](https://retrobowlcardmaker.com/data/img/jimmie-duck-den-front.webp): 49 games, 14,312 passing yards, 192 TD passes, 610 completions, 3 Retro Bowl rings, 2 MVP
+- [Jimmie Duck, Quarterback, DEN (Record Breaker card)](https://retrobowlcardmaker.com/data/img/jimmie-duck-den-front.webp): 49 games, 14,312 passing yards, 192 TD passes, 610 completions, 3 Retro Bowl rings, 2 MVP
 - [Joe Harper, Running Back, BUF (Standard card)](https://retrobowlcardmaker.com/data/img/joe-harper-buf-front.webp): 59 games, 2,909 rushing yards, 57 rushing TDs, 1,256 receiving yards, 3 Retro Bowl rings
 - [Khalen Cain, Defensive Back, PIT (Standard card)](https://retrobowlcardmaker.com/data/img/khalen-cain-pit-front.webp): 31 games, 185 tackles, 7 interceptions, 1 Retro Bowl ring
 - [L.J. Fulton, Defensive Line, PIT (Standard card)](https://retrobowlcardmaker.com/data/img/l.j.-fulton-pit-front.webp): 40 games, 267 tackles, 5 sacks, 1 Retro Bowl ring
 - [Perrion Walker, Wide Receiver, BUF (Standard card)](https://retrobowlcardmaker.com/data/img/perrion-walker-buf-front.webp): 71 games, 343 catches, 8,324 receiving yards, 77 touchdowns, 2 Retro Bowl rings
 - [Picasso Adams, Wide Receiver, CAR (Standard card)](https://retrobowlcardmaker.com/data/img/picasso-adams-car-front.webp): 40 games, 202 catches, 4,922 receiving yards, 53 touchdowns, 2 Retro Bowl rings
-- [Rashod Moton, Linebacker, BUF (Standard card)](https://retrobowlcardmaker.com/data/img/rashod-moton-buf-front.webp): 73 games, 573 tackles, 7 sacks, 4 interceptions, 3 Retro Bowl rings
-- [Robert Sarell, Quarterback, BUF (Standard card)](https://retrobowlcardmaker.com/data/img/robert-sarell-buf-front.webp): 76 games, 20,900 passing yards, 237 TD passes, 1,000 completions, 3 Retro Bowl rings, 4 MVP
+- [Rashod Moton, Linebacker, BUF (Record Breaker card)](https://retrobowlcardmaker.com/data/img/rashod-moton-buf-front.webp): 73 games, 573 tackles, 7 sacks, 4 interceptions, 3 Retro Bowl rings
+- [Robert Sarell, Quarterback, BUF (Record Breaker card)](https://retrobowlcardmaker.com/data/img/robert-sarell-buf-front.webp): 76 games, 20,900 passing yards, 237 TD passes, 1,000 completions, 3 Retro Bowl rings, 4 MVP
 - [Rock Surtain, Wide Receiver, CHI (Standard card)](https://retrobowlcardmaker.com/data/img/rock-surtain-chi-front.webp): 54 games, 221 catches, 4,043 receiving yards, 36 touchdowns, 1 Retro Bowl ring
 - [Sam Succop, Running Back, CHI (Standard card)](https://retrobowlcardmaker.com/data/img/sam-succop-chi-front.webp): 73 games, 3,693 rushing yards, 55 rushing TDs, 5,317 receiving yards, 1 Retro Bowl ring, 1 MVP
 - [Taron Bartch, Quarterback, CAR (Standard card)](https://retrobowlcardmaker.com/data/img/taron-bartch-car-front.webp): 79 games, 22,547 passing yards, 254 TD passes, 1,319 completions, 3 Retro Bowl rings, 3 MVP

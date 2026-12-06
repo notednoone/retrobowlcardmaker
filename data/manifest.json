@@ -1,6 +1,154 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "cards": [
+  {
+   "id": "khalid-dotson-atl",
+   "name": "Khalid Dotson",
+   "team": "ATL",
+   "position": "QB",
+   "position_name": "Quarterback",
+   "rings": 4,
+   "added": "2026-12-05",
+   "thumb": "thumbs/khalid-dotson-atl.webp",
+   "front": "img/khalid-dotson-atl-front.webp",
+   "back": "img/khalid-dotson-atl-back.webp",
+   "stats": {
+    "g": 78,
+    "mvp": 4,
+    "att": 1157,
+    "cmp": 892,
+    "yds": 21183,
+    "td": 275,
+    "int": 46
+   }
+  },
+  {
+   "id": "leki-nsekhe-atl",
+   "name": "Leki Nsekhe",
+   "team": "ATL",
+   "position": "RB",
+   "position_name": "Running Back",
+   "rings": 4,
+   "added": "2026-12-05",
+   "thumb": "thumbs/leki-nsekhe-atl.webp",
+   "front": "img/leki-nsekhe-atl-front.webp",
+   "back": "img/leki-nsekhe-atl-back.webp",
+   "stats": {
+    "g": 74,
+    "mvp": 0,
+    "ratt": 865,
+    "ryds": 7685,
+    "rtd": 109,
+    "rec": 67,
+    "recyds": 785,
+    "rectd": 12
+   },
+   "records": [
+    "87-Yard TD Run",
+    "251 Rushing Yards In 1 Game",
+    "2,530-Yard Rushing Season",
+    "7,685 Career Rushing Yards",
+    "109 Career Rushing TDs"
+   ]
+  },
+  {
+   "id": "liam-tenuta-atl",
+   "name": "Liam Tenuta",
+   "team": "ATL",
+   "position": "DB",
+   "position_name": "Defensive Back",
+   "rings": 4,
+   "added": "2026-12-05",
+   "thumb": "thumbs/liam-tenuta-atl.webp",
+   "front": "img/liam-tenuta-atl-front.webp",
+   "back": "img/liam-tenuta-atl-back.webp",
+   "stats": {
+    "g": 81,
+    "mvp": 0,
+    "tck": 376,
+    "int": 14,
+    "sck": 0,
+    "ff": 3
+   }
+  },
+  {
+   "id": "manny-amos-atl",
+   "name": "Manny Amos",
+   "team": "ATL",
+   "position": "TE",
+   "position_name": "Tight End",
+   "rings": 4,
+   "added": "2026-12-05",
+   "thumb": "thumbs/manny-amos-atl.webp",
+   "front": "img/manny-amos-atl-front.webp",
+   "back": "img/manny-amos-atl-back.webp",
+   "stats": {
+    "g": 79,
+    "mvp": 0,
+    "rec": 169,
+    "yds": 2790,
+    "td": 48
+   }
+  },
+  {
+   "id": "montez-riley-atl",
+   "name": "Montez Riley",
+   "team": "ATL",
+   "position": "OL",
+   "position_name": "Offensive Line",
+   "rings": 4,
+   "added": "2026-12-05",
+   "thumb": "thumbs/montez-riley-atl.webp",
+   "front": "img/montez-riley-atl-front.webp",
+   "back": "img/montez-riley-atl-back.webp",
+   "stats": {
+    "g": 80,
+    "mvp": 0,
+    "blk": 663
+   }
+  },
+  {
+   "id": "olamide-elliott-atl",
+   "name": "Olamide Elliott",
+   "team": "ATL",
+   "position": "WR",
+   "position_name": "Wide Receiver",
+   "rings": 4,
+   "added": "2026-12-05",
+   "thumb": "thumbs/olamide-elliott-atl.webp",
+   "front": "img/olamide-elliott-atl-front.webp",
+   "back": "img/olamide-elliott-atl-back.webp",
+   "stats": {
+    "g": 81,
+    "mvp": 0,
+    "rec": 329,
+    "yds": 8732,
+    "td": 115
+   }
+  },
+  {
+   "id": "pat-wesley-atl",
+   "name": "Pat Wesley",
+   "team": "ATL",
+   "position": "LB",
+   "position_name": "Linebacker",
+   "rings": 3,
+   "added": "2026-12-05",
+   "thumb": "thumbs/pat-wesley-atl.webp",
+   "front": "img/pat-wesley-atl-front.webp",
+   "back": "img/pat-wesley-atl-back.webp",
+   "stats": {
+    "g": 60,
+    "mvp": 0,
+    "tck": 421,
+    "int": 15,
+    "sck": 13,
+    "ff": 4
+   },
+   "records": [
+    "15 Career Interceptions"
+   ]
+  },
   {
    "id": "julian-weeks-den",
    "name": "Julian Weeks",
@@ -37,7 +185,11 @@
     "rec": 359,
     "yds": 8613,
     "td": 105
-   }
+   },
+   "records": [
+    "91-Yard TD Catch",
+    "2,546 Career Return Yards"
+   ]
   },
   {
    "id": "lano-ebukam-was",
@@ -75,7 +227,10 @@
     "rec": 335,
     "yds": 8116,
     "td": 97
-   }
+   },
+   "records": [
+    "84-Yard Catch In The Air"
+   ]
   },
   {
    "id": "jacob-knight-pit",
@@ -94,7 +249,10 @@
     "rec": 343,
     "yds": 8124,
     "td": 97
-   }
+   },
+   "records": [
+    "5 TD Catches In 1 Game"
+   ]
   },
   {
    "id": "jp-mosley-was",
@@ -348,7 +506,11 @@
     "yds": 24806,
     "td": 294,
     "int": 70
-   }
+   },
+   "records": [
+    "24,806 Career Passing Yards",
+    "294 Career TD Passes"
+   ]
   },
   {
    "id": "cyrus-dallas-pit",
@@ -551,7 +713,11 @@
     "yds": 14312,
     "td": 192,
     "int": 27
-   }
+   },
+   "records": [
+    "7 TD Passes In 1 Game",
+    "465 Passing Yards In 1 Game"
+   ]
   },
   {
    "id": "joe-harper-buf",
@@ -671,7 +837,11 @@
     "int": 4,
     "sck": 7,
     "ff": 4
-   }
+   },
+   "records": [
+    "19 Tackles In 1 Game",
+    "573 Career Tackles"
+   ]
   },
   {
    "id": "robert-sarell-buf",
@@ -692,7 +862,10 @@
     "yds": 20900,
     "td": 237,
     "int": 46
-   }
+   },
+   "records": [
+    "84-Yard Pass In The Air"
+   ]
   },
   {
    "id": "rock-surtain-chi",
