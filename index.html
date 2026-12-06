@@ -556,10 +556,11 @@ p.empty{grid-column:1/-1;text-align:center;color:var(--muted)}
     <p>The problem was that changing teams so often led to forgetting who my prior players were, and even teams. I would have to look at the profile of my coach to see the teams and their records, but I wanted more PLAYER information.</p>
     <p>Specifically, I wanted to compare how my best players on one team compared to those from another. Creating cards for them, and browsing through them in an album seemed like a fun way to do that.</p></div>
     <aside class="glance" aria-label="The save so far"><h4>THE SAVE SO FAR</h4>
-      <div class="gl"><b id="glTeams">9</b><span>TEAMS COACHED</span></div>
-      <div class="gl"><b id="glSeasons">36</b><span>SEASONS</span></div>
-      <div class="gl"><b id="glRecord">519-93</b><span>RECORD</span></div>
-      <div class="gl"><b id="glTitles">20</b><span>RETRO BOWL TITLES</span></div>
+      <div class="gl"><b id="glTeams">10</b><span>TEAMS COACHED</span></div>
+      <div class="gl"><b id="glSeasons">40</b><span>SEASONS</span></div>
+      <div class="gl"><b id="glRecord">583-98</b><span>REGULAR SEASON</span></div>
+      <div class="gl"><b id="glPlayoff">86-15</b><span>PLAYOFFS</span></div>
+      <div class="gl"><b id="glTitles">24</b><span>RETRO BOWL TITLES</span></div>
       <div class="gl"><b id="glCards">28</b><span>PLAYERS CARDED</span></div>
     </aside>
   </div>
@@ -666,12 +667,34 @@ p.empty{grid-column:1/-1;text-align:center;color:var(--muted)}
 .seasons li.champ .fin{color:var(--yellow)}
 .seasons li.live{box-shadow:inset 0 0 0 2px var(--red)}.seasons li.live .rec{color:var(--red)}
 .stint.now .tally{color:var(--red)}
+.coachrec{padding:18px 22px 14px;margin:0 0 26px}
+.coachrec h3{margin:0 0 10px;font-weight:400;font-size:28px;letter-spacing:2px;color:var(--yellow)}
+.coachrec h3 small{font-size:16px;color:var(--muted);letter-spacing:1px;margin-left:10px}
+.coachrec dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.coachrec dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-top:2px dashed var(--line)}
+.coachrec dt{color:#d9d4f5;font-size:19px}
+.coachrec dd{margin:0;color:var(--white);font-size:24px;line-height:1;white-space:nowrap}
+.coachrec dd i{font-style:normal;color:var(--muted);font-size:17px;margin-left:6px}
+@media (max-width:600px){.coachrec dl{grid-template-columns:1fr}}
 .stint .hof.none{color:var(--muted);font-size:19px}
 @media (max-width:600px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.stint .tally{display:block;margin:4px 0 0}}
 @media (max-width:600px){.stints{padding-left:34px}.stints::before{left:10px}.stint::before{left:-32px}.pen{width:60px;height:40px}.stint h3{font-size:24px}}
 </style>
 <section class="q" id="save" aria-labelledby="saveHead">
   <div class="q-head"><span class="ql">4TH QUARTER</span><h2 id="saveHead">THE SAVE</h2><p>One coach, every team, four seasons each.</p></div>
+  <div class="panel coachrec" aria-label="Coach record">
+    <h3>COACH RECORD <small>from the coach's profile, 40 seasons</small></h3>
+    <dl>
+      <div><dt>Regular season</dt><dd>583-98 <i>.856</i></dd></div>
+      <div><dt>Playoffs</dt><dd>86-15 <i>.851</i></dd></div>
+      <div><dt>Playoffs reached</dt><dd>39 of 40</dd></div>
+      <div><dt>Biggest win</dt><dd>NO 56, SF 0</dd></div>
+      <div><dt>Most TDs in a game</dt><dd>7 <i>CHI 49, DET 21</i></dd></div>
+      <div><dt>Highest-scoring game</dt><dd>TEN 42, IND 40</dd></div>
+      <div><dt>Biggest loss</dt><dd>DAL 41, PIT 7</dd></div>
+      <div><dt>Simmed games</dt><dd>None</dd></div>
+    </dl>
+  </div>
   <ol class="stints" id="stints"></ol>
 </section>
 
@@ -1361,7 +1384,10 @@ fetch("data/manifest.json",{cache:"no-cache"}).then(r=>r.json()).then(m=>{
    ["TEN",[[22,"10-7","Wild Card"],[23,"16-1","AFC SOU 1st"],[24,"16-1","Champions"],[25,"17-0","Champions"]]],
    ["CAR",[[26,"13-4","Divisional"],[27,"16-1","Champions"],[28,"15-2","Champions"],[29,"16-1","Champions"]]],
    ["DEN",[[30,"15-2","AFC Champs"],[31,"17-0","Champions"],[32,"17-0","Champions"],[33,"17-0","Champions"]]],
-   ["NO",[[34,"13-4","Divisional"],[35,"15-2","Wild Card"],[36,"15-2","Champions"],[37,"17-0","Champions"]]]];
+   ["NO",[[34,"13-4","Divisional"],[35,"15-2","Wild Card"],[36,"15-2","Champions"],[37,"17-0","Champions"]]],
+   ["ATL",[[38,"13-4","Champions"],[39,"17-0","Champions"],[40,"16-1","Champions"],[41,"17-0","Champions"]]]];
+  // Read from the coach's "Your Record" screen (after year 41). Official totals; the season list above adds up to one win fewer.
+  const COACH={reg:"583-98",regPct:".856",po:"86-15",poPct:".851",reached:"39/40"};
   const wl=S=>S.reduce((a,[,r])=>{const[w,l]=r.split("-").map(Number);return[a[0]+w,a[1]+l]},[0,0]);
   const titles=S=>S.filter(s=>s[2]==="Champions").length;
   const stint=([t,S])=>{const L=cards.filter(c=>c.team===t),[c1,c2]=TEAMC[t]||["#888888","#444444"],[w,l]=wl(S),n=titles(S),lost=t==="NO"||t==="TEN";
@@ -1369,11 +1395,9 @@ fetch("data/manifest.json",{cache:"no-cache"}).then(r=>r.json()).then(m=>{
     const hof=lost?`<div class="hof none">Lost to history.</div>`:L.length?`<div class="hof">${L.map(c=>`<a href="#card-${encodeURIComponent(c.id)}"${REC.has(c.id)?' class="rec"':''} title="${esc(c.name)}, ${esc(c.position)}${REC.has(c.id)?" · League record holder":""}"><img src="data/${esc(c.thumb)}" alt="${esc(c.name)}" loading="lazy" width="480" height="672"></a>`).join("")}</div>`:`<div class="hof none">No cards yet.</div>`;
     const note=lost?"Four seasons, but forgot to assign anyone to the Hall of Fame!":L.length?`${L.length} Hall of Famer${L.length===1?"":"s"} carded`:"No Hall of Famers carded yet";
     return `<li class="stint panel${lost?" lost":""}" data-team="${esc(t)}" style="--c1:${c1};--c2:${c2}"><span class="pen" aria-hidden="true"></span><h3>${esc(NAMES[t]||t)}<small>${esc(t)}</small><span class="tally">${w}-${l}${n?` · ${n} title${n>1?"s":""}`:""}</span></h3><p class="meta">Years ${S[0][0]}–${S[3][0]} · ${note}</p>${seasons}${hof}</li>`};
-  const cur=(()=>{const t="ATL",L=cards.filter(c=>c.team===t),[c1,c2]=TEAMC[t]||["#A71930","#000000"];
-    return `<li class="stint panel now" data-team="${t}" style="--c1:${c1};--c2:${c2}"><span class="pen" aria-hidden="true"></span><h3>${NAMES[t]}<small>${t}</small><span class="tally">CURRENT SEASON</span></h3><p class="meta">Years 38–41 · Seasons in progress</p><ol class="seasons"><li class="live"><span class="yr">YR 38</span><span class="rec">In play</span><span class="fin">Season underway</span></li></ol><div class="hof none">Hall of Famers will be added after the fourth season.</div></li>`})();
-  $("stints").innerHTML=SAVE.map(stint).join("")+cur;
+  $("stints").innerHTML=SAVE.map(stint).join("");
   const all=SAVE.flatMap(s=>s[1]),[W,Lo]=wl(all);
-  $("glTeams").textContent=SAVE.length; $("glSeasons").textContent=all.length; $("glTitles").textContent=titles(all); $("glRecord").textContent=W+"-"+Lo; $("glCards").textContent=cards.length;
+  $("glTeams").textContent=SAVE.length; $("glSeasons").textContent=all.length; $("glTitles").textContent=titles(all); $("glRecord").textContent=COACH.reg; $("glPlayoff").textContent=COACH.po; $("glCards").textContent=cards.length;
   frame();
 });
 frame(); addEventListener("load",frame); addEventListener("resize",()=>crowds.forEach(paint));
