@@ -628,7 +628,7 @@ p.empty{grid-column:1/-1;text-align:center;color:var(--muted)}
     <div class="as-los" id="asLos" aria-hidden="true"></div>
     <div class="as-unit"><h2>DEFENSE</h2><div class="as-row" id="asDef"></div></div>
   </section>
-  <p class="as-how">Each player's All-Star score (out of 100) compares him with the best at his position in the same four stats as the leaderboards.</p>
+  <p class="as-how">Each player's All-Star score (out of 100) compares him with the best at his position in the same four stats as the leaderboards. For running backs, rushing counts for more: rushing yards 35%, yards per carry and touchdowns 25% each, receiving yards 15%.</p>
 </section>
 
 <style>
@@ -1260,7 +1260,7 @@ const MIN_G=20;
 const DEF=["LB","DL","DB","CB","S"];
 const UNITS={
  QB:{pos:["QB"],keys:["yds","td","cmp","tdint"],rate:["cmp","tdint"]},
- RB:{pos:["RB"],keys:["ryds","ttd","ypc","recyds"],rate:["ypc"]},
+ RB:{pos:["RB"],keys:["ryds","ttd","ypc","recyds"],rate:["ypc"],w:{ryds:.35,ypc:.25,ttd:.25,recyds:.15}},
  WR:{pos:["WR"],keys:["yds","td","rec","ypr"],rate:["ypr"]},
  TE:{pos:["TE"],keys:["yds","td","rec","ypr"],rate:["ypr"]},
  OL:{pos:["OL"],keys:["blk","bpg"],rate:["bpg"]},
@@ -1281,7 +1281,8 @@ function scored(rows,u){
   const L=rows.filter(r=>u.pos.includes(r.pos)); if(!L.length)return [];
   const ok=(r,k)=>r[k]!=null&&!(u.rate.includes(k)&&r.g<MIN_G);
   const best={}; u.keys.forEach(k=>best[k]=Math.max(0,...L.filter(r=>ok(r,k)).map(r=>r[k])));
-  L.forEach(r=>{r.score=u.keys.length?100*u.keys.reduce((a,k)=>a+(ok(r,k)&&best[k]?r[k]/best[k]:0),0)/u.keys.length:0});
+  const wt=k=>u.w?u.w[k]:1/u.keys.length;  // RB: rushing counts for more (Mike, Dec 2026)
+  L.forEach(r=>{r.score=u.keys.length?100*u.keys.reduce((a,k)=>a+(ok(r,k)&&best[k]?wt(k)*r[k]/best[k]:0),0):0});
   return L.sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name));
 }
 const STAR=n=>`<span class="as-star" aria-hidden="true"><svg viewBox="0 0 64 62"><polygon points="32,2 40,22 62,23 45,37 51,59 32,47 13,59 19,37 2,23 24,22" fill="#ffd23f" stroke="#0b0918" stroke-width="4" stroke-linejoin="round"/><polygon points="32,9 37,22 30,24 26,23" fill="#fff3b0"/><text class="num" x="32" y="38" text-anchor="middle" dominant-baseline="middle">${n}</text></svg><span class="rib">ALL-STAR</span></span>`;
