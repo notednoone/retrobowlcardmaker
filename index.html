@@ -1411,7 +1411,7 @@ if(!reduce){
 
 // ---------- The Save: stints from the cards ----------
 fetch("data/manifest.json",{cache:"no-cache"}).then(r=>r.json()).then(m=>{
-  const cards=(m.cards||[]).filter(c=>c&&c.kind!=="record"), REC=new Set((m.cards||[]).filter(c=>c&&(c.kind==="record"||c.records)).map(c=>c.id.replace(/-record$/,"")));
+  const cards=(m.cards||[]).filter(c=>c&&c.kind!=="record"), REC=new Set((m.cards||[]).filter(c=>c&&c.kind!=="record"&&c.records&&c.records.length).map(c=>c.id));  // current record holders only (gold cards)
   // Read from the game's "Your History" screens. Year 1 starts after week 1, so it isn't listed.
   const SAVE=[
    ["CHI",[[2,"12-5","Wild Card"],[3,"10-7","Wild Card"],[4,"15-2","Wild Card"],[5,"17-0","Champions"]]],
