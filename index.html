@@ -639,14 +639,16 @@ p.empty{grid-column:1/-1;text-align:center;color:var(--muted)}
 .save-crowd .now{position:absolute;right:14px;bottom:8px;z-index:3;background:var(--ink);color:var(--yellow);font-size:16px;letter-spacing:2px;padding:4px 10px 2px}
 .stints{list-style:none;margin:0;padding:0 0 0 46px;position:relative}
 .stints::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:6px;background:repeating-linear-gradient(var(--ink) 0 14px,transparent 14px 22px)}
-.stint{position:relative;margin:0 0 26px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:start}
+.stint{position:relative;margin:0 0 26px;padding:18px 20px;display:grid;grid-template-columns:var(--penw) 1fr var(--penw);column-gap:20px;align-items:center;--penh:96px;--penw:144px}
+.stint .head{grid-column:2;min-height:var(--penh);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px}
 .stint::before{content:"";position:absolute;left:-36px;top:28px;width:18px;height:18px;background:var(--c1);box-shadow:0 0 0 4px var(--ink)}
-.pen{grid-row:span 2;width:84px;height:56px;background:var(--c1);clip-path:polygon(0 0,100% 0,84% 50%,100% 100%,0 100%);position:relative}
+.pen{grid-column:1;grid-row:1;width:var(--penw);height:var(--penh);background:var(--c1);clip-path:polygon(0 0,100% 0,84% 50%,100% 100%,0 100%);position:relative}
 .pen::after{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:var(--c2)}
 .stint h3{margin:0;font-weight:400;font-size:30px;letter-spacing:2px}
 .stint h3 small{font-size:17px;color:var(--muted);margin-left:10px;letter-spacing:1px}
+.stint .meta{margin:0}
 .stint .meta{color:var(--muted);font-size:18px}
-.stint .hof{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.stint .hof{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:10px}
 .stint .hof a{display:block;width:clamp(74px,8vw,96px);transition:transform .2s}
 .stint .hof a:hover{transform:translateY(-6px) rotate(-2deg)}
 .stint .hof img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:3px 3px 0 rgba(0,0,0,.45)}
@@ -657,13 +659,14 @@ p.empty{grid-column:1/-1;text-align:center;color:var(--muted)}
 .stint.lost .hof{color:var(--muted);font-size:19px}
 .tbd{text-align:center;color:var(--ink);font-size:19px;margin:0 0 20px;text-shadow:0 2px 0 rgba(255,255,255,.3)}
 .night .tbd{color:var(--muted);text-shadow:none}
-.stint .tally{display:inline-block;margin-left:14px;font-size:20px;color:var(--yellow);letter-spacing:1px}
-.seasons{grid-column:1/-1;list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stint .tally{display:block;font-size:20px;color:var(--yellow);letter-spacing:1px}
+.seasons{grid-column:1/-1;list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .seasons li{background:#000;padding:8px 10px 6px;box-shadow:inset 0 0 0 2px #2b2b2b;display:grid;gap:2px}
 .seasons .yr{color:var(--muted);font-size:15px;letter-spacing:1px}
 .seasons .rec{color:var(--white);font-size:26px;line-height:1}
 .seasons .fin{color:#c9c4ee;font-size:16px}
-.seasons li.champ{box-shadow:inset 0 0 0 2px var(--gold)}
+.seasons li.champ{box-shadow:inset 0 0 0 2px var(--gold);position:relative}
+.seasons .cup{position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);image-rendering:pixelated}
 .seasons li.champ .fin{color:var(--yellow)}
 .seasons li.live{box-shadow:inset 0 0 0 2px var(--red)}.seasons li.live .rec{color:var(--red)}
 .stint.now .tally{color:var(--red)}
@@ -680,8 +683,8 @@ p.empty{grid-column:1/-1;text-align:center;color:var(--muted)}
 .coachrec dd i{font-style:normal;color:var(--muted);font-size:17px;margin-left:6px}
 @media (max-width:600px){.coachrec dl{grid-template-columns:1fr}}
 .stint .hof.none{color:var(--muted);font-size:19px}
-@media (max-width:600px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.stint .tally{display:block;margin:4px 0 0}}
-@media (max-width:600px){.stints{padding-left:34px}.stints::before{left:10px}.stint::before{left:-32px}.pen{width:60px;height:40px}.stint h3{font-size:24px}}
+@media (max-width:600px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.seasons .cup{left:auto;right:6px;transform:translateY(-50%)}}
+@media (max-width:600px){.stints{padding-left:34px}.stints::before{left:10px}.stint::before{left:-32px}.stint{--penw:72px;--penh:48px;column-gap:10px}.stint h3{font-size:22px}.stint h3 small{display:block;margin:2px 0 0}}
 </style>
 <section class="q" id="save" aria-labelledby="saveHead">
   <div class="q-head"><span class="ql">4TH QUARTER</span><h2 id="saveHead">THE SAVE</h2><p>One coach, every team, four seasons each.</p></div>
@@ -1428,13 +1431,15 @@ fetch("data/manifest.json",{cache:"no-cache"}).then(r=>r.json()).then(m=>{
   const COACH={reg:"582-98",regPct:".856",po:"86-15",poPct:".851",reached:"39/40"};
   const wl=S=>S.reduce((a,[,r])=>{const[w,l]=r.split("-").map(Number);return[a[0]+w,a[1]+l]},[0,0]);
   const titles=S=>S.filter(s=>s[2]==="Champions").length;
-  const stint=([t,S])=>{const L=cards.filter(c=>c.team===t),[c1,c2]=TEAMC[t]||["#888888","#444444"],[w,l]=wl(S),n=titles(S),lost=t==="NO"||t==="TEN";
-    const seasons=`<ol class="seasons">${S.map(([y,r,f])=>`<li${f==="Champions"?' class="champ"':""}><span class="yr">YR ${y}</span><span class="rec">${r}</span><span class="fin">${f==="Champions"?"&#9733; ":""}${esc(f)}</span></li>`).join("")}</ol>`;
-    const hof=lost?`<div class="hof none">Lost to history.</div>`:L.length?`<div class="hof">${L.map(c=>`<a href="#card-${encodeURIComponent(c.id)}"${REC.has(c.id)?' class="rec"':''} title="${esc(c.name)}, ${esc(c.position)}${REC.has(c.id)?" · League record holder":""}"><img src="data/${esc(c.thumb)}" alt="${esc(c.name)}" loading="lazy" width="480" height="672"></a>`).join("")}</div>`:`<div class="hof none">No cards yet.</div>`;
-    const note=lost?"Four seasons, but forgot to assign anyone to the Hall of Fame!":L.length?`${L.length} Hall of Famer${L.length===1?"":"s"} carded`:"No Hall of Famers carded yet";
-    return `<li class="stint panel${lost?" lost":""}" data-team="${esc(t)}" style="--c1:${c1};--c2:${c2}"><span class="pen" aria-hidden="true"></span><h3>${esc(NAMES[t]||t)}<small>${esc(t)}</small><span class="tally">${w}-${l}${n?` · ${n} title${n>1?"s":""}`:""}</span></h3><p class="meta">Years ${S[0][0]}–${S[3][0]} · ${note}</p>${seasons}${hof}</li>`};
+  const ORD=["QB","RB","WR","TE","OL","DL","LB","DB","K","P"], po=c=>{const i=ORD.indexOf(c.position);return i<0?99:i};
+  const CUP=`<svg class="cup" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#0b0918" d="M3 1h10v1h2v4h-1v1h-1v1h-1v1h-2v2h1v1h2v3H3v-3h2v-1h1v-2H4V8H3V7H2V6H1V2h2z"/><path fill="#ffd23f" d="M4 2h8v5h-1v1H5V7H4zM2 3h1v2H2zm11 0h1v2h-1zM7 9h2v2H7zm-3 3h8v2H4z"/><path fill="#fff3b0" d="M5 3h2v1H5zm0 1h1v2H5z"/><path fill="#c8961e" d="M10 3h2v4h-1zM5 12h7v1H5z"/></svg>`;
+  const head=(t,tally,yrs)=>`<span class="pen" aria-hidden="true"></span><div class="head"><h3>${esc(NAMES[t]||t)}<small>${esc(t)}</small></h3><span class="tally">${tally}</span><p class="meta">${yrs}</p></div>`;
+  const stint=([t,S])=>{const L=cards.filter(c=>c.team===t).sort((a,b)=>po(a)-po(b)||a.name.localeCompare(b.name)),[c1,c2]=TEAMC[t]||["#888888","#444444"],[w,l]=wl(S),n=titles(S),lost=t==="NO"||t==="TEN";
+    const seasons=`<ol class="seasons">${S.map(([y,r,f])=>`<li${f==="Champions"?' class="champ"':""}><span class="yr">YR ${y}</span><span class="rec">${r}</span><span class="fin">${esc(f)}</span>${f==="Champions"?CUP:""}</li>`).join("")}</ol>`;
+    const hof=lost?`<div class="hof none">Lost to history. Four seasons, but forgot to assign anyone to the Hall of Fame!</div>`:L.length?`<div class="hof">${L.map(c=>`<a href="#card-${encodeURIComponent(c.id)}"${REC.has(c.id)?' class="rec"':''} title="${esc(c.name)}, ${esc(c.position)}${REC.has(c.id)?" · League record holder":""}"><img src="data/${esc(c.thumb)}" alt="${esc(c.name)}" loading="lazy" width="480" height="672"></a>`).join("")}</div>`:`<div class="hof none">No cards yet.</div>`;
+    return `<li class="stint panel${lost?" lost":""}" data-team="${esc(t)}" style="--c1:${c1};--c2:${c2}">${head(t,`${w}-${l}${n?` · ${n} title${n>1?"s":""}`:""}`,`Years ${S[0][0]}–${S[3][0]}`)}${seasons}${hof}</li>`};
   const cur=(()=>{const t="LAC",[c1,c2]=TEAMC[t];
-    return `<li class="stint panel now" data-team="${t}" style="--c1:${c1};--c2:${c2}"><span class="pen" aria-hidden="true"></span><h3>${NAMES[t]}<small>${t}</small><span class="tally">CURRENT TEAM</span></h3><p class="meta">Years 42–45 · Season underway</p><ol class="seasons"><li class="live"><span class="yr">YR 42</span><span class="rec">In play</span><span class="fin">Season underway</span></li></ol><div class="hof none">Hall of Famers will be added after the fourth season.</div></li>`})();
+    return `<li class="stint panel now" data-team="${t}" style="--c1:${c1};--c2:${c2}">${head(t,"CURRENT TEAM","Years 42–45")}<ol class="seasons"><li class="live"><span class="yr">YR 42</span><span class="rec">In play</span><span class="fin">Season underway</span></li></ol><div class="hof none">Hall of Famers will be added after the fourth season.</div></li>`})();
   $("stints").innerHTML=SAVE.map(stint).join("")+cur;
   const all=SAVE.flatMap(s=>s[1]),[W,Lo]=wl(all);
   $("glTeams").textContent=SAVE.length; $("glSeasons").textContent=all.length; $("glTitles").textContent=titles(all); $("glRecord").textContent=COACH.reg; $("glPlayoff").textContent=COACH.po; $("glCards").textContent=cards.length;
