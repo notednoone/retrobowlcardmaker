@@ -130,13 +130,6 @@ a.album:hover{transform:translateY(-6px) rotate(-.4deg)}
 .steps li::before{content:counter(s);display:block;margin:0 auto 10px;width:40px;height:40px;line-height:44px;background:var(--yellow);color:var(--ink);font-size:28px;box-shadow:3px 3px 0 var(--ink)}
 .steps b{display:block;font-weight:400;font-size:24px;color:var(--yellow);letter-spacing:1px}
 .steps span{display:block;margin-top:6px;font-size:18px;color:#d9d4f5;line-height:1.15}
-.types{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 26px;margin:26px 0 0;padding:20px 0 0;border-top:4px dashed var(--line)}
-.types div{display:flex;align-items:center;gap:10px;font-size:20px}
-.types i{flex:none;width:26px;height:36px;border-radius:3px;box-shadow:0 0 0 3px var(--ink)}
-.types .std i{background:linear-gradient(#5ec8ff 0 55%,#3f9a3a 55%)}
-.types .gold i{background:linear-gradient(135deg,#7a5410,#ffd23f 40%,#fff3b0 50%,#ffd23f 60%,#a8740e)}
-.types .rook i{background:repeating-linear-gradient(135deg,#3b3373 0 5px,#2b2552 5px 10px)}
-.types small{color:var(--muted);font-size:16px}
 .more{text-align:center;margin:24px 0 0}
 .more a{color:var(--yellow);font-size:21px;letter-spacing:1px;text-underline-offset:4px}
 @media (max-width:720px){.steps{grid-template-columns:1fr}.panel{padding:20px 16px 22px}}
@@ -154,6 +147,18 @@ a.album:hover{transform:translateY(-6px) rotate(-.4deg)}
 @media (max-width:900px){.row{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:480px){.row{grid-template-columns:repeat(2,1fr)}}
 
+.updates{padding:60px 20px 80px;background:linear-gradient(#1f1940,#15112b)}
+.log{max-width:900px;padding:22px 28px 10px}
+.log-wrap{max-height:560px;overflow:auto;scrollbar-color:var(--yellow) var(--panel);padding-right:6px}
+.log .entry{padding:16px 0 14px;border-top:4px dashed var(--line)}
+.log .entry:first-of-type{border-top:0}
+.log .entry h3{margin:0 0 8px;font-weight:400;font-size:26px;line-height:1.05;color:var(--white)}
+.log .ver{display:inline-block;background:var(--yellow);color:var(--ink);font-size:20px;padding:2px 9px 0;margin-right:8px;vertical-align:3px;box-shadow:3px 3px 0 var(--ink)}
+.log ul{margin:0;padding:0;list-style:none}
+.log li{position:relative;padding-left:22px;margin:5px 0;font-size:19px;line-height:1.15;color:#d9d4f5}
+.log li::before{content:"";position:absolute;left:4px;top:.42em;width:8px;height:8px;background:var(--red)}
+.log code{font-family:inherit;color:var(--yellow)}
+@media (max-width:720px){.log{padding:16px 16px 6px}}
 footer{background:var(--ink);color:var(--muted);text-align:center;font-size:17px;padding:22px 16px 26px;line-height:1.3}
 footer a{color:var(--yellow)}
 </style>
@@ -169,7 +174,7 @@ footer a{color:var(--yellow)}
 
 <header class="board">
   <a class="brand" href="#top">RB CARD MAKER</a>
-  <nav aria-label="Sections"><a href="#albums">ALBUMS</a><a href="#about">ABOUT</a><a href="#latest">LATEST</a></nav>
+  <nav aria-label="Sections"><a href="#albums">ALBUMS</a><a href="#about">ABOUT</a><a href="#latest">LATEST</a><a href="#updates">UPDATES</a></nav>
 </header>
 
 <section class="hero" id="top">
@@ -204,11 +209,6 @@ footer a{color:var(--yellow)}
       <li><b>PHOTOGRAPH</b><span>Photos of each player's card and stats screens, straight off the TV.</span></li>
       <li><b>MAKE THE CARD</b><span>The player is rebuilt from the game's own pixels and added to the album.</span></li>
     </ol>
-    <div class="types" aria-label="Card types">
-      <div class="std"><i></i><span>Standard <small>every carded player</small></span></div>
-      <div class="gold"><i></i><span>Record Breaker <small>holds a league record</small></span></div>
-      <div class="rook"><i></i><span>Rookie <small>coming in Album 2</small></span></div>
-    </div>
     <p class="more"><a href="#about">The full story, card types and design history &rarr;</a></p>
   </div>
 
@@ -217,6 +217,127 @@ footer a{color:var(--yellow)}
     <p class="kicker" id="latestK">Newest additions. Hover to flip.</p>
     <div class="row" id="latestRow"></div>
   </section>
+</section>
+
+<section class="updates" id="updates" aria-labelledby="upH">
+  <h2 id="upH">UPDATES</h2>
+  <p class="kicker">Every change to the site and the cards, newest first.</p>
+  <div class="panel log"><div class="log-wrap"><!--LOG-->
+      <article class="entry"><h3><span class="ver">v3.2</span> Atlanta and The Save</h3><ul>
+        <li>7 Atlanta Hall of Famers carded: QB, RB, WR, TE, OL, LB, DB.</li>
+        <li>Atlanta's four seasons added: four titles, 63-5.</li>
+        <li>Coach Record panel: regular season, playoffs, biggest win and loss, most TDs in a game.</li>
+        <li>How the next team is picked: the lowest-rated team the coach hasn't had yet.</li>
+        <li>The Chargers listed as the current team, Years 42–45.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v3.1</span> New card type: Record Breaker</h3><ul>
+        <li>League record holders get an all-gold card in place of the Standard one.</li>
+        <li>"&#9733; Record Breaker &#9733;" pressed into the gold above the name.</li>
+        <li>Back: the gold band lists every record, in two columns when there are more than two.</li>
+        <li>Records rechecked against the game: Liuget and Succop lost theirs to Leki Nsekhe.</li>
+        <li>Record Breaker cards made for 9 players. The older League Record Holder cards stay in the album.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v3.0</span> New Standard Card design</h3><ul>
+        <li>Front: the game's own player portrait in team colours, in front of the game's crowd and field.</li>
+        <li>Games count moved into the photo, and the same front for every player.</li>
+        <li>Back: the game's own player sprite, bigger, on the game's field, with stat labels in team colour.</li>
+        <li>Banner tilted across the back with white trim, at one height for every card.</li>
+        <li>Banners show a stat, never rings. Every card redrawn: 42 players.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v2.4</span> Easier to find</h3><ul>
+        <li>Search engines get a sitemap, a card list and structured data describing every card.</li>
+        <li>Card images now load as WebP: same pixels, smaller files.</li>
+        <li>New share image showing the current site header.</li>
+        <li>Search engines are told when new cards are added.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v2.3</span> Album and page fixes</h3><ul>
+        <li>Empty pockets on the last binder page no longer stretch.</li>
+        <li>Opening a card from outside the album no longer jumps back to the album.</li>
+        <li>The album's field has a sideline with yard dashes.</li>
+        <li>New FAQ: "How does Retro Bowl Card Maker work?"</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v2.2</span> Linemen and more Hall of Famers</h3><ul>
+        <li>First OL cards: blocks and blocks per game, with the lineman stance on the back.</li>
+        <li>Portraits can be built from photos of the game's Hall of Fame screen.</li>
+        <li>Record holders no longer need a signature box.</li>
+        <li>7 more Hall of Famers carded: 5 WR, 2 OL.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v2.1</span> Game Day site</h3><ul>
+        <li>The site became one game day: the sky goes from morning to night as you scroll.</li>
+        <li>Scoreboard menu with a game clock, and a Tecmo-style crowd in the stands.</li>
+        <li>Leaderboards: the top 3 at each position, on podiums.</li>
+        <li>All-Stars: the best card at each position, with an All-Star score.</li>
+        <li>The Save: every coaching stint, with season records and its Hall of Famers.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v2.0</span> New card type: League Record Holder</h3><ul>
+        <li>Open layout: gold frame, dark background, gold rays.</li>
+        <li>Front: helmeted portrait in team colours, team-colour position/team boxes, records listed.</li>
+        <li>Back: gold trophy engraved with the record count, 6 career stats, no awards.</li>
+        <li>Footer: "League Record Holder" and "RB Card · Record".</li>
+        <li>Record cards made for the 6 record holders.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v1.2</span> League records on the Standard Card</h3><ul>
+        <li>Records read "in 1 game" on all cards.</li>
+        <li>Gold band uses smaller text when there are two records.</li>
+        <li>Standard cards made for the 6 record holders.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v1.0</span> First full batch (28 cards)</h3><ul>
+        <li>28 cards built and saved to the cards folder: 7 QB, 6 RB, 5 WR, 4 TE, 6 defense.</li>
+        <li>Unclear digits checked with high-contrast crops and against the player's other stats.</li>
+        <li>Hall of Fame record screens used for signature achievements (Hand, Duck, Succop, Moton).</li>
+        <li>Face builder fixed for pale skin, light hair and blue eyes, and fills gaps inside the head.</li>
+        <li>Walker's face built from a cleaner photo, because his newer photo had glare.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v0.8</span> Front portrait polish</h3><ul>
+        <li>Players wear shoulder pads in the front portrait, not a jersey.</li>
+        <li>Position letters in white at the top right of the photo.</li>
+        <li>Career games badge added next to the name.</li>
+        <li>"Signature Achievement" label removed and the box shortened.</li>
+        <li>DL and LB only: wider arms, taller pads, and the gaps beside the neck filled in.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v0.7</span> Poses on the back</h3><ul>
+        <li>All poses face right.</li>
+        <li>WR/TE: jumping catch, with a lighter far arm and a ball that never matches the arm colour.</li>
+        <li>QB: throwing pose, scaled down.</li>
+        <li>DL: down stance. LB: crouch with arms out. DB: running pose.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v0.6</span> Position rules</h3><ul>
+        <li>RB backs show rushing stats on the left and receiving stats on the right.</li>
+        <li>QB cards have no rushing stats.</li>
+        <li>Zero fumbles is never used as a highlight. Hall of Fame status is never shown.</li>
+        <li>Defensive cards use tackles, interceptions, sacks and forced fumbles.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v0.5</span> Team colours and uniforms</h3><ul>
+        <li>Colours for all 32 teams. No white on uniforms.</li>
+        <li>Jersey and helmet use the team's main colour. Helmet has a 1-block logo in the second colour.</li>
+        <li>Pants are the main colour with one stripe in the second colour. Teams with a bright main colour get pants in the second colour instead.</li>
+        <li>Rings are silver with a gem in the team's main colour. Stars are gold, with half stars.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v0.4</span> Toolkit and workflow</h3><ul>
+        <li><code>retro-bowl-card</code> skill and the <code>card_tools.py</code> toolkit saved to the project.</li>
+        <li>Each card saves a front PNG, a back PNG and a .json data file, for the future gallery.</li>
+        <li>MikesFootball folders connected. First test card made from a real player (Sarell).</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v0.3</span> Use the game's own art</h3><ul>
+        <li>Award medals copied from the game. Only awards the player has won are shown.</li>
+        <li>Player faces and sprites rebuilt from the game's pixels, never hand-drawn.</li>
+        <li>Flat blue portrait background. Back uses a generated field, slightly blurred.</li>
+        <li>Cleaner pixels on photos taken of a TV.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v0.2</span> Card content and layout</h3><ul>
+        <li>Player renamed Ron Stewart. A standout stat is used as the "signature achievement", otherwise a core stat.</li>
+        <li>Font switched to Jersey 15, because the old font's 2 and 5 were hard to read.</li>
+        <li>Team shown as a 3-letter code. Front shows the face only. The action shot moved to the back.</li>
+        <li>"Career Highlight" label added under the name. Position bar split by a diagonal slash in the team colours.</li>
+        <li>Back stats no longer boxed. Career line added. Retro Bowl wins shown as rings.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v0.1</span> Plan and first mockup</h3><ul>
+        <li>The project is a photo-to-card app for Retro Bowl (Switch), for personal use.</li>
+        <li>First card made (Bo Mosley), styled like a Hearthstone or Magic: The Gathering card.</li>
+        <li>Front shows name, action shot, team and 2 career highlights. Back shows achievements.</li>
+      </ul></article>
+    <!--/LOG-->
+  </div></div>
 </section>
 
 <footer>A fan project, made for fun. Not affiliated with New Star Games, and nothing is for sale. Retro Bowl is theirs.</footer>
