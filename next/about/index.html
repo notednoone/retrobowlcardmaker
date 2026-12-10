@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the project · Retro Bowl Card Maker (draft)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/jersey-15.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Jersey 15";src:url("/fonts/jersey-15.woff2") format("woff2");font-display:swap}
+:root{--panel:#1d1a3a;--ink:#0b0918;--yellow:#ffd23f;--red:#e8453c;--white:#f4f1ff;--muted:#b5b0dc;--line:#3b3373}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--white);font-family:"Jersey 15",ui-monospace,monospace;font-size:22px;line-height:1.1;letter-spacing:.02em;background:linear-gradient(#2b2552,#15112b) fixed;min-height:100vh}
+a{color:var(--yellow);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.draft{position:fixed;left:12px;bottom:12px;z-index:60;background:var(--red);color:#fff;font-size:15px;letter-spacing:2px;padding:5px 10px 3px;box-shadow:0 0 0 3px var(--ink)}
+.board{position:sticky;top:0;z-index:50;background:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.35);display:flex;align-items:center;gap:14px;padding:8px clamp(10px,2vw,22px);min-height:58px}
+.board a{color:var(--yellow);text-decoration:none;font-size:20px;letter-spacing:2px;white-space:nowrap}
+.board a.back{margin-left:auto;color:#8e88c4;font-size:18px}
+.board a.back:hover{color:var(--white)}
+main{max-width:1000px;margin:0 auto;padding:50px 20px 80px}
+h1{margin:0 0 30px;font-weight:400;font-size:clamp(48px,7vw,80px);line-height:.92;color:var(--yellow);letter-spacing:2px;text-align:center;
+ text-shadow:4px 0 var(--ink),-4px 0 var(--ink),0 4px var(--ink),0 -4px var(--ink),4px 4px var(--ink),-4px -4px var(--ink),4px -4px var(--ink),-4px 4px var(--ink),8px 8px 0 var(--red)}
+h2{margin:44px 0 14px;font-weight:400;font-size:34px;color:var(--white);letter-spacing:2px;text-align:center}
+.panel{background:var(--panel);box-shadow:0 0 0 4px var(--ink),8px 8px 0 4px var(--ink)}
+.half-note{grid-column:1/-1;margin:0;text-align:center;font-size:21px;line-height:1.25;color:#d9d4f5}
+.half{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:end;padding:26px;margin-top:6px}
+.frame{margin:0;text-align:center;position:relative}
+.frame img{display:block;width:100%;height:clamp(150px,18vw,240px);object-fit:contain;background:#000;box-shadow:0 0 0 4px var(--ink)}
+.frame.plain img{background:none;box-shadow:none}
+.pair{position:relative;height:clamp(150px,18vw,240px)}
+.frame.card .pair img{position:absolute;top:0;height:100%;width:auto;background:none;box-shadow:4px 4px 0 rgba(0,0,0,.45);border-radius:8px}
+.pair .fr{left:50%;transform:translateX(-88%) rotate(-4deg);z-index:2}
+.pair .bk{left:50%;transform:translateX(-14%) rotate(5deg)}
+.frame figcaption{margin-top:12px;font-size:20px;color:var(--yellow);letter-spacing:2px}
+.frame figcaption b{font-weight:400;display:inline-block;background:var(--yellow);color:var(--ink);width:28px;margin-right:8px}
+.why{padding:22px 28px;margin-top:26px;font-size:21px;line-height:1.28;color:#e3dff8}
+.why p{margin:0 0 12px}.why p:last-child{margin:0}
+.glance{background:#000;padding:14px 16px;box-shadow:inset 0 0 0 3px #2b2b2b}
+.glance h4{margin:0 0 10px;font-weight:400;color:var(--yellow);font-size:18px;letter-spacing:2px;text-align:center}
+.gl{display:flex;align-items:baseline;justify-content:flex-end;gap:14px;padding:6px 0;border-top:2px dashed #2b2b2b;text-align:right}
+.gl b{font-weight:400;color:var(--red);font-size:40px;line-height:1;order:2}
+.gl span{color:#d9d4f5;font-size:17px;letter-spacing:1px}
+.gl.lost b{color:#9ea3b8}
+@media (max-width:860px){.why{grid-template-columns:1fr}}
+.why h3,.faqp h3{margin:0 0 12px;font-weight:400;color:var(--yellow);font-size:26px;letter-spacing:2px}
+.faqp{padding:22px 28px 10px;margin-top:26px}
+.faqp details{border-top:4px dashed var(--line)}.faqp details:first-of-type{border-top:0}
+.faqp summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 4px;font-size:23px;line-height:1.1}
+.faqp summary::-webkit-details-marker{display:none}
+.faqp summary::before{content:"+";flex:none;width:30px;height:30px;display:grid;place-items:center;background:var(--yellow);color:var(--ink);font-size:26px;box-shadow:3px 3px 0 var(--ink)}
+.faqp details[open] summary::before{content:"\2013";background:var(--red);color:var(--white)}
+.faqp summary:hover{color:var(--yellow)}
+.faqp .ans{margin:0 0 16px 44px;font-size:20px;line-height:1.25;color:#d9d4f5}
+.why{margin-top:0}
+</style>
+</head>
+<body>
+<span class="draft">DRAFT · ABOUT</span>
+<header class="board"><a href="/next/">RB CARD MAKER</a><a class="back" href="/next/">&#9664; HOME</a></header>
+<main>
+  <h1>ABOUT THE PROJECT</h1>
+  <div class="panel why"><h3>WHY</h3>
+    <p>I have played a lot of Retro Bowl over the years and for one save file I decided to play one coach who changes teams every four seasons.</p>
+    <p>The problem was that changing teams so often led to forgetting who my prior players were, and even teams. I would have to look at the profile of my coach to see the teams and their records, but I wanted more PLAYER information.</p>
+    <p>Specifically, I wanted to compare how my best players on one team compared to those from another. Creating cards for them, and browsing through them in an album seemed like a fun way to do that.</p>  </div>
+
+  <h2>HOW A CARD IS MADE</h2>
+  <div class="panel half">
+    <figure class="frame plain"><img src="/data/demo/player-photo.jpg" alt="Photo of Robert Sarell's player card on the TV" loading="lazy"><figcaption><b>1</b>PHOTO OF THE PROFILE</figcaption></figure>
+    <figure class="frame"><img src="/data/demo/stats-screen.jpg" alt="Photo of Robert Sarell's stats screen on the TV" loading="lazy"><figcaption><b>2</b>PHOTO OF THE STATS</figcaption></figure>
+    <figure class="frame card"><div class="pair"><img class="bk" src="/data/demo/card-back.png" alt="Back of Robert Sarell's card" loading="lazy"><img class="fr" src="/data/demo/card-front.png" alt="Front of Robert Sarell's card" loading="lazy"></div><figcaption><b>3</b>ONE PLAYER CARD</figcaption></figure>
+    <p class="half-note">I built a system that converts the photos into cards.</p>
+  </div>
+
+  <h2>QUESTIONS</h2>
+  <div class="panel faqp">
+
+    <details name="faq"><summary>How does Retro Bowl Card Maker work?</summary><p class="ans">I built a system that converts the photos into a card. My current thinking is to make it an app I use to take the photos, and the card is then automatically generated and added to the website. For now I drop the photos in and ask for the card(s). It makes them and adds them to the site.</p></details>
+    <details name="faq"><summary>When can I make cards of my players?</summary><p class="ans">I'm not sure if you will with this system. I may work it to a point where others can use it, but for now I've just made it for myself, for fun.</p></details>
+    <details name="faq"><summary>Where do the numbers come from?</summary><p class="ans">Straight from the player's stats screen in the game. Each number is checked against the others (completion percentage against attempts, averages against totals) before it goes on a card. The game's font makes some digits easy to mix up, like 3 and 8.</p></details>
+    <details name="faq"><summary>Is the pixel art drawn by hand?</summary><p class="ans">No. The player's face and body are rebuilt from the game's own pixels, taken from a photo of his player card, then dressed in his team's colors. The goal is for every card to look like it belongs in the game. (Or close anyway.)</p></details>
+    <details name="faq"><summary>What's the difference between Standard, Record Breaker and League Record cards?</summary><p class="ans">Every player gets a card that covers his career: highlights, stats, rings and awards. If he holds a league record, that card is gold, a Record Breaker, with his records across the back. The first few record holders also have an older League Record Holder card, which stays in the album.</p></details>
+    <details name="faq"><summary>How did you get the player info from the past teams?</summary><p class="ans">At the end of each 4th season for a team, I added 3-5 players as Hall of Famers. I did it for fun, but it helped when I had this project idea because this one save has all those HOF'ers together from the various teams. I will continue doing this as I keep playing the save.</p><p class="ans">THAT SAID! I played as Tennessee and New Orleans, all 4 seasons each... and forgot setting the HOF step. They are lost to me.</p></details>
+    <details name="faq"><summary>Is this made by or affiliated with New Star Games?</summary><p class="ans">No. It's a fan project made for fun, not affiliated with New Star Games, and nothing is for sale. Retro Bowl is theirs.</p></details>
+  </div>
+
+  <p style="text-align:center;margin-top:40px"><a href="/next/">&#9664; Back home</a></p>
+</main>
+</body>
+</html>
