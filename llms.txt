@@ -4,10 +4,13 @@
 
 How it works: Mike takes two photos of the TV, one of the player's profile and one of his stats screen, and asks for the card. The card maker reads the stats, rebuilds the player's face from the game's own pixels, dresses him in his team's colors, renders the front and back, and publishes the card to the site. The cards come from one long save in which one coach takes over a new team every four seasons.
 
-The site has a card album (48 cards, teams: ATL, BUF, CAR, CHI, DEN, PIT, SEA, WAS), leaderboards, an All-Stars lineup, the save's team-by-team history and an FAQ. It is not affiliated with New Star Games, and nothing is for sale.
+The site is organised into albums, one per Retro Bowl save. Album 1, The Open Road, has 48 cards (teams: ATL, BUF, CAR, CHI, DEN, PIT, SEA, WAS), leaderboards, an All-Stars lineup and the save's team-by-team history. It is not affiliated with New Star Games, and nothing is for sale.
 
 ## Pages
-- [Retro Bowl Card Maker](https://retrobowlcardmaker.com/): the whole site is one page
+- [Home](https://retrobowlcardmaker.com/): the albums, the latest cards and every update
+- [The Open Road, Album 1](https://retrobowlcardmaker.com/album/1/): the card binder, leaderboards, All-Stars and the save
+- [House Rules](https://retrobowlcardmaker.com/album/1/rules/): how the save is played and who gets a card
+- [About](https://retrobowlcardmaker.com/about/): why the project exists, how a card is made, FAQ
 - [Card list (JSON)](https://retrobowlcardmaker.com/data/manifest.json): every card with its stats
 
 ## Cards

@@ -2,7 +2,7 @@
 """Behind-the-scenes SEO for retrobowlcardmaker.com. Run from the repo root after cards are added or changed:
     python3 tools/seo_build.py [--ping]
 It (1) makes a lossless .webp next to every card .png (checked pixel-for-pixel), (2) points the manifest at the .webp files,
-(3) writes the hidden crawlable card list and the structured data into index.html, (4) writes sitemap.xml and llms.txt,
+(3) writes the hidden crawlable card list into album/1/index.html and the structured data into the home, album and about pages, (4) writes sitemap.xml and llms.txt,
 and with --ping (5) tells IndexNow search engines (Bing and others) that the site changed. Nothing visible on the page changes."""
 import os, re, sys, json, html, datetime, urllib.request
 from PIL import Image
@@ -56,30 +56,36 @@ def faq(page):
 
 def main():
     made=webp_all(); m=fix_manifest(); cards=m['cards']
-    page=open('index.html').read()
     img=lambda p: f'{SITE}/data/{p}'
+    rd=lambda f: open(f).read()
+    def put(f,ld=None,cards_html=None):
+        page=rd(f)
+        if cards_html is not None:
+            page=re.sub(r'<!--SEO:CARDS-->.*?<!--/SEO:CARDS-->',lambda _:f'<!--SEO:CARDS-->{cards_html}<!--/SEO:CARDS-->',page,flags=re.S)
+        if ld is not None:
+            j=json.dumps({'@context':'https://schema.org','@graph':ld},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+            page=re.sub(r'<!--SEO:LD-->.*?<!--/SEO:LD-->',lambda _:f'<!--SEO:LD--><script type="application/ld+json">{j}</script><!--/SEO:LD-->',page,flags=re.S)
+        open(f,'w').write(page)
+    A1='/album/1/'
     # hidden crawlable list, same cards the album shows
-    li=''.join(f'<li><a href="/#card-{esc(c["id"])}">{esc(c["name"])}, {esc(c["position_name"])}, {esc(c["team"])} ({kind(c)})</a>: {esc(stat_line(c))}</li>' for c in cards)
+    li=''.join(f'<li><a href="{A1}#card-{esc(c["id"])}">{esc(c["name"])}, {esc(c["position_name"])}, {esc(c["team"])} ({kind(c)})</a>: {esc(stat_line(c))}</li>' for c in cards)
     lst=f'<ul class="seo-cards" aria-label="All cards">{li}</ul>'
-    page=re.sub(r'<!--SEO:CARDS-->.*?<!--/SEO:CARDS-->',lambda _:f'<!--SEO:CARDS-->{lst}<!--/SEO:CARDS-->',page,flags=re.S)
     person={'@type':'Person','@id':SITE+'/#mike','name':'Noted No One','alternateName':'Mike'}
     game={'@type':'VideoGame','name':'Retro Bowl','gamePlatform':'Nintendo Switch','publisher':{'@type':'Organization','name':'New Star Games'}}
-
-    desc=re.search(r'<meta name="description" content="([^"]*)"',page).group(1)
-    graph=[{'@type':'WebSite','@id':SITE+'/#site','url':SITE+'/','name':'Retro Bowl Card Maker','description':desc,'inLanguage':'en','creator':{'@id':SITE+'/#mike'}},
-      person,
-      {'@type':['WebPage','CollectionPage'],'@id':SITE+'/#page','url':SITE+'/','name':'Retro Bowl Card Maker','isPartOf':{'@id':SITE+'/#site'},'about':game,
-       'keywords':'Retro Bowl, player cards, pixel art, fan project, Nintendo Switch','author':{'@id':SITE+'/#mike'},
-       'primaryImageOfPage':SITE+'/og-image.png','dateModified':m.get('updated') or datetime.date.today().isoformat(),
-       'mainEntity':{'@type':'ItemList','name':'Card album','numberOfItems':len(cards),'itemListElement':[
-         {'@type':'ListItem','position':i+1,'item':{'@type':'ImageObject','name':f"{c['name']} ({c['position']}, {c['team']}) {kind(c)}",'contentUrl':img(c['front']),'thumbnailUrl':img(c.get('thumb') or c['front']),'caption':stat_line(c),'creator':{'@id':SITE+'/#mike'}}} for i,c in enumerate(cards)]}},
-      {'@type':'FAQPage','@id':SITE+'/#faq','mainEntity':faq(page)}]
-    ld=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-    page=re.sub(r'<!--SEO:LD-->.*?<!--/SEO:LD-->',lambda _:f'<!--SEO:LD--><script type="application/ld+json">{ld}</script><!--/SEO:LD-->',page,flags=re.S)
-    open('index.html','w').write(page)
-    today=m.get('updated') or datetime.date.today().isoformat()
+    desc=lambda f: re.search(r'<meta name="description" content="([^"]*)"',rd(f)).group(1)
+    site={'@type':'WebSite','@id':SITE+'/#site','url':SITE+'/','name':'Retro Bowl Card Maker','description':desc('index.html'),'inLanguage':'en','creator':{'@id':SITE+'/#mike'}}
+    mod=m.get('updated') or datetime.date.today().isoformat()
+    put('index.html',[site,person,{'@type':'WebPage','@id':SITE+'/#page','url':SITE+'/','name':'Retro Bowl Card Maker','isPartOf':{'@id':SITE+'/#site'},'about':game,'author':{'@id':SITE+'/#mike'},'primaryImageOfPage':SITE+'/og-image.png','dateModified':mod}])
+    put('album/1/index.html',[site,person,
+      {'@type':['WebPage','CollectionPage'],'@id':SITE+A1+'#page','url':SITE+A1,'name':'The Open Road (Album 1)','description':desc('album/1/index.html'),'isPartOf':{'@id':SITE+'/#site'},'about':game,
+       'keywords':'Retro Bowl, player cards, pixel art, fan project, Nintendo Switch','author':{'@id':SITE+'/#mike'},'dateModified':mod,
+       'mainEntity':{'@type':'ItemList','name':'The Open Road card album','numberOfItems':len(cards),'itemListElement':[
+         {'@type':'ListItem','position':i+1,'item':{'@type':'ImageObject','name':f"{c['name']} ({c['position']}, {c['team']}) {kind(c)}",'contentUrl':img(c['front']),'thumbnailUrl':img(c.get('thumb') or c['front']),'caption':stat_line(c),'creator':{'@id':SITE+'/#mike'}}}
+         for i,c in enumerate(cards)]}}],cards_html=lst)
+    put('about/index.html',[site,person,{'@type':'FAQPage','@id':SITE+'/about/#faq','url':SITE+'/about/','mainEntity':faq(rd('about/index.html'))}])
     imgs=''.join(f'<image:image><image:loc>{esc(img(c["front"]))}</image:loc></image:image>' for c in cards)
-    open('sitemap.xml','w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n<url><loc>{SITE}/</loc><lastmod>{today}</lastmod>{imgs}</url>\n</urlset>\n')
+    urls=f'<url><loc>{SITE}/</loc><lastmod>{mod}</lastmod></url>\n<url><loc>{SITE}{A1}</loc><lastmod>{mod}</lastmod>{imgs}</url>\n<url><loc>{SITE}{A1}rules/</loc></url>\n<url><loc>{SITE}/about/</loc></url>\n'
+    open('sitemap.xml','w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n{urls}</urlset>\n')
     teams=sorted({c['team'] for c in cards})
     open('llms.txt','w').write(f'''# Retro Bowl Card Maker
 
@@ -87,17 +93,20 @@ def main():
 
 How it works: Mike takes two photos of the TV, one of the player's profile and one of his stats screen, and asks for the card. The card maker reads the stats, rebuilds the player's face from the game's own pixels, dresses him in his team's colors, renders the front and back, and publishes the card to the site. The cards come from one long save in which one coach takes over a new team every four seasons.
 
-The site has a card album ({len(cards)} cards, teams: {", ".join(teams)}), leaderboards, an All-Stars lineup, the save's team-by-team history and an FAQ. It is not affiliated with New Star Games, and nothing is for sale.
+The site is organised into albums, one per Retro Bowl save. Album 1, The Open Road, has {len(cards)} cards (teams: {", ".join(teams)}), leaderboards, an All-Stars lineup and the save's team-by-team history. It is not affiliated with New Star Games, and nothing is for sale.
 
 ## Pages
-- [Retro Bowl Card Maker]({SITE}/): the whole site is one page
+- [Home]({SITE}/): the albums, the latest cards and every update
+- [The Open Road, Album 1]({SITE}/album/1/): the card binder, leaderboards, All-Stars and the save
+- [House Rules]({SITE}/album/1/rules/): how the save is played and who gets a card
+- [About]({SITE}/about/): why the project exists, how a card is made, FAQ
 - [Card list (JSON)]({SITE}/data/manifest.json): every card with its stats
 
 ## Cards
 ''' + ''.join(f'- [{c["name"]}, {c["position_name"]}, {c["team"]} ({kind(c)})]({img(c["front"])}): {stat_line(c)}\n' for c in cards))
-    print(f'webp made: {made}; cards: {len(cards)}; wrote index.html, sitemap.xml, llms.txt')
+    print(f'webp made: {made}; cards: {len(cards)}; wrote page data, sitemap.xml, llms.txt')
     if '--ping' in sys.argv:
-        body=json.dumps({'host':'retrobowlcardmaker.com','key':INDEXNOW_KEY,'keyLocation':f'{SITE}/{INDEXNOW_KEY}.txt','urlList':[SITE+'/',SITE+'/llms.txt',SITE+'/sitemap.xml']}).encode()
+        body=json.dumps({'host':'retrobowlcardmaker.com','key':INDEXNOW_KEY,'keyLocation':f'{SITE}/{INDEXNOW_KEY}.txt','urlList':[SITE+'/',SITE+'/album/1/',SITE+'/album/1/rules/',SITE+'/about/',SITE+'/llms.txt',SITE+'/sitemap.xml']}).encode()
         try:
             r=urllib.request.urlopen(urllib.request.Request('https://api.indexnow.org/indexnow',data=body,headers={'Content-Type':'application/json; charset=utf-8'}),timeout=20)
             print('IndexNow:',r.status)

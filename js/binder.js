@@ -1,7 +1,6 @@
 // Shared card binder: filters, page-turning binder and card viewer.
 // Each album page sets window.BINDER = {album: N} before loading this file,
 // and includes the binder markup (#binder, #viewer, chips) and its styles.
-// Generated from index.html by tools/build_next_album.py.
 (() => {
   const CFG = window.BINDER || {};
   const MANIFEST = CFG.manifest || "/data/manifest.json";
@@ -276,7 +275,7 @@
   addEventListener("resize", () => { if (!busy && (perPage()!==lastN || step()!==lastS)){ lastN=perPage(); lastS=step(); renderBinder(); }});
 
   // ---- share ----
-  const SHARE_URL = "https://retrobowlcardmaker.com/";
+  const SHARE_URL = location.origin + location.pathname;
   const SHARE_TEXT = "Retro Bowl Card Maker: from game to cards";
   const enc = encodeURIComponent;
   const shareLinks = {

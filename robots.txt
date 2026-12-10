@@ -1,33 +1,27 @@
 User-agent: *
 Allow: /
 Disallow: /tools/
-Disallow: /next/
 
 # AI search and assistant crawlers are welcome
 User-agent: GPTBot
 Allow: /
 Disallow: /tools/
-Disallow: /next/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /tools/
-Disallow: /next/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /tools/
-Disallow: /next/
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /tools/
-Disallow: /next/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /tools/
-Disallow: /next/
 
 User-agent: Google-Extended
 Allow: /

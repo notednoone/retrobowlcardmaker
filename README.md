@@ -17,7 +17,11 @@ To make a card, I take two photos of the TV (the player's profile and his stats 
 
 ## What's here
 
-- `index.html`: the whole site, a single page
+- `index.html`: the home page: the albums, the latest cards and the update log
+- `album/1/`: Album 1, The Open Road: the card binder, leaderboards, Card Types, All-Stars and the save (`rules/` holds its House Rules)
+- `about/`: why the project exists, how a card is made, FAQ
+- `js/binder.js`: the card binder and viewer, shared by every album page
+- `data/albums.json`: the albums shown on the home page
 - `data/manifest.json`: every card with its stats
 - `data/img/`, `data/thumbs/`: the card images
 - `tools/seo_build.py`: refreshes the sitemap, `llms.txt` and the site's search data after cards are added

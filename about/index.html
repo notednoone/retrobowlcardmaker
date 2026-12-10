@@ -3,8 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About the project · Retro Bowl Card Maker (draft)</title>
-<meta name="robots" content="noindex, nofollow">
+<title>About the project · Retro Bowl Card Maker</title>
+<meta name="description" content="Why I made Retro Bowl Card Maker, how a card is made from two photos of the game, and answers to common questions.">
+<link rel="canonical" href="https://retrobowlcardmaker.com/about/">
+<meta name="author" content="Noted No One (Mike)">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#5ec8ff">
+<!--SEO:LD--><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://retrobowlcardmaker.com/#site","url":"https://retrobowlcardmaker.com/","name":"Retro Bowl Card Maker","description":"A visual record of my Retro Bowl saves, told through pixel-art player cards. One album per save: the teams, the seasons, the records and the players.","inLanguage":"en","creator":{"@id":"https://retrobowlcardmaker.com/#mike"}},{"@type":"Person","@id":"https://retrobowlcardmaker.com/#mike","name":"Noted No One","alternateName":"Mike"},{"@type":"FAQPage","@id":"https://retrobowlcardmaker.com/about/#faq","url":"https://retrobowlcardmaker.com/about/","mainEntity":[{"@type":"Question","name":"How does Retro Bowl Card Maker work?","acceptedAnswer":{"@type":"Answer","text":"I built a system that converts the photos into a card. My current thinking is to make it an app I use to take the photos, and the card is then automatically generated and added to the website. For now I drop the photos in and ask for the card(s). It makes them and adds them to the site."}},{"@type":"Question","name":"When can I make cards of my players?","acceptedAnswer":{"@type":"Answer","text":"I'm not sure if you will with this system. I may work it to a point where others can use it, but for now I've just made it for myself, for fun."}},{"@type":"Question","name":"Where do the numbers come from?","acceptedAnswer":{"@type":"Answer","text":"Straight from the player's stats screen in the game. Each number is checked against the others (completion percentage against attempts, averages against totals) before it goes on a card. The game's font makes some digits easy to mix up, like 3 and 8."}},{"@type":"Question","name":"Is the pixel art drawn by hand?","acceptedAnswer":{"@type":"Answer","text":"No. The player's face and body are rebuilt from the game's own pixels, taken from a photo of his player card, then dressed in his team's colors. The goal is for every card to look like it belongs in the game. (Or close anyway.)"}},{"@type":"Question","name":"What's the difference between Standard, Record Breaker and League Record cards?","acceptedAnswer":{"@type":"Answer","text":"Every player gets a card that covers his career: highlights, stats, rings and awards. If he holds a league record, that card is gold, a Record Breaker, with his records across the back. The first few record holders also have an older League Record Holder card, which stays in the album."}},{"@type":"Question","name":"How did you get the player info from the past teams?","acceptedAnswer":{"@type":"Answer","text":"At the end of each 4th season for a team, I added 3-5 players as Hall of Famers. I did it for fun, but it helped when I had this project idea because this one save has all those HOF'ers together from the various teams. I will continue doing this as I keep playing the save. THAT SAID! I played as Tennessee and New Orleans, all 4 seasons each... and forgot setting the HOF step. They are lost to me."}},{"@type":"Question","name":"Is this made by or affiliated with New Star Games?","acceptedAnswer":{"@type":"Answer","text":"No. It's a fan project made for fun, not affiliated with New Star Games, and nothing is for sale. Retro Bowl is theirs."}}]}]}</script><!--/SEO:LD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Retro Bowl Card Maker">
+<meta property="og:url" content="https://retrobowlcardmaker.com/about/">
+<meta property="og:title" content="About Retro Bowl Card Maker">
+<meta property="og:description" content="Why I made Retro Bowl Card Maker, how a card is made from two photos of the game, and answers to common questions.">
+<meta property="og:image" content="https://retrobowlcardmaker.com/og-image.png?v=3">
+<meta property="og:image:secure_url" content="https://retrobowlcardmaker.com/og-image.png?v=3">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Retro Bowl Card Maker: Retro Bowl on a TV, an arrow, and pixel-art player cards fanned out. Retro Bowl photos in. Commemorative cards out.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About Retro Bowl Card Maker">
+<meta name="twitter:description" content="Why I made Retro Bowl Card Maker, how a card is made from two photos of the game, and answers to common questions.">
+<meta name="twitter:image" content="https://retrobowlcardmaker.com/og-image.png?v=3">
+<meta name="twitter:image:alt" content="Retro Bowl Card Maker: Retro Bowl on a TV, an arrow, and pixel-art player cards fanned out. Retro Bowl photos in. Commemorative cards out.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/jersey-15.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,7 +36,6 @@
 body{margin:0;color:var(--white);font-family:"Jersey 15",ui-monospace,monospace;font-size:22px;line-height:1.1;letter-spacing:.02em;background:linear-gradient(#2b2552,#15112b) fixed;min-height:100vh}
 a{color:var(--yellow);text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-.draft{position:fixed;left:12px;bottom:12px;z-index:60;background:var(--red);color:#fff;font-size:15px;letter-spacing:2px;padding:5px 10px 3px;box-shadow:0 0 0 3px var(--ink)}
 .board{position:sticky;top:0;z-index:50;background:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.35);display:flex;align-items:center;gap:14px;padding:8px clamp(10px,2vw,22px);min-height:58px}
 .board a{color:var(--yellow);text-decoration:none;font-size:20px;letter-spacing:2px;white-space:nowrap}
 .board a.back{margin-left:auto;color:#8e88c4;font-size:18px}
@@ -58,8 +78,7 @@ h2{margin:44px 0 14px;font-weight:400;font-size:34px;color:var(--white);letter-s
 </style>
 </head>
 <body>
-<span class="draft">DRAFT · ABOUT</span>
-<header class="board"><a href="/next/">RB CARD MAKER</a><a class="back" href="/next/">&#9664; HOME</a></header>
+<header class="board"><a href="/">RB CARD MAKER</a><a class="back" href="/">&#9664; HOME</a></header>
 <main>
   <h1>ABOUT THE PROJECT</h1>
   <div class="panel why"><h3>WHY</h3>
@@ -87,7 +106,9 @@ h2{margin:44px 0 14px;font-weight:400;font-size:34px;color:var(--white);letter-s
     <details name="faq"><summary>Is this made by or affiliated with New Star Games?</summary><p class="ans">No. It's a fan project made for fun, not affiliated with New Star Games, and nothing is for sale. Retro Bowl is theirs.</p></details>
   </div>
 
-  <p style="text-align:center;margin-top:40px"><a href="/next/">&#9664; Back home</a></p>
+  <p style="text-align:center;margin-top:40px"><a href="/">&#9664; Back home</a></p>
 </main>
+<script>addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&/\.webp$/.test(t.src)){t.src=t.src.replace(/\.webp$/,".png")}},true)</script>
+<script data-goatcounter="https://retrobowl.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
