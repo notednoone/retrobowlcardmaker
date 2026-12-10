@@ -52,6 +52,12 @@ out = sub(r'<div class="title-row"><h1>RETRO BOWL CARD MAKER</h1><span class="pe
 out = sub(r'(<p class="oneline2">)[^<]*(</p>)',
           r'\1One coach, four seasons with each team, and a card for every team’s best. <a href="rules/" style="color:inherit">Read the house rules &rarr;</a>\2', out)
 
+# hero: just the name and one line; the game -> cards graphic lives on the homepage now
+out = sub(r'\n  <div class="intro">.*?\n  </div>', '', out, flags=re.S)
+out = sub(r'<p class="oneline">[^<]*</p>', '<p class="oneline">One Coach, Many Teams</p>', out)
+out = sub(r'(<p class="oneline2">)One coach, four seasons with each team,', r'\1Four seasons with each team,', out)
+out = out.replace('</style>\n</head>', '.hero .oneline{margin-top:14px}.hero .stands{margin-top:70px}\n</style>\n</head>', 1)
+
 # ---- 5. the save: the team-picking rule moves to the House Rules page ----
 out = sub(r'<div class="panel pickrule"><h3>HOW THE NEXT TEAM IS PICKED</h3><p>.*?</p></div>',
           '<div class="panel pickrule"><h3>HOUSE RULES</h3><p>How this save is played: picking the next team, who gets a card, and which card. '
