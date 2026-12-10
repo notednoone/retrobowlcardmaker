@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Rules · The Open Road · Retro Bowl Card Maker (draft)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/jersey-15.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Jersey 15";src:url("/fonts/jersey-15.woff2") format("woff2");font-display:swap}
+:root{--panel:#1d1a3a;--ink:#0b0918;--yellow:#ffd23f;--red:#e8453c;--white:#f4f1ff;--muted:#b5b0dc;--line:#3b3373}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--white);font-family:"Jersey 15",ui-monospace,monospace;font-size:22px;line-height:1.1;letter-spacing:.02em;background:linear-gradient(#2b2552,#15112b) fixed;min-height:100vh}
+a{color:var(--yellow);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.draft{position:fixed;left:12px;bottom:12px;z-index:60;background:var(--red);color:#fff;font-size:15px;letter-spacing:2px;padding:5px 10px 3px;box-shadow:0 0 0 3px var(--ink)}
+.board{position:sticky;top:0;z-index:50;background:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.35);display:flex;align-items:center;gap:14px;padding:8px clamp(10px,2vw,22px);min-height:58px}
+.board a{color:var(--yellow);text-decoration:none;font-size:20px;letter-spacing:2px;white-space:nowrap}
+.board a.back{margin-left:auto;color:#8e88c4;font-size:18px}
+.board a.back:hover{color:var(--white)}
+main{max-width:860px;margin:0 auto;padding:50px 20px 80px}
+.kick{display:inline-block;background:var(--red);color:#fff;font-size:16px;letter-spacing:2px;padding:5px 12px 3px;box-shadow:3px 3px 0 var(--ink)}
+h1{margin:14px 0 6px;font-weight:400;font-size:clamp(48px,7vw,80px);line-height:.92;color:var(--yellow);letter-spacing:2px;
+ text-shadow:4px 0 var(--ink),-4px 0 var(--ink),0 4px var(--ink),0 -4px var(--ink),4px 4px var(--ink),-4px -4px var(--ink),4px -4px var(--ink),-4px 4px var(--ink),8px 8px 0 var(--red)}
+.lede{margin:16px 0 34px;font-size:24px;color:#e3def9;line-height:1.2}
+ol.rules{list-style:none;margin:0;padding:0;counter-reset:r;display:grid;gap:22px}
+.rules>li{counter-increment:r;position:relative;background:var(--panel);box-shadow:0 0 0 4px var(--ink),8px 8px 0 4px var(--ink);padding:22px 26px 22px 84px}
+.rules>li::before{content:counter(r);position:absolute;left:22px;top:22px;width:42px;height:42px;line-height:46px;text-align:center;background:var(--yellow);color:var(--ink);font-size:30px;box-shadow:3px 3px 0 var(--ink)}
+.rules h2{margin:2px 0 10px;font-weight:400;font-size:28px;letter-spacing:1px;color:var(--yellow)}
+.rules p{margin:0 0 10px;font-size:21px;line-height:1.25;color:#e3def9}
+.rules p:last-child{margin-bottom:0}
+.rules b{font-weight:400;color:var(--white)}
+.types{display:grid;gap:10px;margin:12px 0 0;padding:0;list-style:none}
+.types li{display:flex;gap:12px;align-items:flex-start;font-size:20px;line-height:1.2;color:#e3def9}
+.types i{flex:none;width:22px;height:30px;border-radius:3px;box-shadow:0 0 0 3px var(--ink);margin-top:2px}
+.types .std{background:linear-gradient(#5ec8ff 0 55%,#3f9a3a 55%)}
+.types .gold{background:linear-gradient(135deg,#7a5410,#ffd23f 40%,#fff3b0 50%,#ffd23f 60%,#a8740e)}
+.types .old{background:#2a2148;box-shadow:0 0 0 3px #c99a00}
+.note{margin-top:12px;padding:10px 14px 8px;background:#2b2552;box-shadow:0 0 0 3px var(--ink);font-size:19px;color:#d9d4f5}
+.back-row{margin-top:40px;text-align:center;font-size:22px}
+@media (max-width:600px){.rules>li{padding:70px 18px 20px}.rules>li::before{left:18px;top:18px}}
+</style>
+</head>
+<body>
+<span class="draft">DRAFT · HOUSE RULES</span>
+<header class="board"><a href="/next/">RB CARD MAKER</a><a class="back" href="../">&#9664; BACK TO THE ALBUM</a></header>
+<main>
+  <span class="kick">ALBUM 1 · THE OPEN ROAD</span>
+  <h1>HOUSE RULES</h1>
+  <p class="lede">How this save is played, and how a player ends up with a card. One coach, one long save, and these rules from the start.</p>
+
+  <ol class="rules">
+    <li>
+      <h2>Four seasons per team</h2>
+      <p>The coach stays with a team for <b>four full seasons</b>, then moves on, win or lose.</p>
+    </li>
+    <li>
+      <h2>Picking the next team</h2>
+      <p>After the fourth season with a team, the coach moves to the team with the <b>lowest star rating that he hasn't coached yet</b>.</p>
+      <p>If he's already coached that team, he goes to the next lowest, and keeps going until he finds a team he hasn't coached.</p>
+    </li>
+    <li>
+      <h2>Who gets a card</h2>
+      <p>At the end of a team's fourth season, I put <b>3 to 5 of its players into the Hall of Fame</b>. Those are the players who get cards. It's my way of saving them before I leave.</p>
+      <p class="note">Tennessee and New Orleans got four seasons each, but I forgot this step both times. Nobody from those teams was saved, so they have no cards.</p>
+    </li>
+    <li>
+      <h2>Which card</h2>
+      <ul class="types">
+        <li><i class="std"></i><span><b>Standard.</b> Every carded player gets one: his career highlights, stats, rings and awards.</span></li>
+        <li><i class="gold"></i><span><b>Record Breaker.</b> Replaces the Standard card for a player who currently holds a league record. His records go across the back. If someone breaks his record, he goes back to a Standard card.</span></li>
+        <li><i class="old"></i><span><b>League Record Holder.</b> An older design for the first few record holders. Those cards stay in the album as they are.</span></li>
+      </ul>
+    </li>
+    <li>
+      <h2>How the games are played</h2>
+      <p><b>Every game is played, none simmed.</b> And my quarterbacks don't run, so QB cards have no rushing stats.</p>
+    </li>
+  </ol>
+
+  <p class="back-row"><a href="../">&#9664; Back to The Open Road</a></p>
+</main>
+</body>
+</html>

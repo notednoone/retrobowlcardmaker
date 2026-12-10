@@ -167,7 +167,7 @@ footer a{color:var(--yellow)}
     <p class="lede">A visual record of my Retro Bowl saves, told through cards.</p>
     <p class="sub">Every save gets its own album: the teams I coached, the seasons, the records, and a card for each team's best players.</p>
     <div class="ctas">
-      <a class="btn" href="../" id="openAlbum">OPEN THE ALBUM</a>
+      <a class="btn" href="/next/album/1/" id="openAlbum">OPEN THE ALBUM</a>
       <a class="btn alt" href="#about">ABOUT THE PROJECT</a>
     </div>
   </div>
@@ -177,33 +177,7 @@ footer a{color:var(--yellow)}
 <section class="shelf-zone" id="albums" aria-labelledby="albumsH">
   <h2 id="albumsH">THE ALBUMS</h2>
   <p class="kicker">One album per save. Each one plays by its own rules.</p>
-  <div class="shelf">
-    <a class="album" href="../" style="--cover:#173a6a">
-      <span class="spine" aria-hidden="true"><i></i><i></i><i></i></span>
-      <div class="cover">
-        <span class="tag live" id="a1tag">IN PROGRESS</span>
-        <h3>THE OPEN ROAD</h3>
-        <p class="rule">Album 1. Four seasons with a team, then on to the lowest-rated team I haven't coached yet.</p>
-        <div class="window" id="a1window"></div>
-        <ul class="trail" id="trail" aria-label="Teams coached, in order"></ul>
-        <p class="trail-key">Teams in the order I coached them. Trophy = won at least two titles.</p>
-        <div class="stats" id="a1stats"></div>
-        <span class="open">OPEN ALBUM &rarr;</span>
-      </div>
-    </a>
-    <div class="album soon" aria-label="Album 2, coming next">
-      <span class="spine" aria-hidden="true"><i></i><i></i><i></i></span>
-      <div class="cover">
-        <span class="tag">COMING NEXT</span>
-        <h3>THE TURNAROUND</h3>
-        <p class="rule" style="color:#c8c2ec">Album 2. A new save with a quicker turnaround. Only two seasons per team here, with rules about which players get cards.</p>
-        <ul>
-                    <li>Then on to the worst team in the league</li>
-          <li>Rookie cards, shot in their first season</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+  <div class="shelf" id="shelf"></div>
 </section>
 
 <section class="turf" aria-label="About and latest cards">
@@ -233,36 +207,37 @@ footer a{color:var(--yellow)}
 <footer>A fan project, made for fun. Not affiliated with New Star Games, and nothing is for sale. Retro Bowl is theirs.</footer>
 
 <script>
-const D="../data/";
+const D="/data/";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const TEAMC={ATL:["#A71930","#000000"],BUF:["#00338D","#C60C30"],CAR:["#0085CA","#101820"],CHI:["#0B162A","#C83803"],DEN:["#FB4F14","#002244"],PIT:["#101820","#FFB612"],SEA:["#002244","#69BE28"],WAS:["#5A1414","#FFB612"],NO:["#D3BC8D","#101820"],TEN:["#4B92DB","#0C2340"],LAC:["#0080C6","#FFC20E"]};
 const NAMES={ATL:"Atlanta",TEN:"Tennessee",BUF:"Buffalo",CAR:"Carolina",CHI:"Chicago",DEN:"Denver",PIT:"Pittsburgh",SEA:"Seattle",WAS:"Washington",NO:"New Orleans",LAC:"Los Angeles"};
-// Album 1 data, same as the album's Save section (to move into a shared data file later).
-const A1={current:"LAC",record:"582-98",seasons:[
- ["CHI",["Wild Card","Wild Card","Wild Card","Champions"]],["PIT",["","Divisional","Champions","Champ Rnd"]],["SEA",["Wild Card","Champ Rnd","Champ Rnd","Champions"]],
- ["BUF",["AFC Champs","Champions","Champions","Champions"]],["WAS",["Champions","Champions","Champions","Champions"]],["TEN",["Wild Card","","Champions","Champions"]],
- ["CAR",["Divisional","Champions","Champions","Champions"]],["DEN",["AFC Champs","Champions","Champions","Champions"]],["NO",["Divisional","Wild Card","Champions","Champions"]],
- ["ATL",["Champions","Champions","Champions","Champions"]]]};
-
+const spine=`<span class="spine" aria-hidden="true"><i></i><i></i><i></i></span>`;
+const live=(a,all,byId)=>{
+  const cv=byId[a.cover_card], cards=all.filter(c=>(c.album||1)===a.id).length, titles=(a.teams||[]).reduce((n,t)=>n+t[1],0);
+  const trail=(a.teams||[]).map(([t,n])=>{const[c1,c2]=TEAMC[t]||["#888","#444"];return `<li class="${n>=2?"cup":""}" style="--c1:${c1};--c2:${c2}" title="${esc(NAMES[t]||t)}: ${n} title${n===1?"":"s"}">${t}</li>`}).join("")
+   +(a.current_team?`<li class="now" style="--c1:${TEAMC[a.current_team][0]};--c2:${TEAMC[a.current_team][1]}" title="${esc(NAMES[a.current_team])}: playing now">${a.current_team}</li>`:"");
+  return `<a class="album" href="${esc(a.url)}" style="--cover:${esc(a.cover_color||"#173a6a")}">${spine}<div class="cover">
+    <span class="tag live">${esc(a.status_label.toUpperCase())}</span><h3>${esc(a.name.toUpperCase())}</h3><p class="rule">${esc(a.rule)}</p>
+    ${cv?`<div class="window"><img src="${D+esc(cv.thumb)}" alt="" width="480" height="672"></div>`:""}
+    <ul class="trail" aria-label="Teams coached, in order">${trail}</ul><p class="trail-key">Teams in the order I coached them. Trophy = won at least two titles.</p>
+    <div class="stats">${[[(a.teams||[]).length+(a.current_team?1:0),"TEAMS"],[titles,"TITLES"],[a.record,"RECORD"],[cards,"CARDS"]].map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join("")}</div>
+    <span class="open">OPEN ALBUM &rarr;</span></div></a>`};
+const soon=a=>`<div class="album soon" aria-label="${esc(a.name)}, ${esc(a.status_label)}">${spine}<div class="cover"><span class="tag">${esc(a.status_label.toUpperCase())}</span>
+    <h3>${esc(a.name.toUpperCase())}</h3><p class="rule" style="color:#c8c2ec">${esc(a.rule)}</p><ul>${(a.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div></div>`;
 const card=c=>`<span class="flc"><img src="${D+esc(c.thumb)}" alt="${esc(c.name)}, ${esc(c.position)}, ${esc(c.team)}" width="480" height="672" loading="lazy"><img class="fb" src="${D+esc(c.thumb.replace(/(\.\w+)$/,"-back$1"))}" alt="" width="480" height="672" loading="lazy"></span>`;
 
 fetch(D+"manifest.json",{cache:"no-cache"}).then(r=>r.json()).then(m=>{
   const all=(m.cards||[]).filter(c=>c&&c.kind!=="record"), byId=Object.fromEntries(all.map(c=>[c.id,c]));
   // hero fan: a Standard, a gold Record Breaker in front, another Standard
   const pick=["craig-hand-was","leki-nsekhe-atl","camryn-parker-sea"].map(id=>byId[id]).filter(Boolean);
-  document.getElementById("fan").innerHTML=pick.map(c=>`<a href="../#card-${encodeURIComponent(c.id)}"><img src="${D+esc(c.thumb)}" alt="${esc(c.name)}'s card" width="480" height="672"></a>`).join("");
-  // album 1 cover
-  const g=byId["leki-nsekhe-atl"]; if(g) document.getElementById("a1window").innerHTML=`<img src="${D+esc(g.thumb)}" alt="" width="480" height="672">`;
-  const titles=A1.seasons.reduce((n,[,S])=>n+S.filter(f=>f==="Champions").length,0);
-  document.getElementById("trail").innerHTML=A1.seasons.map(([t,S])=>{const[c1,c2]=TEAMC[t],n=S.filter(f=>f==="Champions").length;
-    return `<li class="${n>=2?"cup":""}" style="--c1:${c1};--c2:${c2}" title="${esc(NAMES[t])}: ${n} title${n===1?"":"s"}">${t}</li>`}).join("")
-   +`<li class="now" style="--c1:${TEAMC[A1.current][0]};--c2:${TEAMC[A1.current][1]}" title="${NAMES[A1.current]}: playing now">${A1.current}</li>`;
-  document.getElementById("a1stats").innerHTML=[[A1.seasons.length+1,"TEAMS"],[titles,"TITLES"],[A1.record,"RECORD"],[all.length,"CARDS"]]
-    .map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
-  document.getElementById("a1tag").textContent="IN PROGRESS · YR 42";
+  document.getElementById("fan").innerHTML=pick.map(c=>`<a href="/next/album/1/#card-${encodeURIComponent(c.id)}"><img src="${D+esc(c.thumb)}" alt="${esc(c.name)}'s card" width="480" height="672"></a>`).join("");
+  // the shelf, from data/albums.json
+  fetch(D+"albums.json",{cache:"no-cache"}).then(r=>r.json()).then(A=>{
+    document.getElementById("shelf").innerHTML=(A.albums||[]).map(a=>a.status==="soon"?soon(a):live(a,all,byId)).join("");
+  });
   // latest six
   const latest=[...all].sort((a,b)=>(b.added||"").localeCompare(a.added||"")||a.name.localeCompare(b.name)).slice(0,6);
-  document.getElementById("latestRow").innerHTML=latest.map(c=>`<a href="../#card-${encodeURIComponent(c.id)}"><figure>${card(c)}<figcaption>${esc(c.name)}<small>${esc(c.position)} · ${esc(NAMES[c.team]||c.team)}${c.records&&c.records.length?" · Record Breaker":""}</small></figcaption></figure></a>`).join("");
+  document.getElementById("latestRow").innerHTML=latest.map(c=>`<a href="/next/album/1/#card-${encodeURIComponent(c.id)}"><figure>${card(c)}<figcaption>${esc(c.name)}<small>${esc(c.position)} · ${esc(NAMES[c.team]||c.team)}${c.records&&c.records.length?" · Record Breaker":""}</small></figcaption></figure></a>`).join("");
   if(latest[0]) document.getElementById("latestK").textContent=`Added ${new Date(latest[0].added+"T12:00:00").toLocaleDateString("en-US",{month:"long",day:"numeric"})}. Hover to flip.`;
 });
 </script>
