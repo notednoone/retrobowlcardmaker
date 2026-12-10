@@ -364,7 +364,7 @@ footer a{color:var(--yellow)}
 <script>
 // Old links to the single-page site (/#card-x, /#leaders...) now live in Album 1.
 if(location.hash==="#postgame")location.replace("#updates");
-else if(/^#(card-|leaders|halftime|allstars|save|album)/.test(location.hash))location.replace("/album/1/"+location.hash);
+else if(/^#(card-|leaders|halftime|allstars|save|album|cardtypes)/.test(location.hash))location.replace("/album/1/"+location.hash);
 const D="/data/";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const TEAMC={ATL:["#A71930","#000000"],BUF:["#00338D","#C60C30"],CAR:["#0085CA","#101820"],CHI:["#0B162A","#C83803"],DEN:["#FB4F14","#002244"],PIT:["#101820","#FFB612"],SEA:["#002244","#69BE28"],WAS:["#5A1414","#FFB612"],NO:["#D3BC8D","#101820"],TEN:["#4B92DB","#0C2340"],LAC:["#0080C6","#FFC20E"]};
