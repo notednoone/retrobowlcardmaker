@@ -186,7 +186,7 @@ footer a{color:var(--yellow)}
         <p class="rule">Album 1. Four seasons with a team, then on to the lowest-rated team I haven't coached yet.</p>
         <div class="window" id="a1window"></div>
         <ul class="trail" id="trail" aria-label="Teams coached, in order"></ul>
-        <p class="trail-key">Teams in the order I coached them. Trophy = won at least one title.</p>
+        <p class="trail-key">Teams in the order I coached them. Trophy = won at least two titles.</p>
         <div class="stats" id="a1stats"></div>
         <span class="open">OPEN ALBUM &rarr;</span>
       </div>
@@ -196,10 +196,9 @@ footer a{color:var(--yellow)}
       <div class="cover">
         <span class="tag">COMING NEXT</span>
         <h3>THE TURNAROUND</h3>
-        <p class="rule" style="color:#c8c2ec">Album 2. A new save with stricter rules, so every team gets a fair shot.</p>
+        <p class="rule" style="color:#c8c2ec">Album 2. A new save with a quicker turnaround. Only two seasons per team here, with rules about which players get cards.</p>
         <ul>
-          <li>Two seasons per team to turn them around</li>
-          <li>Then on to the worst team in the league</li>
+                    <li>Then on to the worst team in the league</li>
           <li>Rookie cards, shot in their first season</li>
         </ul>
       </div>
@@ -210,11 +209,11 @@ footer a{color:var(--yellow)}
 <section class="turf" aria-label="About and latest cards">
   <div class="panel about" id="about">
     <h2>ABOUT THE PROJECT</h2>
-    <p class="why">I play long Retro Bowl saves, and the game forgets most of what happened. This is my way to <b>see a save's whole history</b>: who played for me, what they did, and which records fell. The cards are how I get there.</p>
+    <p class="why">I play long Retro Bowl saves, and the game forgets most of what happened. This is my way to <b>see a save's whole history</b>: who played for me, what they did, and which records fell, and to <b>compare players across teams</b> I coached decades apart. The cards are how I get there.</p>
     <ol class="steps">
       <li><b>PLAY</b><span>Four seasons with a team, and pick that team's best players to keep.</span></li>
       <li><b>PHOTOGRAPH</b><span>Photos of each player's card and stats screens, straight off the TV.</span></li>
-      <li><b>MAKE THE CARD</b><span>Claude rebuilds the player from the game's pixels and adds him to the album.</span></li>
+      <li><b>MAKE THE CARD</b><span>The player is rebuilt from the game's own pixels and added to the album.</span></li>
     </ol>
     <div class="types" aria-label="Card types">
       <div class="std"><i></i><span>Standard <small>every carded player</small></span></div>
@@ -231,7 +230,7 @@ footer a{color:var(--yellow)}
   </section>
 </section>
 
-<footer>A fan project, made for fun with Claude. Not affiliated with New Star Games, and nothing is for sale. Retro Bowl is theirs.</footer>
+<footer>A fan project, made for fun. Not affiliated with New Star Games, and nothing is for sale. Retro Bowl is theirs.</footer>
 
 <script>
 const D="../data/";
@@ -256,7 +255,7 @@ fetch(D+"manifest.json",{cache:"no-cache"}).then(r=>r.json()).then(m=>{
   const g=byId["leki-nsekhe-atl"]; if(g) document.getElementById("a1window").innerHTML=`<img src="${D+esc(g.thumb)}" alt="" width="480" height="672">`;
   const titles=A1.seasons.reduce((n,[,S])=>n+S.filter(f=>f==="Champions").length,0);
   document.getElementById("trail").innerHTML=A1.seasons.map(([t,S])=>{const[c1,c2]=TEAMC[t],n=S.filter(f=>f==="Champions").length;
-    return `<li class="${n?"cup":""}" style="--c1:${c1};--c2:${c2}" title="${esc(NAMES[t])}: ${n} title${n===1?"":"s"}">${t}</li>`}).join("")
+    return `<li class="${n>=2?"cup":""}" style="--c1:${c1};--c2:${c2}" title="${esc(NAMES[t])}: ${n} title${n===1?"":"s"}">${t}</li>`}).join("")
    +`<li class="now" style="--c1:${TEAMC[A1.current][0]};--c2:${TEAMC[A1.current][1]}" title="${NAMES[A1.current]}: playing now">${A1.current}</li>`;
   document.getElementById("a1stats").innerHTML=[[A1.seasons.length+1,"TEAMS"],[titles,"TITLES"],[A1.record,"RECORD"],[all.length,"CARDS"]]
     .map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");

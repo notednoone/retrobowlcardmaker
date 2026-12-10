@@ -1,8 +1,8 @@
 # Retro Bowl Card Maker
 
-> A fan project by Noted No One (Mike): photos of a player from the game Retro Bowl (Nintendo Switch) go in, and a two-sided pixel-art player card comes out. The system that makes the cards was built with Claude, Anthropic's AI assistant.
+> A fan project by Noted No One (Mike): photos of a player from the game Retro Bowl (Nintendo Switch) go in, and a two-sided pixel-art player card comes out.
 
-How it works: Mike takes two photos of the TV, one of the player's profile and one of his stats screen, drags them into a chat with Claude and asks for the card. Claude reads the stats, rebuilds the player's face from the game's own pixels, dresses him in his team's colors, renders the front and back, and publishes the card to the site. The cards come from one long save in which one coach takes over a new team every four seasons.
+How it works: Mike takes two photos of the TV, one of the player's profile and one of his stats screen, and asks for the card. The card maker reads the stats, rebuilds the player's face from the game's own pixels, dresses him in his team's colors, renders the front and back, and publishes the card to the site. The cards come from one long save in which one coach takes over a new team every four seasons.
 
 The site has a card album (48 cards, teams: ATL, BUF, CAR, CHI, DEN, PIT, SEA, WAS), leaderboards, an All-Stars lineup, the save's team-by-team history and an FAQ. It is not affiliated with New Star Games, and nothing is for sale.
 

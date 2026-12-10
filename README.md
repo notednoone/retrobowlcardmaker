@@ -6,9 +6,9 @@ Retro Bowl photos in. Commemorative cards out.
 
 This is a fan project that turns photos of players from one long Retro Bowl save (Nintendo Switch) into two-sided, pixel-art player cards. The cards are collected in an album on the site, along with leaderboards, an All-Stars lineup and the save's team-by-team history.
 
-## Built with Claude
+## How a card is made
 
-The card maker was built with [Claude](https://claude.ai), Anthropic's AI assistant. To make a card, I take two photos of the TV (the player's profile and his stats screen), drag them into a chat with Claude and ask for the card. Claude then:
+To make a card, I take two photos of the TV (the player's profile and his stats screen) and ask for the card. The card maker then:
 
 - reads and cross-checks the stats from the photos
 - rebuilds the player's face from the game's own pixels and dresses him in his team's colors

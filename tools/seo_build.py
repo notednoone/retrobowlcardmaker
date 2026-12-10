@@ -64,12 +64,12 @@ def main():
     page=re.sub(r'<!--SEO:CARDS-->.*?<!--/SEO:CARDS-->',lambda _:f'<!--SEO:CARDS-->{lst}<!--/SEO:CARDS-->',page,flags=re.S)
     person={'@type':'Person','@id':SITE+'/#mike','name':'Noted No One','alternateName':'Mike'}
     game={'@type':'VideoGame','name':'Retro Bowl','gamePlatform':'Nintendo Switch','publisher':{'@type':'Organization','name':'New Star Games'}}
-    claude={'@type':'SoftwareApplication','name':'Claude','applicationCategory':'AI assistant','creator':{'@type':'Organization','name':'Anthropic'}}
+
     desc=re.search(r'<meta name="description" content="([^"]*)"',page).group(1)
     graph=[{'@type':'WebSite','@id':SITE+'/#site','url':SITE+'/','name':'Retro Bowl Card Maker','description':desc,'inLanguage':'en','creator':{'@id':SITE+'/#mike'}},
       person,
       {'@type':['WebPage','CollectionPage'],'@id':SITE+'/#page','url':SITE+'/','name':'Retro Bowl Card Maker','isPartOf':{'@id':SITE+'/#site'},'about':game,
-       'mentions':[claude],'keywords':'Retro Bowl, player cards, pixel art, Claude, AI project, Nintendo Switch','author':{'@id':SITE+'/#mike'},
+       'keywords':'Retro Bowl, player cards, pixel art, fan project, Nintendo Switch','author':{'@id':SITE+'/#mike'},
        'primaryImageOfPage':SITE+'/og-image.png','dateModified':m.get('updated') or datetime.date.today().isoformat(),
        'mainEntity':{'@type':'ItemList','name':'Card album','numberOfItems':len(cards),'itemListElement':[
          {'@type':'ListItem','position':i+1,'item':{'@type':'ImageObject','name':f"{c['name']} ({c['position']}, {c['team']}) {kind(c)}",'contentUrl':img(c['front']),'thumbnailUrl':img(c.get('thumb') or c['front']),'caption':stat_line(c),'creator':{'@id':SITE+'/#mike'}}} for i,c in enumerate(cards)]}},
@@ -83,9 +83,9 @@ def main():
     teams=sorted({c['team'] for c in cards})
     open('llms.txt','w').write(f'''# Retro Bowl Card Maker
 
-> A fan project by Noted No One (Mike): photos of a player from the game Retro Bowl (Nintendo Switch) go in, and a two-sided pixel-art player card comes out. The system that makes the cards was built with Claude, Anthropic's AI assistant.
+> A fan project by Noted No One (Mike): photos of a player from the game Retro Bowl (Nintendo Switch) go in, and a two-sided pixel-art player card comes out.
 
-How it works: Mike takes two photos of the TV, one of the player's profile and one of his stats screen, drags them into a chat with Claude and asks for the card. Claude reads the stats, rebuilds the player's face from the game's own pixels, dresses him in his team's colors, renders the front and back, and publishes the card to the site. The cards come from one long save in which one coach takes over a new team every four seasons.
+How it works: Mike takes two photos of the TV, one of the player's profile and one of his stats screen, and asks for the card. The card maker reads the stats, rebuilds the player's face from the game's own pixels, dresses him in his team's colors, renders the front and back, and publishes the card to the site. The cards come from one long save in which one coach takes over a new team every four seasons.
 
 The site has a card album ({len(cards)} cards, teams: {", ".join(teams)}), leaderboards, an All-Stars lineup, the save's team-by-team history and an FAQ. It is not affiliated with New Star Games, and nothing is for sale.
 
