@@ -9,7 +9,7 @@
 <meta name="author" content="Noted No One (Mike)">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#5ec8ff">
-<!--SEO:LD--><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://retrobowlcardmaker.com/#site","url":"https://retrobowlcardmaker.com/","name":"Retro Bowl Card Maker","description":"A visual record of my Retro Bowl saves, told through pixel-art player cards. One album per save: the teams, the seasons, the records and the players.","inLanguage":"en","creator":{"@id":"https://retrobowlcardmaker.com/#mike"}},{"@type":"Person","@id":"https://retrobowlcardmaker.com/#mike","name":"Noted No One","alternateName":"Mike"},{"@type":"WebPage","@id":"https://retrobowlcardmaker.com/#page","url":"https://retrobowlcardmaker.com/","name":"Retro Bowl Card Maker","isPartOf":{"@id":"https://retrobowlcardmaker.com/#site"},"about":{"@type":"VideoGame","name":"Retro Bowl","gamePlatform":"Nintendo Switch","publisher":{"@type":"Organization","name":"New Star Games"}},"author":{"@id":"https://retrobowlcardmaker.com/#mike"},"primaryImageOfPage":"https://retrobowlcardmaker.com/og-image.png","dateModified":"2026-12-05"}]}</script><!--/SEO:LD-->
+<!--SEO:LD--><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://retrobowlcardmaker.com/#site","url":"https://retrobowlcardmaker.com/","name":"Retro Bowl Card Maker","description":"A visual record of my Retro Bowl saves, told through pixel-art player cards. One album per save: the teams, the seasons, the records and the players.","inLanguage":"en","creator":{"@id":"https://retrobowlcardmaker.com/#mike"}},{"@type":"Person","@id":"https://retrobowlcardmaker.com/#mike","name":"Noted No One","alternateName":"Mike"},{"@type":"WebPage","@id":"https://retrobowlcardmaker.com/#page","url":"https://retrobowlcardmaker.com/","name":"Retro Bowl Card Maker","isPartOf":{"@id":"https://retrobowlcardmaker.com/#site"},"about":{"@type":"VideoGame","name":"Retro Bowl","gamePlatform":"Nintendo Switch","publisher":{"@type":"Organization","name":"New Star Games"}},"author":{"@id":"https://retrobowlcardmaker.com/#mike"},"primaryImageOfPage":"https://retrobowlcardmaker.com/og-image.png","dateModified":"2026-12-16"}]}</script><!--/SEO:LD-->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Retro Bowl Card Maker">
 <meta property="og:url" content="https://retrobowlcardmaker.com/">
@@ -242,6 +242,20 @@ footer a{color:var(--yellow)}
   <h2 id="upH">UPDATES</h2>
   <p class="kicker">Every change to the site and the cards, newest first.</p>
   <div class="panel log"><div class="log-wrap">
+      <article class="entry"><h3><span class="ver">v3.4</span> Los Angeles, and The Open Road is complete</h3><ul>
+        <li>13 Chargers carded: QB, RB, three WRs, TE, two OL, two DL, two LBs and a DB.</li>
+        <li>Los Angeles's four seasons added: four titles, 63-5.</li>
+        <li>New league records: Tariq McCloud (470 passing yards in 1 game), D'Vonte Rowe (255 rushing yards in 1 game, 7,731 career rushing yards, 110 career rushing TDs) and Torry Roos (5 career forced fumbles).</li>
+        <li>Records that fell: Jimmie Duck and Leki Nsekhe's Record Breaker cards now list only the records they still hold.</li>
+        <li>Coach Record updated through 44 seasons: 645-103, 98-15 in the playoffs.</li>
+        <li>Album 1 is done after 11 teams and 44 seasons.</li>
+      </ul></article>
+      <article class="entry"><h3><span class="ver">v3.3</span> A home page and albums</h3><ul>
+        <li>New home page: the albums, the latest cards and this update log.</li>
+        <li>This save is now Album 1, The Open Road, with its own House Rules page.</li>
+        <li>New About page: why I made it, how a card is made, and the FAQ.</li>
+        <li>Card Types section in the album, with examples of each.</li>
+      </ul></article>
       <article class="entry"><h3><span class="ver">v3.2</span> Atlanta and The Save</h3><ul>
         <li>7 Atlanta Hall of Famers carded: QB, RB, WR, TE, OL, LB, DB.</li>
         <li>Atlanta's four seasons added: four titles, 63-5.</li>
@@ -375,7 +389,7 @@ const live=(a,all,byId)=>{
   const trail=(a.teams||[]).map(([t,n])=>{const[c1,c2]=TEAMC[t]||["#888","#444"];return `<li class="${n>=2?"cup":""}" style="--c1:${c1};--c2:${c2}" title="${esc(NAMES[t]||t)}: ${n} title${n===1?"":"s"}">${t}</li>`}).join("")
    +(a.current_team?`<li class="now" style="--c1:${TEAMC[a.current_team][0]};--c2:${TEAMC[a.current_team][1]}" title="${esc(NAMES[a.current_team])}: playing now">${a.current_team}</li>`:"");
   return `<a class="album" href="${esc(a.url)}" style="--cover:${esc(a.cover_color||"#173a6a")}">${spine}<div class="cover">
-    <span class="tag live">${esc(a.status_label.toUpperCase())}</span><h3>${esc(a.name.toUpperCase())}</h3><p class="rule">${esc(a.rule)}</p>
+    <span class="tag${a.status==="live"?" live":""}">${esc(a.status_label.toUpperCase())}</span><h3>${esc(a.name.toUpperCase())}</h3><p class="rule">${esc(a.rule)}</p>
     ${cv?`<div class="window"><img src="${D+esc(cv.thumb)}" alt="" width="480" height="672"></div>`:""}
     <ul class="trail" aria-label="Teams coached, in order">${trail}</ul><p class="trail-key">Teams in the order I coached them. Trophy = won at least two titles.</p>
     <div class="stats">${[[(a.teams||[]).length+(a.current_team?1:0),"TEAMS"],[titles,"TITLES"],[a.record,"RECORD"],[cards,"CARDS"]].map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join("")}</div>

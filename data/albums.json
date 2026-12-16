@@ -4,14 +4,58 @@
    "id": 1,
    "name": "The Open Road",
    "url": "/album/1/",
-   "status": "live",
-   "status_label": "In progress · YR 42",
+   "status": "complete",
+   "status_label": "Complete \u00b7 44 seasons",
    "rule": "Album 1. Four seasons with a team, then on to the lowest-rated team I haven't coached yet.",
    "cover_card": "leki-nsekhe-atl",
    "cover_color": "#173a6a",
-   "record": "582-98",
-   "teams": [["CHI",1],["PIT",1],["SEA",1],["BUF",3],["WAS",4],["TEN",2],["CAR",3],["DEN",3],["NO",2],["ATL",4]],
-   "current_team": "LAC"
+   "record": "645-103",
+   "teams": [
+    [
+     "CHI",
+     1
+    ],
+    [
+     "PIT",
+     1
+    ],
+    [
+     "SEA",
+     1
+    ],
+    [
+     "BUF",
+     3
+    ],
+    [
+     "WAS",
+     4
+    ],
+    [
+     "TEN",
+     2
+    ],
+    [
+     "CAR",
+     3
+    ],
+    [
+     "DEN",
+     3
+    ],
+    [
+     "NO",
+     2
+    ],
+    [
+     "ATL",
+     4
+    ],
+    [
+     "LAC",
+     4
+    ]
+   ]
   },
   {
    "id": 2,
@@ -19,7 +63,10 @@
    "status": "soon",
    "status_label": "Coming next",
    "rule": "Album 2. A new save with a quicker turnaround. Only two seasons per team here, with rules about which players get cards.",
-   "notes": ["Then on to the worst team in the league", "Rookie cards, shot in their first season"]
+   "notes": [
+    "Then on to the worst team in the league",
+    "Rookie cards, shot in their first season"
+   ]
   }
  ]
 }

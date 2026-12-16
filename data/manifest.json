@@ -1,6 +1,270 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-16",
  "cards": [
+  {
+   "id": "ashawn-reeder-lac",
+   "name": "A'Shawn Reeder",
+   "team": "LAC",
+   "position": "TE",
+   "position_name": "Tight End",
+   "rings": 4,
+   "added": "2026-12-16",
+   "thumb": "thumbs/ashawn-reeder-lac.webp",
+   "front": "img/ashawn-reeder-lac-front.webp",
+   "back": "img/ashawn-reeder-lac-back.webp",
+   "stats": {
+    "g": 80,
+    "mvp": 0,
+    "rec": 182,
+    "yds": 3300,
+    "td": 46
+   }
+  },
+  {
+   "id": "cedrick-leo-lac",
+   "name": "Cedrick Leo",
+   "team": "LAC",
+   "position": "DB",
+   "position_name": "Defensive Back",
+   "rings": 3,
+   "added": "2026-12-16",
+   "thumb": "thumbs/cedrick-leo-lac.webp",
+   "front": "img/cedrick-leo-lac-front.webp",
+   "back": "img/cedrick-leo-lac-back.webp",
+   "stats": {
+    "g": 54,
+    "mvp": 0,
+    "tck": 265,
+    "int": 10,
+    "sck": 0,
+    "ff": 2
+   }
+  },
+  {
+   "id": "dane-terrell-lac",
+   "name": "Dane Terrell",
+   "team": "LAC",
+   "position": "WR",
+   "position_name": "Wide Receiver",
+   "rings": 4,
+   "added": "2026-12-16",
+   "thumb": "thumbs/dane-terrell-lac.webp",
+   "front": "img/dane-terrell-lac-front.webp",
+   "back": "img/dane-terrell-lac-back.webp",
+   "stats": {
+    "g": 71,
+    "mvp": 0,
+    "rec": 376,
+    "yds": 11013,
+    "td": 139
+   }
+  },
+  {
+   "id": "daurice-wake-lac",
+   "name": "Daurice Wake",
+   "team": "LAC",
+   "position": "LB",
+   "position_name": "Linebacker",
+   "rings": 4,
+   "added": "2026-12-16",
+   "thumb": "thumbs/daurice-wake-lac.webp",
+   "front": "img/daurice-wake-lac-front.webp",
+   "back": "img/daurice-wake-lac-back.webp",
+   "stats": {
+    "g": 77,
+    "mvp": 0,
+    "tck": 515,
+    "int": 7,
+    "sck": 8,
+    "ff": 2
+   }
+  },
+  {
+   "id": "don-hart-lac",
+   "name": "Don Hart",
+   "team": "LAC",
+   "position": "WR",
+   "position_name": "Wide Receiver",
+   "rings": 2,
+   "added": "2026-12-16",
+   "thumb": "thumbs/don-hart-lac.webp",
+   "front": "img/don-hart-lac-front.webp",
+   "back": "img/don-hart-lac-back.webp",
+   "stats": {
+    "g": 37,
+    "mvp": 0,
+    "rec": 126,
+    "yds": 2444,
+    "td": 24
+   }
+  },
+  {
+   "id": "dvonte-rowe-lac",
+   "name": "D'Vonte Rowe",
+   "team": "LAC",
+   "position": "RB",
+   "position_name": "Running Back",
+   "rings": 4,
+   "added": "2026-12-16",
+   "thumb": "thumbs/dvonte-rowe-lac.webp",
+   "front": "img/dvonte-rowe-lac-front.webp",
+   "back": "img/dvonte-rowe-lac-back.webp",
+   "stats": {
+    "g": 74,
+    "mvp": 1,
+    "ratt": 912,
+    "ryds": 7731,
+    "rtd": 110,
+    "rec": 82,
+    "recyds": 1017,
+    "rectd": 13
+   },
+   "records": [
+    "255 Rushing Yards In 1 Game",
+    "7,731 Career Rushing Yards",
+    "110 Career Rushing TDs"
+   ]
+  },
+  {
+   "id": "golden-blanton-lac",
+   "name": "Golden Blanton",
+   "team": "LAC",
+   "position": "WR",
+   "position_name": "Wide Receiver",
+   "rings": 2,
+   "added": "2026-12-16",
+   "thumb": "thumbs/golden-blanton-lac.webp",
+   "front": "img/golden-blanton-lac-front.webp",
+   "back": "img/golden-blanton-lac-back.webp",
+   "stats": {
+    "g": 40,
+    "mvp": 0,
+    "rec": 144,
+    "yds": 4062,
+    "td": 47
+   }
+  },
+  {
+   "id": "hunter-carman-lac",
+   "name": "Hunter Carman",
+   "team": "LAC",
+   "position": "OL",
+   "position_name": "Offensive Line",
+   "rings": 4,
+   "added": "2026-12-16",
+   "thumb": "thumbs/hunter-carman-lac.webp",
+   "front": "img/hunter-carman-lac-front.webp",
+   "back": "img/hunter-carman-lac-back.webp",
+   "stats": {
+    "g": 76,
+    "mvp": 0,
+    "blk": 620
+   }
+  },
+  {
+   "id": "lamont-randall-lac",
+   "name": "Lamont Randall",
+   "team": "LAC",
+   "position": "OL",
+   "position_name": "Offensive Line",
+   "rings": 4,
+   "added": "2026-12-16",
+   "thumb": "thumbs/lamont-randall-lac.webp",
+   "front": "img/lamont-randall-lac-front.webp",
+   "back": "img/lamont-randall-lac-back.webp",
+   "stats": {
+    "g": 75,
+    "mvp": 0,
+    "blk": 316
+   }
+  },
+  {
+   "id": "lenny-ramsey-lac",
+   "name": "Lenny Ramsey",
+   "team": "LAC",
+   "position": "DL",
+   "position_name": "Defensive Line",
+   "rings": 3,
+   "added": "2026-12-16",
+   "thumb": "thumbs/lenny-ramsey-lac.webp",
+   "front": "img/lenny-ramsey-lac-front.webp",
+   "back": "img/lenny-ramsey-lac-back.webp",
+   "stats": {
+    "g": 58,
+    "mvp": 0,
+    "tck": 407,
+    "int": 0,
+    "sck": 10,
+    "ff": 2
+   }
+  },
+  {
+   "id": "lewis-liedtke-lac",
+   "name": "Lewis Liedtke",
+   "team": "LAC",
+   "position": "DL",
+   "position_name": "Defensive Line",
+   "rings": 2,
+   "added": "2026-12-16",
+   "thumb": "thumbs/lewis-liedtke-lac.webp",
+   "front": "img/lewis-liedtke-lac-front.webp",
+   "back": "img/lewis-liedtke-lac-back.webp",
+   "stats": {
+    "g": 39,
+    "mvp": 0,
+    "tck": 294,
+    "int": 0,
+    "sck": 7,
+    "ff": 1
+   }
+  },
+  {
+   "id": "tariq-mccloud-lac",
+   "name": "Tariq McCloud",
+   "team": "LAC",
+   "position": "QB",
+   "position_name": "Quarterback",
+   "rings": 4,
+   "added": "2026-12-16",
+   "thumb": "thumbs/tariq-mccloud-lac.webp",
+   "front": "img/tariq-mccloud-lac-front.webp",
+   "back": "img/tariq-mccloud-lac-back.webp",
+   "stats": {
+    "g": 80,
+    "mvp": 3,
+    "att": 1226,
+    "cmp": 940,
+    "yds": 22022,
+    "td": 272,
+    "int": 53
+   },
+   "records": [
+    "470 Passing Yards In 1 Game"
+   ]
+  },
+  {
+   "id": "torry-roos-lac",
+   "name": "Torry Roos",
+   "team": "LAC",
+   "position": "LB",
+   "position_name": "Linebacker",
+   "rings": 4,
+   "added": "2026-12-16",
+   "thumb": "thumbs/torry-roos-lac.webp",
+   "front": "img/torry-roos-lac-front.webp",
+   "back": "img/torry-roos-lac-back.webp",
+   "stats": {
+    "g": 79,
+    "mvp": 0,
+    "tck": 558,
+    "int": 7,
+    "sck": 8,
+    "ff": 5
+   },
+   "records": [
+    "5 Career Forced Fumbles"
+   ]
+  },
   {
    "id": "khalid-dotson-atl",
    "name": "Khalid Dotson",
@@ -45,10 +309,7 @@
    },
    "records": [
     "87-Yard TD Run",
-    "251 Rushing Yards In 1 Game",
-    "2,530-Yard Rushing Season",
-    "7,685 Career Rushing Yards",
-    "109 Career Rushing TDs"
+    "2,530-Yard Rushing Season"
    ]
   },
   {
@@ -715,8 +976,7 @@
     "int": 27
    },
    "records": [
-    "7 TD Passes In 1 Game",
-    "465 Passing Yards In 1 Game"
+    "7 TD Passes In 1 Game"
    ]
   },
   {

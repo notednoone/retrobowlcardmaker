@@ -4,7 +4,7 @@
 
 How it works: Mike takes two photos of the TV, one of the player's profile and one of his stats screen, and asks for the card. The card maker reads the stats, rebuilds the player's face from the game's own pixels, dresses him in his team's colors, renders the front and back, and publishes the card to the site. The cards come from one long save in which one coach takes over a new team every four seasons.
 
-The site is organised into albums, one per Retro Bowl save. Album 1, The Open Road, has 48 cards (teams: ATL, BUF, CAR, CHI, DEN, PIT, SEA, WAS), leaderboards, an All-Stars lineup and the save's team-by-team history. It is not affiliated with New Star Games, and nothing is for sale.
+The site is organised into albums, one per Retro Bowl save. Album 1, The Open Road, has 61 cards (teams: ATL, BUF, CAR, CHI, DEN, LAC, PIT, SEA, WAS), leaderboards, an All-Stars lineup and the save's team-by-team history. It is not affiliated with New Star Games, and nothing is for sale.
 
 ## Pages
 - [Home](https://retrobowlcardmaker.com/): the albums, the latest cards and every update
@@ -14,6 +14,19 @@ The site is organised into albums, one per Retro Bowl save. Album 1, The Open Ro
 - [Card list (JSON)](https://retrobowlcardmaker.com/data/manifest.json): every card with its stats
 
 ## Cards
+- [A'Shawn Reeder, Tight End, LAC (Standard card)](https://retrobowlcardmaker.com/data/img/ashawn-reeder-lac-front.webp): 80 games, 182 catches, 3,300 receiving yards, 46 touchdowns, 4 Retro Bowl rings
+- [Cedrick Leo, Defensive Back, LAC (Standard card)](https://retrobowlcardmaker.com/data/img/cedrick-leo-lac-front.webp): 54 games, 265 tackles, 10 interceptions, 3 Retro Bowl rings
+- [Dane Terrell, Wide Receiver, LAC (Standard card)](https://retrobowlcardmaker.com/data/img/dane-terrell-lac-front.webp): 71 games, 376 catches, 11,013 receiving yards, 139 touchdowns, 4 Retro Bowl rings
+- [Daurice Wake, Linebacker, LAC (Standard card)](https://retrobowlcardmaker.com/data/img/daurice-wake-lac-front.webp): 77 games, 515 tackles, 8 sacks, 7 interceptions, 4 Retro Bowl rings
+- [Don Hart, Wide Receiver, LAC (Standard card)](https://retrobowlcardmaker.com/data/img/don-hart-lac-front.webp): 37 games, 126 catches, 2,444 receiving yards, 24 touchdowns, 2 Retro Bowl rings
+- [D'Vonte Rowe, Running Back, LAC (Record Breaker card)](https://retrobowlcardmaker.com/data/img/dvonte-rowe-lac-front.webp): 74 games, 7,731 rushing yards, 110 rushing TDs, 1,017 receiving yards, 4 Retro Bowl rings, 1 MVP
+- [Golden Blanton, Wide Receiver, LAC (Standard card)](https://retrobowlcardmaker.com/data/img/golden-blanton-lac-front.webp): 40 games, 144 catches, 4,062 receiving yards, 47 touchdowns, 2 Retro Bowl rings
+- [Hunter Carman, Offensive Line, LAC (Standard card)](https://retrobowlcardmaker.com/data/img/hunter-carman-lac-front.webp): 76 games, 620 blocks, 4 Retro Bowl rings
+- [Lamont Randall, Offensive Line, LAC (Standard card)](https://retrobowlcardmaker.com/data/img/lamont-randall-lac-front.webp): 75 games, 316 blocks, 4 Retro Bowl rings
+- [Lenny Ramsey, Defensive Line, LAC (Standard card)](https://retrobowlcardmaker.com/data/img/lenny-ramsey-lac-front.webp): 58 games, 407 tackles, 10 sacks, 3 Retro Bowl rings
+- [Lewis Liedtke, Defensive Line, LAC (Standard card)](https://retrobowlcardmaker.com/data/img/lewis-liedtke-lac-front.webp): 39 games, 294 tackles, 7 sacks, 2 Retro Bowl rings
+- [Tariq McCloud, Quarterback, LAC (Record Breaker card)](https://retrobowlcardmaker.com/data/img/tariq-mccloud-lac-front.webp): 80 games, 22,022 passing yards, 272 TD passes, 940 completions, 4 Retro Bowl rings, 3 MVP
+- [Torry Roos, Linebacker, LAC (Record Breaker card)](https://retrobowlcardmaker.com/data/img/torry-roos-lac-front.webp): 79 games, 558 tackles, 8 sacks, 7 interceptions, 4 Retro Bowl rings
 - [Khalid Dotson, Quarterback, ATL (Standard card)](https://retrobowlcardmaker.com/data/img/khalid-dotson-atl-front.webp): 78 games, 21,183 passing yards, 275 TD passes, 892 completions, 4 Retro Bowl rings, 4 MVP
 - [Leki Nsekhe, Running Back, ATL (Record Breaker card)](https://retrobowlcardmaker.com/data/img/leki-nsekhe-atl-front.webp): 74 games, 7,685 rushing yards, 109 rushing TDs, 785 receiving yards, 4 Retro Bowl rings
 - [Liam Tenuta, Defensive Back, ATL (Standard card)](https://retrobowlcardmaker.com/data/img/liam-tenuta-atl-front.webp): 81 games, 376 tackles, 14 interceptions, 4 Retro Bowl rings
