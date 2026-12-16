@@ -6,7 +6,7 @@
    "url": "/album/1/",
    "status": "complete",
    "status_label": "Complete \u00b7 44 seasons",
-   "rule": "11 teams, 4 seasons each. New teams selected by worse record.",
+   "rule": "11 teams, 4 seasons each. New teams selected by lowest star rating.",
    "cover_card": "leki-nsekhe-atl",
    "cover_color": "#173a6a",
    "record": "645-103",
