@@ -1,6 +1,6 @@
 # Retro Bowl Card Maker
 
-> A fan project by Noted No One (Mike): photos of a player from the game Retro Bowl (Nintendo Switch) go in, and a two-sided pixel-art player card comes out.
+> A fan project by Mike (mike@retrobowlcardmaker.com): photos of a player from the game Retro Bowl (Nintendo Switch) go in, and a two-sided pixel-art player card comes out.
 
 How it works: Mike takes two photos of the TV, one of the player's profile and one of his stats screen, and asks for the card. The card maker reads the stats, rebuilds the player's face from the game's own pixels, dresses him in his team's colors, renders the front and back, and publishes the card to the site. The cards come from one long save in which one coach takes over a new team every four seasons.
 

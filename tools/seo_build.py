@@ -70,7 +70,7 @@ def main():
     # hidden crawlable list, same cards the album shows
     li=''.join(f'<li><a href="{A1}#card-{esc(c["id"])}">{esc(c["name"])}, {esc(c["position_name"])}, {esc(c["team"])} ({kind(c)})</a>: {esc(stat_line(c))}</li>' for c in cards)
     lst=f'<ul class="seo-cards" aria-label="All cards">{li}</ul>'
-    person={'@type':'Person','@id':SITE+'/#mike','name':'Noted No One','alternateName':'Mike'}
+    person={'@type':'Person','@id':SITE+'/#mike','name':'Mike','email':'mailto:mike@retrobowlcardmaker.com'}
     game={'@type':'VideoGame','name':'Retro Bowl','gamePlatform':'Nintendo Switch','publisher':{'@type':'Organization','name':'New Star Games'}}
     desc=lambda f: re.search(r'<meta name="description" content="([^"]*)"',rd(f)).group(1)
     site={'@type':'WebSite','@id':SITE+'/#site','url':SITE+'/','name':'Retro Bowl Card Maker','description':desc('index.html'),'inLanguage':'en','creator':{'@id':SITE+'/#mike'}}
@@ -89,7 +89,7 @@ def main():
     teams=sorted({c['team'] for c in cards})
     open('llms.txt','w').write(f'''# Retro Bowl Card Maker
 
-> A fan project by Noted No One (Mike): photos of a player from the game Retro Bowl (Nintendo Switch) go in, and a two-sided pixel-art player card comes out.
+> A fan project by Mike (mike@retrobowlcardmaker.com): photos of a player from the game Retro Bowl (Nintendo Switch) go in, and a two-sided pixel-art player card comes out.
 
 How it works: Mike takes two photos of the TV, one of the player's profile and one of his stats screen, and asks for the card. The card maker reads the stats, rebuilds the player's face from the game's own pixels, dresses him in his team's colors, renders the front and back, and publishes the card to the site. The cards come from one long save in which one coach takes over a new team every four seasons.
 
